@@ -99,7 +99,7 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
       <h2>{t.servicesAtGlance}</h2>
       <CategoryTiles lang={lang} forShop={scope} />
       <p style="margin-top:20px">
-        <a class="btn btn--ghost-light" data-shop={shopKey} href={loc.mapsUrl} target="_blank" rel="noopener">
+        <a class="btn btn--ghost-light btn-photos" data-shop={shopKey} href={loc.mapsUrl} target="_blank" rel="noopener">
           {t.seeWork(loc._id === 'shop1' ? 1 : 2)}
         </a>
       </p>
