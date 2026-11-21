@@ -83,6 +83,15 @@ const siteRoot = site.href.replace(/\/$/, '');
               · <a data-shop={l._id === 'shop1' ? 'shop_1' : 'shop_2'} href={l.mapsUrl} target="_blank" rel="noopener">{t.getDirections}</a>
             </p>
           ))}
+          {/* Improvement Phase 2 (2026-11-21, owner-approved):
+              paired call buttons alongside the directions links
+              (post-launch audit F-17 / CRO-W4) — exact markup of
+              the mid-article booking stack above, so styling and
+              phone_click tracking are identical. */}
+          <div class="btn-stack" style="margin-top:20px">
+            <a class="btn btn--call cta-call cta-page" data-shop="shop_1" href={shop1.phoneHref}>☎ {t.callShop1} · {shop1.phoneDisplay}</a>
+            <a class="btn btn--call cta-call cta-page" data-shop="shop_2" href={shop2.phoneHref}>☎ {t.callShop2} · {shop2.phoneDisplay}</a>
+          </div>
         </div>
 
         <p style="margin-top:28px"><a href={path(lang, 'blog')}>{t.backToBlog}</a></p>

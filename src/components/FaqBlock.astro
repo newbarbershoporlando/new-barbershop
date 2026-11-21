@@ -12,6 +12,31 @@ interface Props {
 }
 const { lang, items, paper = false } = Astro.props;
 const t = ui[lang];
+
+/* Improvement Phase 2 (2026-11-21, owner-approved): phone numbers
+   printed inside FAQ answers become tappable tel: links (post-launch
+   audit F-17 / CRO-W3). The data layer stays plain text — the
+   FAQPage JSON-LD is generated from the same strings and must stay
+   markup-free — so the wrap happens here at render, with the
+   standard call-link pattern (cta-call + cta-page placement +
+   data-shop) so phone_click tracking matches the other in-content
+   call links. Answer wording is untouched; only the number itself
+   becomes a link, and only where a number already appears. */
+interface PhoneSpan { display: string; href: string; shop: string }
+const PHONE_SPANS: PhoneSpan[] = [
+  { display: '(407) 470-4846', href: 'tel:+14074704846', shop: 'shop_1' },
+  { display: '(407) 820-4541', href: 'tel:+14078204541', shop: 'shop_2' },
+];
+interface AnswerSeg { text: string | null; tel: PhoneSpan | null }
+function answerSegs(answer: string): AnswerSeg[] {
+  return answer
+    .split(/(\(407\) (?:470-4846|820-4541))/g)
+    .filter((part) => part !== '')
+    .map((part) => {
+      const hit = PHONE_SPANS.find((s) => s.display === part);
+      return hit ? { text: null, tel: hit } : { text: part, tel: null };
+    });
+}
 ---
 
 {/* Upgrade (2026-11-16): FAQ accordion as progressive enhancement.
@@ -35,7 +60,11 @@ const t = ui[lang];
           <div class="faq-panel" id={`faq-a-${i}`} aria-labelledby={`faq-q-${i}`}>
             <div class="faq-panel-in">
               <p>
-                {f.answer[lang]}
+                {answerSegs(f.answer[lang]).map((seg) => seg.tel ? (
+                  <a class="cta-call cta-page" data-shop={seg.tel.shop} href={seg.tel.href}>{seg.tel.display}</a>
+                ) : (
+                  seg.text
+                ))}
                 {f.cta && (
                   <>
                     {' '}

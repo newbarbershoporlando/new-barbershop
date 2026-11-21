@@ -72,7 +72,14 @@ const site = Astro.site!;
   <section class="section" data-rv>
     <div class="wrap">
       <p class="swipe-hint" data-swipe-hint aria-hidden="true">{t.swipeHint}</p>
-      <div class="cards cards--swipe" data-swipe>
+      {/* Improvement Phase 2 (2026-11-21, owner-approved): the
+          cards--stack modifier makes the two shop cards stack
+          vertically on mobile (see global.css) so both shops are
+          visible without a swipe (post-launch audit F-16 /
+          CRO-W2). Desktop and the Home/Contact swipe rows are
+          unchanged; the swipe hint simply never triggers here
+          because the stacked grid no longer overflows. */}
+      <div class="cards cards--swipe cards--stack" data-swipe>
         {locations.map((loc) => <ShopCard loc={loc} lang={lang} />)}
       </div>
     </div>

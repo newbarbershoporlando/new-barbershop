@@ -1110,6 +1110,22 @@ body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .cards--swipe::-webkit-scrollbar { display: none; }
   .cards--swipe > * { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
 }
+/* Improvement Phase 2 (2026-11-21, owner-approved): the Locations
+   index stacks its two shop cards vertically on mobile instead of
+   hiding the second shop inside the swipe row (post-launch audit
+   F-16 / CRO-W2). Scoped to the .cards--stack modifier, which only
+   LocationsView carries — Home and Contact keep the swipe row.
+   Inside the swipe band this restores the base .cards grid (1fr
+   column, 20px gap from the base rule); at ≥900px nothing changes
+   (the base two-column grid already applies). */
+@media (max-width: 899px) {
+  .cards--swipe.cards--stack {
+    display: grid; grid-template-columns: 1fr;
+    overflow-x: visible; scroll-snap-type: none; touch-action: auto;
+    margin-inline: 0; padding-inline: 0; padding-bottom: 0;
+  }
+  .cards--swipe.cards--stack > * { flex: none; scroll-snap-align: none; }
+}
 @media (max-width: 639px) {
   .gallery {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
