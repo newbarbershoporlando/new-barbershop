@@ -27,6 +27,12 @@
 # for legacy paths so matching never depends on trailing-slash handling.
 # ============================================================================
 
+# --- Sitemap alias (Improvement Phase 2, 2026-11-21): the sitemap
+# index lives at /sitemap-index.xml (Astro sitemap integration); the
+# conventional /sitemap.xml path 301s to it. No static /sitemap.xml
+# file exists, so this rule is what answers that path.
+/sitemap.xml /sitemap-index.xml 301
+
 # --- Staging build paths (/staging/ was publicly reachable on this domain)
 /staging / 301
 /staging/ / 301

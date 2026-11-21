@@ -8,10 +8,15 @@ const t = ui[lang];
 
 <!-- Floating back-to-top button (owner order 2026-11-16, corrected
      from a logo click): circular brand-red button, fixed bottom-right
-     ABOVE the sticky call bar, hidden until the visitor has scrolled
-     ~600px. Click smooth-scrolls to the very top; instant jump under
-     prefers-reduced-motion. Rendered by BaseLayout on every page
-     (the self-contained 404 page is excluded by design). -->
+     ABOVE the sticky call bar (24px clear gap), hidden until the
+     visitor has scrolled ~600px. Owner correction 2026-11-21: while
+     the page is at rest the button fades out entirely (the .idle
+     class, after ~1.4s without scrolling) so it never sits on top of
+     text, links or buttons the visitor is reading or about to tap;
+     any scroll brings it back. Click smooth-scrolls to the very top;
+     instant jump under prefers-reduced-motion. Rendered by
+     BaseLayout on every page (the self-contained 404 page is
+     excluded by design). -->
 <button class="back-to-top" id="backToTop" type="button" aria-label={t.backToTop}>
   <span aria-hidden="true">↑</span>
 </button>
@@ -20,8 +25,22 @@ const t = ui[lang];
   const backToTopBtn = document.getElementById('backToTop');
   if (backToTopBtn) {
     const THRESHOLD = 600;
+    const IDLE_MS = 1400;
+    let idleTimer = 0;
     const updateVisibility = () => {
-      backToTopBtn.classList.toggle('visible', window.scrollY > THRESHOLD);
+      const show = window.scrollY > THRESHOLD;
+      backToTopBtn.classList.toggle('visible', show);
+      backToTopBtn.classList.remove('idle');
+      window.clearTimeout(idleTimer);
+      if (show) {
+        idleTimer = window.setTimeout(() => {
+          // Never fade out from under a keyboard user who has
+          // tabbed onto the button.
+          if (document.activeElement !== backToTopBtn) {
+            backToTopBtn.classList.add('idle');
+          }
+        }, IDLE_MS);
+      }
     };
     window.addEventListener('scroll', updateVisibility, { passive: true });
     updateVisibility();
