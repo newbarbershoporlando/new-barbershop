@@ -52,6 +52,10 @@ export interface Location {
   reviewCount: number;
   hours: DayHours[];
   hoursSummary: LocalizedString;
+  /** Page H1 (Batch 1, 2026-12-12): shop name + service + market. */
+  h1: LocalizedString;
+  /** Markets served, for schema areaServed (Batch 1, 2026-12-12). */
+  areasServed: string[];
   introHeading: LocalizedString;
   intro: LocalizedString;
 }
@@ -115,6 +119,11 @@ const localLocations: Location[] = [
       en: 'Open Daily: 8:00 AM – 10:30 PM',
       es: 'Abierto todos los días: 8:00 AM – 10:30 PM',
     },
+    h1: {
+      en: 'New Barbershop 1 — Barber Shop in Southchase, Orlando',
+      es: 'New Barbershop 1 — Barbería en Southchase, Orlando',
+    },
+    areasServed: ['Southchase', "Hunter's Creek", 'Orlando'],
     introHeading: { en: 'The Original New Barbershop', es: 'La New Barbershop original' },
     intro: {
       en: 'New Barbershop 1 is the original New Barbershop in Orlando, on South Orange Blossom Trail in Southchase. We are open seven days a week, from early morning to late evening, and walk-ins are always welcome. Braids for men and women are available at this shop, and we serve you in English y español.',
@@ -184,6 +193,11 @@ const localLocations: Location[] = [
       en: 'Mon: 9:00 AM – 9:00 PM · Tue–Sun: 9:00 AM – 10:00 PM',
       es: 'Lun: 9:00 AM – 9:00 PM · Mar–Dom: 9:00 AM – 10:00 PM',
     },
+    h1: {
+      en: 'New Barbershop 2 — Barber Shop near Florida Mall, Orlando',
+      es: 'New Barbershop 2 — Barbería cerca de Florida Mall, Orlando',
+    },
+    areasServed: ['Florida Mall', 'Oak Ridge', 'Orange Blossom Trail', 'Orlando'],
     introHeading: {
       en: 'Your Neighborhood Barbershop Near Florida Mall',
       es: 'Tu barbería de barrio cerca de Florida Mall',

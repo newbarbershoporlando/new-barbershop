@@ -86,9 +86,9 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
   },
   shop1: {
     en: {
-      title: 'Barber Shop in Orlando 32837 | New Barbershop 1',
+      title: 'Barber Shop in Southchase, Orlando 32837 | New Barbershop 1',
       description:
-        'New Barbershop 1 in Orlando 32837 — family-run since 2003, open 7 days a week. Walk-ins welcome. Call (407) 470-4846 to book your haircut today.',
+        'New Barbershop 1 in Southchase, Orlando 32837 — family-run since 2003, open 7 days, serving Hunter\'s Creek. Walk-ins welcome. Call (407) 470-4846.',
     },
     es: {
       title: 'Barbería en Southchase, Orlando 32837 | New Barbershop 1',
@@ -98,9 +98,9 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
   },
   shop2: {
     en: {
-      title: 'Barber Shop in Orlando 32809 | New Barbershop 2',
+      title: 'Barber Shop near Florida Mall, Orlando 32809 | New Barbershop 2',
       description:
-        'New Barbershop 2 in Orlando 32809 — family-run since 2003, open 7 days a week. Walk-ins welcome. Call (407) 820-4541 to book your haircut today.',
+        'New Barbershop 2 near Florida Mall, Orlando 32809 — family-run since 2003, open 7 days, serving Oak Ridge. Walk-ins welcome. Call (407) 820-4541.',
     },
     es: {
       title: 'Barbería cerca de Florida Mall, Orlando 32809 | New Barbershop 2',

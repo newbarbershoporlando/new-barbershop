@@ -23,11 +23,12 @@ const DAY_SCHEMA: Record<string, string> = {
 
 const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-export function shopNode(loc: Location, siteUrl: string) {
+export function shopNode(loc: Location, siteUrl: string, description?: string) {
   return {
     '@type': 'BarberShop',
     '@id': `${siteUrl}/#${loc._id}`,
     name: loc.name,
+    ...(description ? { description } : {}),
     // Post-redesign audit fix (2026-11-17): each shop's schema image is
     // its OWN real interior photo (loc.photo), not the two-shop banner
     // composite. Fallback keeps the banner if a Sanity-sourced location
@@ -45,6 +46,10 @@ export function shopNode(loc: Location, siteUrl: string) {
     },
     geo: { '@type': 'GeoCoordinates', latitude: loc.geo.lat, longitude: loc.geo.lng },
     hasMap: loc.mapsUrl,
+    // Batch 1 (2026-12-12): areaServed + parentOrganization, per the
+    // ranking-audit spec. NO aggregateRating (standing rule).
+    areaServed: loc.areasServed.map((name) => ({ '@type': 'Place', name })),
+    parentOrganization: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
     openingHoursSpecification: loc.hours.map((h, i) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: DAY_SCHEMA[EN_DAYS[i]],
@@ -83,10 +88,10 @@ export function homeGraph(siteUrl: string) {
   };
 }
 
-export function locationGraph(loc: Location, siteUrl: string) {
+export function locationGraph(loc: Location, siteUrl: string, description?: string) {
   return {
     '@context': 'https://schema.org',
-    '@graph': [shopNode(loc, siteUrl)],
+    '@graph': [shopNode(loc, siteUrl, description)],
   };
 }
 
