@@ -153,45 +153,35 @@ const localLocations: Location[] = [
     geo: { lat: 28.4667863, lng: -81.3972292 },
     rating: '5.0',
     reviewCount: 174,
-    // Hours corrected 2026-11-16 from the owner's own screenshots of
-    // the live Google listing (the authority): Mon 9:00 AM–9:00 PM,
-    // Tue–Sun 9:00 AM–10:00 PM. Supersedes the 2026-11-14 Places pull
-    // (Sun 9:30–8:30, Mon 9:30–9:00, Tue–Sat 9:00–10:00).
+    // Hours updated 2026-12-12 at the owner's direction to match the
+    // Google listing, owner-confirmed the same day: the shop really
+    // closes at 8:00 PM Sunday–Wednesday now. Sun–Wed 9:00 AM–8:00 PM,
+    // Thu–Sat 9:00 AM–10:00 PM. Supersedes the 2026-11-16 hours
+    // (Mon 9:00 AM–9:00 PM, Tue–Sun 9:00 AM–10:00 PM).
     hours: [
-      {
-        day: { en: 'Sunday', es: 'Domingo' },
-        opens: '09:00',
-        closes: '22:00',
-        display: { en: '9:00 AM – 10:00 PM', es: '9:00 AM – 10:00 PM' },
-      },
-      {
-        day: { en: 'Monday', es: 'Lunes' },
-        opens: '09:00',
-        closes: '21:00',
-        display: { en: '9:00 AM – 9:00 PM', es: '9:00 AM – 9:00 PM' },
-      },
-      ...(['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const).map(
-        (d) =>
+      ...(
+        [
+          ['Sunday', 'Domingo', '20:00', '9:00 AM – 8:00 PM'],
+          ['Monday', 'Lunes', '20:00', '9:00 AM – 8:00 PM'],
+          ['Tuesday', 'Martes', '20:00', '9:00 AM – 8:00 PM'],
+          ['Wednesday', 'Miércoles', '20:00', '9:00 AM – 8:00 PM'],
+          ['Thursday', 'Jueves', '22:00', '9:00 AM – 10:00 PM'],
+          ['Friday', 'Viernes', '22:00', '9:00 AM – 10:00 PM'],
+          ['Saturday', 'Sábado', '22:00', '9:00 AM – 10:00 PM'],
+        ] as const
+      ).map(
+        ([en, es, closes, display]) =>
           ({
-            day: {
-              en: d,
-              es: {
-                Tuesday: 'Martes',
-                Wednesday: 'Miércoles',
-                Thursday: 'Jueves',
-                Friday: 'Viernes',
-                Saturday: 'Sábado',
-              }[d],
-            },
+            day: { en, es },
             opens: '09:00',
-            closes: '22:00',
-            display: { en: '9:00 AM – 10:00 PM', es: '9:00 AM – 10:00 PM' },
+            closes,
+            display: { en: display, es: display },
           }) as DayHours,
       ),
     ],
     hoursSummary: {
-      en: 'Mon: 9:00 AM – 9:00 PM · Tue–Sun: 9:00 AM – 10:00 PM',
-      es: 'Lun: 9:00 AM – 9:00 PM · Mar–Dom: 9:00 AM – 10:00 PM',
+      en: 'Sun–Wed: 9:00 AM – 8:00 PM · Thu–Sat: 9:00 AM – 10:00 PM',
+      es: 'Dom–Mié: 9:00 AM – 8:00 PM · Jue–Sáb: 9:00 AM – 10:00 PM',
     },
     h1: {
       en: 'New Barbershop 2 — Barber Shop near Florida Mall, Orlando',

@@ -260,14 +260,14 @@ export const contactCopy = {
     heading: 'Get in Touch',
     locationsHeading: 'Our Locations',
     intro:
-      'Two Orlando barbershops on South Orange Blossom Trail — pick your shop and call to book, or just walk in. New Barbershop 1 in Southchase, (407) 470-4846, is open daily 8:00 AM–10:30 PM and is also on WhatsApp. New Barbershop 2 near Florida Mall, (407) 820-4541, is open Monday 9:00 AM–9:00 PM and Tuesday–Sunday 9:00 AM–10:00 PM. Both shops welcome walk-ins — tap a number below to call.',
+      'Two Orlando barbershops on South Orange Blossom Trail — pick your shop and call to book, or just walk in. New Barbershop 1 in Southchase, (407) 470-4846, is open daily 8:00 AM–10:30 PM and is also on WhatsApp. New Barbershop 2 near Florida Mall, (407) 820-4541, is open Sunday–Wednesday 9:00 AM–8:00 PM and Thursday–Saturday 9:00 AM–10:00 PM. Both shops welcome walk-ins — tap a number below to call.',
     instagramLead: 'See our latest cuts on Instagram:',
   },
   es: {
     heading: 'Contáctanos',
     locationsHeading: 'Nuestras ubicaciones',
     intro:
-      'Dos barberías en Orlando sobre South Orange Blossom Trail — elige tu barbería y llama para reservar, o ven sin cita. New Barbershop 1 en Southchase, (407) 470-4846, abre todos los días de 8:00 AM a 10:30 PM y también está en WhatsApp. New Barbershop 2 cerca de Florida Mall, (407) 820-4541, abre lunes de 9:00 AM a 9:00 PM y de martes a domingo de 9:00 AM a 10:00 PM. Ambas barberías aceptan clientes sin cita — toca un número abajo para llamar.',
+      'Dos barberías en Orlando sobre South Orange Blossom Trail — elige tu barbería y llama para reservar, o ven sin cita. New Barbershop 1 en Southchase, (407) 470-4846, abre todos los días de 8:00 AM a 10:30 PM y también está en WhatsApp. New Barbershop 2 cerca de Florida Mall, (407) 820-4541, abre de domingo a miércoles de 9:00 AM a 8:00 PM y de jueves a sábado de 9:00 AM a 10:00 PM. Ambas barberías aceptan clientes sin cita — toca un número abajo para llamar.',
     instagramLead: 'Mira nuestros cortes más recientes en Instagram:',
   },
 } as const;
