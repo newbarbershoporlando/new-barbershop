@@ -78,6 +78,8 @@ export const ui = {
     fbPhoneLabel: 'Your phone (optional)',
     fbMessageLabel: 'Your message',
     fbSendButton: 'Send to the Owner',
+    fbThanks: 'Thank you — your message went straight to the owner. We read every one.',
+    fbErrorLead: 'Sorry — your message couldn’t go through. Please call us at',
     fbFixHeading: 'Something wrong? We’ll make it right',
     fbFixLine:
       'If your cut isn’t right, come back within 7 days and we’ll fix it free — no fuss. Call us and we’ll take care of you.',
@@ -201,6 +203,8 @@ export const ui = {
     fbPhoneLabel: 'Tu teléfono (opcional)',
     fbMessageLabel: 'Tu mensaje',
     fbSendButton: 'Enviar al dueño',
+    fbThanks: 'Gracias — tu mensaje llegó directo al dueño. Leemos todos.',
+    fbErrorLead: 'Lo sentimos — tu mensaje no pudo enviarse. Por favor llámanos al',
     fbFixHeading: '¿Algo salió mal? Lo arreglamos',
     fbFixLine:
       'Si tu corte no quedó bien, vuelve dentro de los 7 días y te lo arreglamos gratis, sin complicaciones. Llámanos y nos encargamos.',

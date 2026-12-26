@@ -13,8 +13,10 @@
 //      tree carries no direct writereview URL; see batch report).
 //   2. Tell the owner privately (suggestion-box form below).
 //   3. Something wrong? We'll make it right (7-day free fix + call).
-// This view ships no JavaScript of its own; nothing can appear,
-// hide or reorder based on anything the visitor does or answers.
+// The only JavaScript on this page is the suggestion form's
+// progressive-enhancement submit handler (bottom of this view): it
+// never shows, hides or reorders the three doors — it only swaps
+// the form itself for a thank-you line after a successful send.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ui, type Lang } from '../data/ui';
 import type { Location } from '../data/locations';
@@ -24,6 +26,15 @@ const { lang, loc } = Astro.props;
 const t = ui[lang];
 // Tracking contract (same as LocationDetailView): shop_1 / shop_2.
 const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
+// Form delivery (owner-approved 2026-12-26): the suggestion-box form
+// posts to the owner's Google Apps Script web app, which appends the
+// fields (shop, name, phone, message) plus a timestamp to his Google
+// Sheet. The fetch() path in the inline script below (mode no-cors)
+// is primary; the plain form action pointing at the same URL is the
+// no-JavaScript fallback (a plain submit lands on Google's
+// confirmation page — acceptable).
+const FEEDBACK_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbx4wY0wVDFYVHKUcjyp-ZHahh_jcFSm6WqTih6T7Hjy6m7FLizmchHFJ0CoEgrXKc9L/exec';
 ---
 
 <BaseLayout
@@ -57,17 +68,10 @@ const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
         <div class="fb-card">
           <h2>{t.fbOwnerHeading}</h2>
           <p>{t.fbOwnerLine}</p>
-          {/* FORM DELIVERY — OPEN ITEM (2026-12-26): this tree has no
-              form backend (no form exists anywhere else on the site).
-              The form posts to the PLACEHOLDER endpoint
-              /feedback-submit, which is not wired to anything yet.
-              Before this page is promoted to production, the owner
-              must choose a delivery route (e.g. a Pages Function or
-              mail handler) and this action must be pointed at it.
-              Do NOT point it at any third-party form service without
-              the owner's decision, and never publish an email
-              address here. */}
-          <form class="fb-form" method="post" action="/feedback-submit">
+          {/* Form delivery: FEEDBACK_ENDPOINT above (owner's Google
+              Apps Script → his Google Sheet; owner-approved
+              2026-12-26). Never publish an email address here. */}
+          <form class="fb-form" method="post" action={FEEDBACK_ENDPOINT}>
             <input type="hidden" name="shop" value={loc.name} />
             <label>
               {t.fbNameLabel}
@@ -85,6 +89,12 @@ const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
               <button class="btn btn--ghost-light" type="submit">{t.fbSendButton}</button>
             </p>
           </form>
+          {/* Form status lines — both ship hidden; the inline script
+              below reveals exactly one after a send attempt. With
+              JavaScript off, neither ever appears and the plain form
+              submit to Google is the path. */}
+          <p class="fb-form-thanks" hidden>{t.fbThanks}</p>
+          <p class="fb-form-error" hidden>{t.fbErrorLead} <a href={loc.phoneHref}>{loc.phoneDisplay}</a>.</p>
         </div>
 
         {/* Door 3 — make it right: 7-day free fix + call (+ WhatsApp
@@ -102,4 +112,40 @@ const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
       </div>
     </div>
   </section>
+
+  {/* Suggestion-form submit handler (progressive enhancement only).
+      Intercepts the form, POSTs the four fields to the owner's
+      Apps Script endpoint via fetch with mode "no-cors" — the
+      response is opaque, so a completed (non-throwing) fetch counts
+      as success. On success the form is swapped for the thank-you
+      line; on a network error the call-the-shop fallback line is
+      revealed and the form stays usable. This script never touches
+      the three doors or anything outside the form's own card. */}
+  <script is:inline define:vars={{ feedbackEndpoint: FEEDBACK_ENDPOINT }}>
+    (function () {
+      var form = document.querySelector('.fb-form');
+      if (!form) return;
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var card = form.closest('.fb-card');
+        if (!card) return;
+        var thanks = card.querySelector('.fb-form-thanks');
+        var error = card.querySelector('.fb-form-error');
+        var btn = form.querySelector('button[type="submit"]');
+        if (error) error.hidden = true;
+        if (btn) btn.disabled = true;
+        fetch(feedbackEndpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(new FormData(form)),
+        }).then(function () {
+          form.hidden = true;
+          if (thanks) thanks.hidden = false;
+        }).catch(function () {
+          if (btn) btn.disabled = false;
+          if (error) error.hidden = false;
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
