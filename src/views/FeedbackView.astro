@@ -1,0 +1,105 @@
+---
+// Feedback page (2026-12-26, staging): "How was your visit?" — one
+// page per shop per language, reached from the printed QR cards in
+// the shops and from a discreet link in each location page's visit
+// card.
+//
+// COMPLIANCE — DO NOT CHANGE THE SHAPE OF THIS PAGE: Google bans
+// review gating. There is deliberately NO sentiment question, NO
+// star-rating widget and NO branching logic anywhere on this page.
+// Every visitor is server-rendered the SAME three doors, side by
+// side, immediately:
+//   1. Leave a Google review (this shop's Google Maps link — the
+//      tree carries no direct writereview URL; see batch report).
+//   2. Tell the owner privately (suggestion-box form below).
+//   3. Something wrong? We'll make it right (7-day free fix + call).
+// This view ships no JavaScript of its own; nothing can appear,
+// hide or reorder based on anything the visitor does or answers.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, type Lang } from '../data/ui';
+import type { Location } from '../data/locations';
+
+interface Props { lang: Lang; loc: Location }
+const { lang, loc } = Astro.props;
+const t = ui[lang];
+// Tracking contract (same as LocationDetailView): shop_1 / shop_2.
+const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
+---
+
+<BaseLayout
+  lang={lang}
+  slug={`feedback/${loc.slug}`}
+  title={t.fbTitle(loc.name)}
+  description={t.fbDescription(loc.name, loc.phoneDisplay)}
+  barLoc={loc}
+>
+  <section class="page-hero">
+    <div class="wrap"><h1>{t.fbHeading(loc.name)}</h1></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p style="max-width:760px">{t.fbIntro}</p>
+      <p class="fb-shop-line">{t.fbShopLine(loc.name, loc.area[lang])} · {loc.street}, {loc.city}, {loc.state} {loc.zip}</p>
+
+      <div class="fb-doors">
+        {/* Door 1 — Google review. Shown to every visitor, always,
+            in the same position. Never condition this on anything. */}
+        <div class="fb-card">
+          <h2>{t.fbReviewHeading}</h2>
+          <p>{t.fbReviewLine}</p>
+          <p class="fb-card-action">
+            <a class="btn btn--call" data-shop={shopKey} href={loc.mapsUrl} target="_blank" rel="noopener">{t.fbReviewButton}</a>
+          </p>
+        </div>
+
+        {/* Door 2 — private note to the owner (suggestion box). */}
+        <div class="fb-card">
+          <h2>{t.fbOwnerHeading}</h2>
+          <p>{t.fbOwnerLine}</p>
+          {/* FORM DELIVERY — OPEN ITEM (2026-12-26): this tree has no
+              form backend (no form exists anywhere else on the site).
+              The form posts to the PLACEHOLDER endpoint
+              /feedback-submit, which is not wired to anything yet.
+              Before this page is promoted to production, the owner
+              must choose a delivery route (e.g. a Pages Function or
+              mail handler) and this action must be pointed at it.
+              Do NOT point it at any third-party form service without
+              the owner's decision, and never publish an email
+              address here. */}
+          <form class="fb-form" method="post" action="/feedback-submit">
+            <input type="hidden" name="shop" value={loc.name} />
+            <label>
+              {t.fbNameLabel}
+              <input type="text" name="name" autocomplete="name" />
+            </label>
+            <label>
+              {t.fbPhoneLabel}
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+            <label>
+              {t.fbMessageLabel}
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <p class="fb-card-action">
+              <button class="btn btn--ghost-light" type="submit">{t.fbSendButton}</button>
+            </p>
+          </form>
+        </div>
+
+        {/* Door 3 — make it right: 7-day free fix + call (+ WhatsApp
+            on Shop 1 pages ONLY — loc.whatsapp is null for Shop 2). */}
+        <div class="fb-card">
+          <h2>{t.fbFixHeading}</h2>
+          <p>{t.fbFixLine}</p>
+          <div class="action-row fb-card-action">
+            <a class="btn btn--call cta-call cta-page" data-shop={shopKey} href={loc.phoneHref}>☎ {loc.phoneDisplay}</a>
+            {loc.whatsapp && (
+              <a class="btn btn--whatsapp" data-shop={shopKey} href={loc.whatsapp} target="_blank" rel="noopener">{t.whatsapp}</a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

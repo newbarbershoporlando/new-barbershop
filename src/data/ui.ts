@@ -51,6 +51,36 @@ export const ui = {
     statusClosedDay: (day: string, time: string) => `Closed · Opens ${day} at ${time}`,
     callAt: (time: string) => `Call at ${time}`,
     waMessageUs: 'Message us on WhatsApp',
+    /* Feedback pages (2026-12-26, staging): "How was your visit?"
+       — one page per shop, linked from the QR cards in the shops
+       and discreetly from each location page's visit card.
+       COMPLIANCE (owner-approved design): the page NEVER gates
+       reviews — no sentiment question, no star widget, no branching.
+       Every visitor sees the same three doors at once: Google
+       review, private note to the owner, and the make-it-right
+       promise. Keep it that way. */
+    fbVisitLink: 'How was your visit?',
+    fbTitle: (name: string) => `How Was Your Visit? — ${name} | New Barbershop`,
+    fbDescription: (name: string, phone: string) =>
+      `Tell ${name} in Orlando how your visit went — leave a Google review, send the owner a private note, or get a cut fixed free within 7 days. Call ${phone}.`,
+    fbHeading: (name: string) => `How was your visit to ${name}?`,
+    fbIntro:
+      'Thanks for coming in. Pick whichever door fits — a public review, a private note to the owner, or a fix if something wasn’t right.',
+    fbReviewHeading: 'Leave a Google review',
+    fbReviewLine:
+      'Public reviews on Google help neighbors find us — and they tell us what we’re doing right.',
+    fbReviewButton: 'Write a Google Review',
+    fbOwnerHeading: 'Tell the owner privately',
+    fbOwnerLine:
+      'Suggestions, ideas, or anything you’d rather not post publicly — this box goes straight to the owner.',
+    fbShopLine: (name: string, area: string) => `You’re writing about: ${name} (${area})`,
+    fbNameLabel: 'Your name (optional)',
+    fbPhoneLabel: 'Your phone (optional)',
+    fbMessageLabel: 'Your message',
+    fbSendButton: 'Send to the Owner',
+    fbFixHeading: 'Something wrong? We’ll make it right',
+    fbFixLine:
+      'If your cut isn’t right, come back within 7 days and we’ll fix it free — no fuss. Call us and we’ll take care of you.',
     readReviews: 'Read all our Google reviews',
     reviewsHeading: 'What Our Customers Say',
     googleReviewsSuffix: 'Google reviews',
@@ -149,6 +179,31 @@ export const ui = {
       `Cerrado · Abre el ${day.charAt(0).toLowerCase() + day.slice(1)} a las ${time}`,
     callAt: (time: string) => `Llama a las ${time}`,
     waMessageUs: 'Escríbenos por WhatsApp',
+    /* Feedback pages (2026-12-26, staging): ver las notas de
+       cumplimiento en EN — la página NUNCA filtra reseñas; todos
+       los visitantes ven las mismas tres opciones a la vez. */
+    fbVisitLink: '¿Cómo fue tu visita?',
+    fbTitle: (name: string) => `¿Cómo fue tu visita? — ${name} | New Barbershop`,
+    fbDescription: (name: string, phone: string) =>
+      `Cuéntale a ${name} en Orlando cómo fue tu visita: deja una reseña en Google, envía una nota privada al dueño o arregla tu corte gratis dentro de 7 días. Llama al ${phone}.`,
+    fbHeading: (name: string) => `¿Cómo fue tu visita a ${name}?`,
+    fbIntro:
+      'Gracias por visitarnos. Elige la opción que prefieras: una reseña pública, una nota privada para el dueño o un arreglo si algo no quedó bien.',
+    fbReviewHeading: 'Deja una reseña en Google',
+    fbReviewLine:
+      'Las reseñas públicas en Google ayudan a que más vecinos nos encuentren — y nos dicen qué estamos haciendo bien.',
+    fbReviewButton: 'Escribir una reseña en Google',
+    fbOwnerHeading: 'Cuéntale al dueño en privado',
+    fbOwnerLine:
+      'Sugerencias, ideas o lo que prefieras no publicar — este buzón llega directo al dueño.',
+    fbShopLine: (name: string, area: string) => `Estás escribiendo sobre: ${name} (${area})`,
+    fbNameLabel: 'Tu nombre (opcional)',
+    fbPhoneLabel: 'Tu teléfono (opcional)',
+    fbMessageLabel: 'Tu mensaje',
+    fbSendButton: 'Enviar al dueño',
+    fbFixHeading: '¿Algo salió mal? Lo arreglamos',
+    fbFixLine:
+      'Si tu corte no quedó bien, vuelve dentro de los 7 días y te lo arreglamos gratis, sin complicaciones. Llámanos y nos encargamos.',
     readReviews: 'Lee todas nuestras reseñas de Google',
     reviewsHeading: 'Lo que dicen nuestros clientes',
     googleReviewsSuffix: 'reseñas de Google',
@@ -226,6 +281,10 @@ const ES_SLUGS: Record<string, string> = {
   locations: 'ubicaciones',
   'locations/new-barbershop-1': 'ubicaciones/new-barbershop-1',
   'locations/new-barbershop-2': 'ubicaciones/new-barbershop-2',
+  /* Feedback pages (2026-12-26, staging): ES section name is
+     'comentarios', mirroring the other translated core sections. */
+  'feedback/new-barbershop-1': 'comentarios/new-barbershop-1',
+  'feedback/new-barbershop-2': 'comentarios/new-barbershop-2',
 };
 
 /** Path helper: EN is unprefixed, ES lives under /es/ with translated slugs. */

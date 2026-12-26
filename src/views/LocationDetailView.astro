@@ -110,6 +110,12 @@ const statusData = {
               <a href={loc.whatsapp} target="_blank" rel="noopener">{t.waMessageUs}</a>
             </p>
           )}
+          {/* Feedback batch (2026-12-26, staging): one discreet link
+              to this shop's "How was your visit?" page — the same
+              page the in-shop QR cards point at. Additive only. */}
+          <p class="loc-feedback-link">
+            <a href={path(lang, `feedback/${loc.slug}`)}>{t.fbVisitLink}</a>
+          </p>
         </div>
       </div>
     </div>

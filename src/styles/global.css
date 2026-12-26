@@ -1274,3 +1274,34 @@ body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 @media (max-width: 480px) {
   .call-bar--loc a { font-size: 13px; }
 }
+
+/* ——— Feedback batch (2026-12-26, staging): location visit-card
+   feedback link + the "How was your visit?" pages ———
+   The visit-card link is one quiet line under the hours stack.
+   The feedback page lays its three doors out as equal cards in
+   the site's card language (white, 1px --line border, 12px
+   radius): stacked on mobile, three-across on wide screens. All
+   three doors render for every visitor — the CSS never hides,
+   reorders or conditions any of them (review-gating ban). */
+.loc-feedback-link { margin: 12px 0 0; }
+.loc-feedback-link a { font-weight: 700; }
+.fb-shop-line { color: var(--smoke); font-weight: 600; margin: 0 0 6px; }
+.fb-doors { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+@media (min-width: 900px) {
+  .fb-doors { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
+}
+.fb-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px;
+}
+.fb-card h2 { margin-top: 0; font-size: 22px; }
+.fb-card-action { margin: 16px 0 0; }
+.fb-form label { display: block; font-weight: 600; margin: 0 0 12px; }
+.fb-form input[type="text"],
+.fb-form input[type="tel"],
+.fb-form textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  font: inherit; color: var(--ink); background: var(--white);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.fb-form textarea { resize: vertical; }
