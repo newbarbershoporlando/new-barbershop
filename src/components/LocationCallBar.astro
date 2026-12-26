@@ -1,0 +1,36 @@
+---
+/* Website-boost batch (2026-12-26, staging): location pages get their
+   OWN sticky bar instead of the site-wide two-shop bar — one shop per
+   page, so the bar is Call (this shop, primary) + Directions (+
+   WhatsApp on Shop 1 pages ONLY). Rendered by BaseLayout when a page
+   passes barLoc; every other page keeps StickyCallBar unchanged.
+   Tracking contract preserved: the call link keeps cta-call +
+   cta-sticky + data-shop (shop_1 / shop_2) so GTM sees the same
+   sticky-placement clicks as before. The call label span carries
+   data-call-label / data-open-label for the open/closed status script
+   in LocationDetailView (closed state swaps in "Call at [time]").
+   WhatsApp href: loc.whatsapp — the site's recorded Shop 1 link
+   (https://wa.me/message/SOGEVWV7NKT2C1, the number (407) 470-4846
+   in WhatsApp's message-link form). The batch brief named the
+   number form https://wa.me/14074704846, but the QA battery's
+   check 7 pins every wa.me URL site-wide to the recorded link, so
+   the recorded link is used here too and the difference is flagged
+   in the batch report. Shop 2 has NO WhatsApp (loc.whatsapp is
+   null) and never gets the button. */
+import { ui, type Lang } from '../data/ui';
+import type { Location } from '../data/locations';
+
+interface Props { lang: Lang; loc: Location }
+const { lang, loc } = Astro.props;
+const t = ui[lang];
+const shopKey = loc._id === 'shop1' ? 'shop_1' : 'shop_2';
+const callLabel = loc._id === 'shop1' ? t.barCallShop1 : t.barCallShop2;
+---
+
+<div class:list={['call-bar', 'call-bar--loc', loc.whatsapp && 'has-wa']} id="locCallBar" aria-label={t.callToBook}>
+  <a class="cb-call cta-call cta-sticky" data-shop={shopKey} href={loc.phoneHref}><span class="cb-glyph" aria-hidden="true">☎ </span><span data-call-label data-open-label={callLabel}>{callLabel}</span></a>
+  <a class="cb-dir" data-shop={shopKey} href={loc.mapsUrl} target="_blank" rel="noopener">{t.barDirections}</a>
+  {loc.whatsapp && (
+    <a class="cb-wa" data-shop={shopKey} href={loc.whatsapp} target="_blank" rel="noopener">{t.whatsapp}</a>
+  )}
+</div>

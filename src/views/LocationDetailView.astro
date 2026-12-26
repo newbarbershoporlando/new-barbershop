@@ -5,6 +5,12 @@
 // (Premium design item 2, 2026-11-16: the action row moved above the
 // hours table — it rendered below the fold at y≈1039/1126; same
 // elements, classes and data-shop attribution, DOM order only.)
+// Website-boost batch (2026-12-26, staging): a visit card now sits
+// between the hero and the intro (shop photo, live open/closed status,
+// rating + one named review quote, address, hours summary), the page
+// gets its own per-shop sticky bar via BaseLayout's barLoc prop, and
+// an inline script drives the open/closed microcopy. All additive —
+// no existing block was removed or reordered.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HoursTable from '../components/HoursTable.astro';
 import CategoryTiles from '../components/CategoryTiles.astro';
@@ -14,6 +20,7 @@ import BlogBand from '../components/BlogBand.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import { ui, path, INSTAGRAM_URL, type Lang } from '../data/ui';
 import { locations, type Location } from '../data/locations';
+import { reviewsFor } from '../data/reviews';
 import { faqsFor } from '../data/faqs';
 import { pageSeo } from '../data/pages';
 import { locationGraph, faqPageNode, breadcrumbNode } from '../lib/schema';
@@ -31,6 +38,25 @@ const otherKey = scope === 'shop1' ? 'shop_2' : 'shop_1';
 const site = Astro.site!;
 const siteRoot = site.href.replace(/\/$/, '');
 const abs = (slug: string) => new URL(path(lang, slug), site).href;
+// Website-boost batch (2026-12-26): visit-card review quote = the first
+// verbatim quote ReviewsBand renders for this shop (never invented),
+// and the action-row call label (wrapped in a span the status script
+// can swap when the shop is closed).
+const topReview = reviewsFor(loc._id)[0];
+const callBtnLabel = loc._id === 'shop1' ? t.callShop1 : t.callShop2;
+// Open/closed status payload for the inline script at the bottom of
+// this view. Hours stay Sunday-first exactly as stored in
+// locations.ts; the strings are the localized templates from ui.ts
+// with @T (time) / @D (day-name) tokens the script substitutes.
+const statusData = {
+  hours: loc.hours.map((h) => ({ o: h.opens, c: h.closes })),
+  days: loc.hours.map((h) => h.day[lang]),
+  open: t.statusOpenNow('@T'),
+  closedToday: t.statusClosedToday('@T'),
+  closedTomorrow: t.statusClosedTomorrow('@T'),
+  closedDay: t.statusClosedDay('@D', '@T'),
+  callAt: t.callAt('@T'),
+};
 ---
 
 <BaseLayout
@@ -38,8 +64,9 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
   slug={`locations/${loc.slug}`}
   title={seo.title}
   description={seo.description}
+  barLoc={loc}
   jsonLd={[
-    locationGraph(loc, siteRoot, seo.description),
+    locationGraph(loc, siteRoot, seo.description, abs(`locations/${loc.slug}`)),
     faqPageNode(faqsFor(scope), lang),
     breadcrumbNode([
       { name: t.nav.home, url: abs('') },
@@ -50,6 +77,42 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
 >
   <section class="page-hero">
     <div class="wrap"><h1>{loc.h1[lang]}</h1></div>
+  </section>
+
+  {/* Website-boost batch (2026-12-26, staging): above-the-fold visit
+      card — this shop's own real photo, live open/closed status,
+      Google rating + one named verbatim review quote (the same pool
+      ReviewsBand renders below), address and hours summary. Paper
+      background so the light-section alternation still holds (visit
+      card P → intro W → how-it-works P …). The status line's
+      server-rendered text is the hours summary; the inline script at
+      the bottom of this view swaps in the live Open Now / Closed
+      wording computed in America/New_York from the hours payload in
+      data-loc-status. The after-hours WhatsApp line (Shop 1 only)
+      starts hidden and is revealed by the script only while closed. */}
+  <section class="section section--paper" data-loc-status={JSON.stringify(statusData)}>
+    <div class="wrap">
+      <div class="loc-top">
+        <img class="loc-top-photo" src={loc.photo} alt={loc.photoAlt[lang]} loading="eager" fetchpriority="high" decoding="async" width={loc.photoSize?.w ?? 800} height={loc.photoSize?.h ?? 600} />
+        <div class="loc-top-info">
+          <p class="loc-status"><span class="loc-status-dot" data-status-dot aria-hidden="true"></span><span data-status-text>{loc.hoursSummary[lang]}</span></p>
+          <p class="loc-rating"><span class="loc-star" aria-hidden="true">★</span> {loc.rating} · {loc.reviewCount.toLocaleString('en-US')} {t.googleReviewsSuffix}</p>
+          {topReview && (
+            <figure class="loc-quote">
+              <blockquote>“{topReview.text[lang]}”</blockquote>
+              <figcaption>— {topReview.author} · Google</figcaption>
+            </figure>
+          )}
+          <p class="loc-addr">{loc.street}, {loc.city}, {loc.state} {loc.zip}</p>
+          <p class="loc-hours-line">{t.hoursHeading}: {loc.hoursSummary[lang]}</p>
+          {loc.whatsapp && (
+            <p class="loc-afterhours" data-afterhours-wa hidden>
+              <a href={loc.whatsapp} target="_blank" rel="noopener">{t.waMessageUs}</a>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section" data-rv>
@@ -63,7 +126,7 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
 
       <div class="action-row action-row--detail">
         <a class="btn btn--call cta-call cta-page" data-shop={shopKey} href={loc.phoneHref}>
-          ☎ {loc._id === 'shop1' ? t.callShop1 : t.callShop2} · {loc.phoneDisplay}
+          ☎ <span data-call-label data-open-label={callBtnLabel}>{callBtnLabel}</span> · {loc.phoneDisplay}
         </a>
         <a class="btn btn--ghost-light" data-shop={shopKey} href={loc.mapsUrl} target="_blank" rel="noopener">{t.getDirections}</a>
         {loc.whatsapp && (
@@ -76,8 +139,9 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
   </section>
 
   {/* Item 6: light sections alternate strictly on this page —
-      intro W, how-it-works P, photos W, services P, FAQ W,
-      also-visit P, blog W (was W/W/P/W — a 1,732px white run). */}
+      visit card P (website-boost batch), intro W, how-it-works P,
+      photos W, services P, FAQ W, also-visit P, blog W (was W/W/P/W —
+      a 1,732px white run). */}
   <HowItWorks lang={lang} paper shop={scope} />
 
   <section class="section" data-rv>
@@ -124,4 +188,92 @@ const abs = (slug: string) => new URL(path(lang, slug), site).href;
   </section>
 
   <BlogBand lang={lang} />
+
+  {/* Website-boost batch (2026-12-26, staging): open/closed status
+      driver. Reads the hours payload the visit-card section carries
+      (data-loc-status, Sunday-first "HH:MM" pairs in America/New_York
+      terms), computes the shop's state in the visitor's browser
+      against New York time, and updates: the status line + dot, every
+      [data-call-label] (action-row button and sticky bar — closed
+      swaps in "Call at [next opening]"), and the Shop 1 after-hours
+      WhatsApp line (revealed only while closed). No-JS visitors keep
+      the server-rendered hours summary and the normal call labels.
+      Re-checks every minute so an open page flips at closing time. */}
+  <script is:inline>
+    (function () {
+      var holder = document.querySelector('[data-loc-status]');
+      if (!holder) return;
+      var D = null;
+      try { D = JSON.parse(holder.getAttribute('data-loc-status') || 'null'); } catch (e) { return; }
+      if (!D || !D.hours || D.hours.length !== 7) return;
+      function toMins(s) { var p = String(s).split(':'); return (+p[0]) * 60 + (+p[1]); }
+      function fmt(s) {
+        var p = String(s).split(':');
+        var h = +p[0];
+        var m = +p[1];
+        var ap = h >= 12 ? 'PM' : 'AM';
+        var h12 = h % 12;
+        if (h12 === 0) h12 = 12;
+        return m ? h12 + ':' + (m < 10 ? '0' : '') + m + ' ' + ap : h12 + ' ' + ap;
+      }
+      function nyNow() {
+        var parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        }).formatToParts(new Date());
+        var o = {};
+        parts.forEach(function (p) { o[p.type] = p.value; });
+        var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        return { day: days[o.weekday], mins: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+      }
+      function update() {
+        var now = nyNow();
+        var today = D.hours[now.day];
+        var isOpen = now.mins >= toMins(today.o) && now.mins < toMins(today.c);
+        var statusText = document.querySelector('[data-status-text]');
+        var dot = document.querySelector('[data-status-dot]');
+        var nextOpen = null;
+        var off = 0;
+        var idx = now.day;
+        if (isOpen) {
+          if (statusText) statusText.textContent = D.open.replace('@T', fmt(today.c));
+        } else {
+          for (var i = 0; i < 8; i++) {
+            var d = D.hours[(now.day + i) % 7];
+            if (i === 0 && toMins(d.o) <= now.mins) continue;
+            nextOpen = d.o;
+            off = i;
+            idx = (now.day + i) % 7;
+            break;
+          }
+          if (statusText && nextOpen) {
+            var txt =
+              off === 0
+                ? D.closedToday.replace('@T', fmt(nextOpen))
+                : off === 1
+                  ? D.closedTomorrow.replace('@T', fmt(nextOpen))
+                  : D.closedDay.replace('@D', D.days[idx]).replace('@T', fmt(nextOpen));
+            statusText.textContent = txt;
+          }
+        }
+        if (dot) dot.classList.toggle('is-closed', !isOpen);
+        var labels = document.querySelectorAll('[data-call-label]');
+        if (!isOpen && nextOpen) {
+          var closedLabel = D.callAt.replace('@T', fmt(nextOpen));
+          labels.forEach(function (n) { n.textContent = closedLabel; });
+        } else {
+          labels.forEach(function (n) { n.textContent = n.getAttribute('data-open-label'); });
+        }
+        var wa = document.querySelector('[data-afterhours-wa]');
+        if (wa) {
+          if (isOpen) { wa.setAttribute('hidden', ''); } else { wa.removeAttribute('hidden'); }
+        }
+      }
+      update();
+      setInterval(update, 60000);
+    })();
+  </script>
 </BaseLayout>

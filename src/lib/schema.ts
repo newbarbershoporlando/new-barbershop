@@ -1,9 +1,15 @@
-// BarberShop JSON-LD per seo-tracking-plan.md §4: one @graph on the homepage
+// LocalBusiness JSON-LD per seo-tracking-plan.md §4: one @graph on the homepage
 // (Organization + both shops, stable @ids), each location page repeats its own
 // shop's node with the identical @id. NO aggregateRating (Google bans
 // self-serving review markup). geo/hasMap come from the recorded Google Maps
 // place URLs in the content pack (pins: Shop 1 data id 0xd9562e620584cfd4,
 // Shop 2 data id 0xfe777d3b0beb6fcc).
+// Website-boost batch (2026-12-26, staging): the shop node type is now
+// HairSalon — the type the owner's website-boost plan specifies (Google
+// has no separate "BarberShop" rich-result treatment; HairSalon is the
+// LocalBusiness type Google documents for salons/barbers). The node also
+// takes the page's own URL so the ES location pages' schema points at
+// the ES page instead of the EN one.
 
 import { locations, type Location } from '../data/locations';
 import { services } from '../data/services';
@@ -23,9 +29,9 @@ const DAY_SCHEMA: Record<string, string> = {
 
 const EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-export function shopNode(loc: Location, siteUrl: string, description?: string) {
+export function shopNode(loc: Location, siteUrl: string, description?: string, pageUrl?: string) {
   return {
-    '@type': 'BarberShop',
+    '@type': 'HairSalon',
     '@id': `${siteUrl}/#${loc._id}`,
     name: loc.name,
     ...(description ? { description } : {}),
@@ -34,7 +40,7 @@ export function shopNode(loc: Location, siteUrl: string, description?: string) {
     // composite. Fallback keeps the banner if a Sanity-sourced location
     // ever arrives without a photo.
     image: loc.photo ? `${siteUrl}${loc.photo}` : `${siteUrl}/images/banner-wide.webp`,
-    url: `${siteUrl}/locations/${loc.slug}/`,
+    url: pageUrl ?? `${siteUrl}/locations/${loc.slug}/`,
     telephone: loc.phoneDisplay,
     address: {
       '@type': 'PostalAddress',
@@ -88,16 +94,16 @@ export function homeGraph(siteUrl: string) {
   };
 }
 
-export function locationGraph(loc: Location, siteUrl: string, description?: string) {
+export function locationGraph(loc: Location, siteUrl: string, description?: string, pageUrl?: string) {
   return {
     '@context': 'https://schema.org',
-    '@graph': [shopNode(loc, siteUrl, description)],
+    '@graph': [shopNode(loc, siteUrl, description, pageUrl)],
   };
 }
 
 // FAQPage node (seo-impl/faq-schema.md): one per location page, generated
 // from the SAME data the visible FAQ block renders, so schema text always
-// matches page text. Separate block alongside the BarberShop node.
+// matches page text. Separate block alongside the HairSalon node.
 export function faqPageNode(items: Faq[], lang: Lang) {
   return {
     '@context': 'https://schema.org',

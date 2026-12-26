@@ -1225,3 +1225,52 @@ body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 @font-face { font-family: 'Barlow Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 400; font-style: normal; size-adjust: 95.78%; ascent-override: 104.41%; descent-override: 20.88%; line-gap-override: 0%; }
 @font-face { font-family: 'Oswald Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 500; font-style: normal; size-adjust: 76.19%; ascent-override: 156.58%; descent-override: 37.93%; line-gap-override: 0%; }
 @font-face { font-family: 'Oswald Fallback'; src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'); font-weight: 600; font-style: normal; size-adjust: 76.19%; ascent-override: 156.58%; descent-override: 37.93%; line-gap-override: 0%; }
+
+/* ——— Website-boost batch (2026-12-26, staging): location visit card
+   + per-shop sticky bar ———
+   The visit card sits on the paper section under the location hero:
+   a white card in the site's card language (1px --line border, 12px
+   radius) holding the shop's own photo beside its status / rating /
+   quote / address / hours stack. Mobile stacks photo over info.
+   The status dot is green while open and brand red while closed
+   (the status script toggles .is-closed). Pure CSS — no new assets,
+   no layout shift: the photo carries its intrinsic width/height. */
+.loc-top {
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; display: grid; grid-template-columns: 1fr; gap: 18px;
+}
+.loc-top-photo { width: 100%; height: auto; border-radius: 8px; display: block; }
+@media (min-width: 760px) {
+  .loc-top { grid-template-columns: 1.05fr 1fr; gap: 26px; padding: 24px; align-items: start; }
+}
+.loc-status { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+.loc-status-dot { width: 11px; height: 11px; border-radius: 50%; background: #1d9e50; flex: none; }
+.loc-status-dot.is-closed { background: var(--red); }
+.loc-rating { font-weight: 700; margin: 0 0 10px; }
+.loc-star { color: var(--red); }
+.loc-quote { margin: 0 0 12px; }
+.loc-quote blockquote { margin: 0 0 4px; font-style: italic; }
+.loc-quote figcaption { color: var(--smoke); font-size: 15px; }
+.loc-addr { font-weight: 600; margin: 0 0 4px; }
+.loc-hours-line { color: var(--smoke); margin: 0; }
+.loc-afterhours { margin: 12px 0 0; }
+.loc-afterhours[hidden] { display: none; }
+.loc-afterhours a { font-weight: 700; color: #0f7a3f; }
+
+/* Per-shop sticky bar (LocationCallBar): the Call button keeps the
+   shared red treatment from the base .call-bar a rule; Directions
+   steps back to ink and WhatsApp takes the site's WhatsApp green so
+   the three actions read apart at a glance. Same 56px link height
+   as the site-wide bar, so the global body bottom padding (60px +
+   safe area) already keeps page content clear of it. */
+.call-bar--loc { grid-template-columns: 1.25fr 1fr; }
+.call-bar--loc.has-wa { grid-template-columns: 1.3fr 0.95fr 1.05fr; }
+.call-bar--loc a { padding-inline: 4px; text-align: center; }
+.call-bar--loc a + a { border-left-color: rgba(0, 0, 0, 0.35); }
+.call-bar--loc .cb-dir { background: var(--ink); }
+.call-bar--loc .cb-dir:active { background: var(--coal); }
+.call-bar--loc .cb-wa { background: #0f7a3f; }
+.call-bar--loc .cb-wa:active { background: #0a5c2f; }
+@media (max-width: 480px) {
+  .call-bar--loc a { font-size: 13px; }
+}

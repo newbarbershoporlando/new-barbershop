@@ -40,6 +40,17 @@ export const ui = {
     barCallShop1: 'Call Southchase',
     barCallShop2: 'Call Florida Mall',
     whatsapp: 'WhatsApp Us',
+    /* Website-boost batch (2026-12-26, staging): location-page sticky
+       bar + open/closed status strings. Times/days arrive pre-formatted
+       from the status script in LocationDetailView ('@T'/'@D' tokens
+       are baked in by the view via these functions). */
+    barDirections: 'Directions',
+    statusOpenNow: (time: string) => `Open Now · Closes ${time}`,
+    statusClosedToday: (time: string) => `Closed · Opens ${time}`,
+    statusClosedTomorrow: (time: string) => `Closed · Opens ${time} Tomorrow`,
+    statusClosedDay: (day: string, time: string) => `Closed · Opens ${day} at ${time}`,
+    callAt: (time: string) => `Call at ${time}`,
+    waMessageUs: 'Message us on WhatsApp',
     readReviews: 'Read all our Google reviews',
     reviewsHeading: 'What Our Customers Say',
     googleReviewsSuffix: 'Google reviews',
@@ -129,6 +140,15 @@ export const ui = {
     barCallShop1: 'Llamar a Southchase',
     barCallShop2: 'Llamar a Florida Mall',
     whatsapp: 'Escríbenos por WhatsApp',
+    /* Website-boost batch (2026-12-26, staging): ver las notas en EN. */
+    barDirections: 'Cómo llegar',
+    statusOpenNow: (time: string) => `Abierto ahora · Cierra a las ${time}`,
+    statusClosedToday: (time: string) => `Cerrado · Abre hoy a las ${time}`,
+    statusClosedTomorrow: (time: string) => `Cerrado · Abre mañana a las ${time}`,
+    statusClosedDay: (day: string, time: string) =>
+      `Cerrado · Abre el ${day.charAt(0).toLowerCase() + day.slice(1)} a las ${time}`,
+    callAt: (time: string) => `Llama a las ${time}`,
+    waMessageUs: 'Escríbenos por WhatsApp',
     readReviews: 'Lee todas nuestras reseñas de Google',
     reviewsHeading: 'Lo que dicen nuestros clientes',
     googleReviewsSuffix: 'reseñas de Google',
