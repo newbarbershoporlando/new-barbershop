@@ -1553,6 +1553,74 @@ const localPosts: Post[] = [
       },
     ],
   },
+  {
+    _id: 'post-29',
+    slug: 'blog/degradado-fade-taper-guide',
+    image: '/images/blog-29-degradado-guide-v1.webp',
+    imageAlt: {
+      en: 'Close-up of a barber cutting a client\'s hair with electric clippers in a barbershop',
+      es: 'Primer plano de un barbero cortando el cabello de un cliente con máquina en una barbería',
+    },
+    locales: {
+      en: {
+        title: 'Degradado, Fade and Taper: What Each Word Means',
+        seoTitle: 'Degradado, Fade and Taper: A Plain-Language Glossary',
+        metaDescription:
+          'Degradado, fade, taper, skin fade, recorte, delineada — the words Orlando barbers use, explained in plain English and Spanish. Walk-ins welcome. Call (407) 470-4846.',
+        intro:
+          'Walk into a barbershop in south Orlando and you will hear two languages mixed in the same sentence: "un degradado medio con la delineada marcada." If you grew up hearing one set of words and your barber uses another, it is easy to nod along and hope for the best. This glossary fixes that. Below is every word that matters for a fade or a taper — what it means, where it sits on your head, how long it stays sharp, and the exact phrase to say in the chair, in English or in Spanish. Same shop, same cut, no guessing.',
+        closing:
+          'Stop by either shop or call to book your chair. Find both locations and hours on our Contact page.',
+      },
+      es: {
+        title: 'Degradado, fade y taper: qué significa cada uno (guía en español)',
+        seoTitle: 'Degradado, fade y taper: qué significa cada uno',
+        metaDescription:
+          'Degradado, fade, taper, skin fade, recorte y delineada: las palabras que usan los barberos de Orlando, explicadas en español claro. Llama al (407) 470-4846.',
+        intro:
+          'Entra a una barbería en el sur de Orlando y escucharás dos idiomas mezclados en la misma frase: "un degradado medio con la delineada marcada". Si creciste escuchando unas palabras y tu barbero usa otras, es fácil asentir y esperar lo mejor. Este glosario resuelve eso. Abajo está cada palabra que importa para un degradado o un taper: qué significa, dónde va en tu cabeza, cuánto tiempo se mantiene definida y la frase exacta para decirla en la silla, en español o en inglés. La misma barbería, el mismo corte, sin adivinar.',
+        closing:
+          'Pasa por cualquiera de las dos barberías o llama para reservar tu silla. Encuentra ambas ubicaciones y horarios en nuestra página de Contacto.',
+      },
+    },
+    sections: [
+      {
+        heading: { en: 'Degradado means fade — and the height is the whole decision', es: 'Degradado es fade — y la altura es casi toda la decisión' },
+        body: {
+          en: 'A degradado is a fade: the sides blend from short to shorter with no hard line where the length changes, and "fade" is simply the English word for the same blend — in Orlando the two words are used interchangeably, sometimes in the same sentence. What actually changes the cut is the height. A degradado bajo (low fade) starts low, around the ears and the neckline, keeps more hair on the sides, and stays sharp about two to three weeks. A degradado medio (mid fade) starts at the temples and is the balanced middle — sharp for about two weeks. A degradado alto (high fade) starts above the temples, gives the strongest contrast, and shows its grow-out first, in about a week to ten days. When you say the height, you have said most of the cut.',
+          es: 'Un degradado es un fade: los lados se mezclan de corto a más corto, sin ninguna línea marcada donde cambia el largo, y "fade" es simplemente la palabra en inglés para la misma mezcla — en Orlando las dos palabras se usan como sinónimos, a veces en la misma frase. Lo que de verdad cambia el corte es la altura. El degradado bajo (low fade) empieza bajo, alrededor de las orejas y la nuca, conserva más cabello en los lados y se mantiene definido de dos a tres semanas. El degradado medio (mid fade) empieza a la altura de las sienes y es el punto equilibrado: definido por unas dos semanas. El degradado alto (high fade) empieza por encima de las sienes, da el contraste más fuerte y es el primero en mostrar el crecimiento, en una semana a diez días. Cuando dices la altura, ya dijiste casi todo el corte.',
+        },
+      },
+      {
+        heading: { en: 'Skin fade, taper and low taper fade — three different finishes', es: 'Skin fade, taper y low taper fade: tres acabados distintos' },
+        body: {
+          en: 'A skin fade — degradado al ras, also called a bald fade — takes the bottom of the blend all the way down to the skin, so the shortest part has no visible hair at all; it is the sharpest finish we cut and the fastest to soften, at about seven to ten days. A taper is not a full fade at all: only the sideburns and the neckline are blended, and the sides keep their hair, which is why a taper grows out the most gracefully, over three to four weeks. The low taper fade sits between the two — a small, low blend only at the sideburns and neckline — and it is the most-requested cut in our chairs right now; our Style Directory page for the low taper fade shows the cut itself, while our Fade vs Taper post helps you decide which family fits your routine.',
+          es: 'El skin fade — degradado al ras, también llamado bald fade — lleva la parte baja de la mezcla hasta la piel, de modo que la parte más corta no muestra cabello visible; es el acabado más definido que hacemos y el que más rápido se suaviza, en unos siete a diez días. Un taper no es un degradado completo: solo se mezclan las patillas y la nuca, y los lados conservan su cabello, por eso es el corte que crece con más suavidad, en tres a cuatro semanas. El low taper fade (degradado taper bajo) queda entre los dos: una mezcla pequeña y baja, solo en las patillas y la nuca — y es el corte más pedido en nuestras sillas ahora mismo; nuestra página del directorio de estilos sobre el low taper fade muestra el corte en sí, y nuestra publicación Degradado vs. taper te ayuda a decidir qué familia va con tu rutina.',
+        },
+      },
+      {
+        heading: { en: 'The Orlando words: recorte, delineada and perfilado', es: 'Las palabras de Orlando: recorte, delineada y perfilado' },
+        body: {
+          en: 'Three words do heavy work in Orlando that textbooks miss. Recorte is the everyday Puerto Rican word for a haircut itself — if a client asks for "un recorte," he is asking for his regular cut, not for a special style, so a good barber confirms the details before the clippers start. Delineada is the line-up: the hairline, temples and neckline cleaned into sharp, straight edges with a trimmer and razor — the same service English speakers call a line-up, edge-up or shape-up — and it is also the quick between-cuts visit that makes a fade look new again in about ten to fifteen minutes. Perfilado de barba is beard shaping: the cheek line, the neckline and the bulk of the beard sculpted to your face, which is a different service from a simple beard trim that only tidies the length.',
+          es: 'Tres palabras hacen en Orlando un trabajo que los diccionarios no recogen. Recorte es la palabra puertorriqueña de todos los días para el corte de cabello en sí: si un cliente pide "un recorte", está pidiendo su corte de siempre, no un estilo especial, así que un buen barbero confirma los detalles antes de encender la máquina. La delineada es el line-up: la línea del frente, las sienes y la nuca limpias en bordes rectos y definidos con máquina de detalle y navaja — el mismo servicio que en inglés se llama line-up, edge-up o shape-up — y también es la visita rápida entre cortes que hace que un degradado se vea nuevo otra vez en unos diez a quince minutos. El perfilado de barba es esculpir la línea de las mejillas, la línea del cuello y el volumen de la barba según tu cara: un servicio distinto del arreglo simple, que solo ordena el largo.',
+        },
+      },
+      {
+        heading: { en: 'Corte clásico, and máquina vs tijera', es: 'Corte clásico, y máquina vs. tijera' },
+        body: {
+          en: 'Not every cut is a degradado. A corte clásico — a classic or regular cut — keeps the sides covered and shaped with scissors and comb, the way barbers cut hair long before fades had names; plenty of our clients ask for it by saying they do not want a fade at all, and that sentence works perfectly. The other pair worth knowing is a máquina (with clippers) versus a tijera (with scissors): clippers make the blend and the short, even lengths; scissors keep length and movement on top and soften the finish. Most modern cuts use both — clippers on the sides, scissors on top — so if you want it longer or softer on top, say "arriba a tijera" and your barber will know exactly what you mean.',
+          es: 'No todo corte es un degradado. Un corte clásico — el corte regular de siempre — conserva los lados cubiertos y formados con tijera y peine, como se cortaba el cabello mucho antes de que los degradados tuvieran nombre; muchos clientes lo piden diciendo simplemente que no quieren degradado, y esa frase funciona perfecto. El otro par que vale la pena conocer es a máquina versus a tijera: la máquina hace la mezcla y los largos cortos y parejos; la tijera conserva largo y movimiento arriba y suaviza el acabado. La mayoría de los cortes modernos usa las dos — máquina en los lados, tijera arriba — así que si lo quieres más largo o más suave arriba, di "arriba a tijera" y tu barbero sabrá exactamente qué quieres.',
+        },
+      },
+      {
+        heading: { en: 'Say it in the chair — the exact phrases', es: 'Dilo en la silla: las frases exactas' },
+        body: {
+          en: 'For a low fade: "Degradado bajo, y arriba déjalo con largo para peinar" — low fade, leave the top long enough to style. For a skin fade: "Degradado al ras, que se vea la piel abajo" — skin fade, down to the skin at the bottom. For a taper: "Solo taper en las patillas y la nuca, los lados completos" — taper the sideburns and neckline only, keep the sides full. For a line-up between cuts: "Solo la delineada y la nuca" — just the line-up and the neckline. And for the beard: "Perfilado de barba, con la línea de las mejillas marcada" — beard shaping, with a clean cheek line. Say it in whichever language is easier — our barbers work in both. Call to book: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp is available at Southchase.',
+          es: 'Para un degradado bajo: "Degradado bajo, y arriba déjalo con largo para peinar". Para un skin fade: "Degradado al ras, que se vea la piel abajo". Para un taper: "Solo taper en las patillas y la nuca, los lados completos". Para una delineada entre cortes: "Solo la delineada y la nuca". Y para la barba: "Perfilado de barba, con la línea de las mejillas marcada". Dilo en el idioma que te sea más fácil: nuestros barberos trabajan en los dos. Llama para reservar: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp está disponible en Southchase.',
+        },
+      },
+    ],
+  },
 ];
 
 // ——— Sanity swap (wiring guide §6, Blog query verbatim) ———
@@ -1588,7 +1656,7 @@ export function postThumb(post: Post): string {
 
 const CLUSTERS: string[][] = [
   // Fades & styles
-  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-often-haircut-men'],
+  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-often-haircut-men', 'blog/degradado-fade-taper-guide'],
   // Braids, waves & textured hair
   ['blog/braids-orlando', 'blog/braids-aftercare', 'blog/360-waves-routine', 'blog/curly-hair-routine-men', 'blog/orlando-textured-hair-barber'],
   // Beard & grooming habits
