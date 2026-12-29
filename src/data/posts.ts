@@ -502,15 +502,22 @@ const localPosts: Post[] = [
       {
         heading: { en: 'The Schedule by Style', es: 'El calendario según el estilo' },
         body: {
-          en: 'Skin fades: every 1–2 weeks — the contrast against bare skin is the whole look, and it is the first to soften. Regular fades: every 2–3 weeks keeps the blend clean. Tapers: every 3–5 weeks, because the blend only lives at the sideburns and neckline and grows out gently. Classic cuts and longer styles: every 3–6 weeks before the shape collapses. Beards run on their own clock: a line-up every 1–2 weeks, a full trim every 2–4. If your style is not on this list, ask us in the chair — the full menu is on our Services page, and we will put a number on yours.',
-          es: 'Degradados al ras: cada 1–2 semanas; el contraste contra la piel es todo el estilo, y es lo primero que se suaviza. Degradados regulares: cada 2–3 semanas mantiene limpia la mezcla. Tapers: cada 3–5 semanas, porque la mezcla solo vive en las patillas y la nuca y crece con suavidad. Cortes clásicos y estilos más largos: cada 3–6 semanas, antes de que la forma se pierda. La barba tiene su propio reloj: un delineado cada 1–2 semanas y un arreglo completo cada 2–4. Si tu estilo no está en esta lista, pregúntanos en la silla: el menú completo está en nuestra página de Servicios, y le ponemos un número al tuyo.',
+          en: 'Skin fades (zero or bald fades): every 1–2 weeks — the contrast against bare skin is the whole look, and it is the first thing to soften; by day 7 to 10 the edge has visibly blurred, and by week two it reads as a short haircut, not a skin fade, so if you want it at its sharpest, plan on it as a 10-day cut. High fades: about every 2 weeks — the blend sits high where the head curves, so growth shows quickly. Mid fades: every 2–3 weeks, the most forgiving of the true fades. Low fades: every 2–3 weeks, and they grow out the most gracefully, because the blend stays low and close to your natural hairline. Tapers: every 3–4 weeks, because the blend only lives at the sideburns and neckline, so it settles into your natural growth instead of fighting it — the longest runway of any fade. Classic cuts and longer styles: every 3–6 weeks before the shape collapses. Beards run on their own clock: a line-up every 1–2 weeks, a full trim every 2–4. If your style is not on this list, ask us in the chair — the full menu is on our Services page, and we will put a number on yours.',
+          es: 'Degradados al ras (skin fade): cada 1–2 semanas; el contraste contra la piel es todo el estilo, y es lo primero que se suaviza: entre el día 7 y el 10 el borde ya se ve borroso, y a las dos semanas parece un corte corto, no un degradado al ras — si lo quieres en su punto más definido, plánalo como un corte de 10 días. Degradado alto: cada 2 semanas; la mezcla va alta, donde la cabeza se curva, y el crecimiento se nota rápido. Degradado medio: cada 2–3 semanas, el más llevadero de los degradados verdaderos. Degradado bajo: cada 2–3 semanas, y es el que crece con más gracia porque la mezcla queda baja y cerca de tu línea natural. Taper: cada 3–4 semanas, porque la mezcla solo vive en las patillas y la nuca y se funde con tu crecimiento natural en vez de pelear contra él: el mayor tiempo entre cortes de cualquier degradado. Cortes clásicos y estilos más largos: cada 3–6 semanas, antes de que la forma se pierda. La barba tiene su propio reloj: un delineado cada 1–2 semanas y un arreglo completo cada 2–4. Si tu estilo no está en esta lista, pregúntanos en la silla: el menú completo está en nuestra página de Servicios, y le ponemos un número al tuyo.',
+        },
+      },
+      {
+        heading: { en: 'Why Florida Heat Shortens the Clock', es: 'Por qué el calor de Florida acorta el reloj' },
+        body: {
+          en: 'Orlando is harder on a haircut than most places — and hardest on a fade. Sweat breaks down the clean finish and pushes you to rinse or wash more often. Humidity swells the hair shaft, so the top frizzes and the sides look puffier sooner. Hats, helmets and hard hats — theme-park shifts, warehouse and construction work up and down Orange Blossom Trail — flatten the top and rough up the blend daily. And a cut that spends weekends in a pool or at the water parks grows out looking tired faster. None of that means your cut is badly done; it means the two-week mark in Florida is honest in a way it is not in a cooler, drier city. Plan your touch-ups on the Florida calendar, not the internet’s.',
+          es: 'Orlando es más duro con un corte que la mayoría de los lugares, y más duro aún con un degradado. El sudor deshace el acabado limpio y te obliga a enjuagarte o lavarte más seguido. La humedad hincha el cabello, así que la parte de arriba se esponja y los lados se ven más abultados antes. Las gorras, los cascos y el trabajo físico — turnos en los parques temáticos, almacenes y construcción a lo largo de Orange Blossom Trail — aplanan la parte superior y maltratan la mezcla a diario. Y un corte que pasa los fines de semana en la piscina o en los parques acuáticos se ve cansado más rápido. Nada de eso significa que tu corte esté mal hecho; significa que en Florida las dos semanas son honestas de una forma que no lo son en una ciudad más fresca y seca. Planifica tus retoques con el calendario de Florida, no con el de internet.',
         },
       },
       {
         heading: { en: 'Why the Clock Runs at the Same Speed for Everyone', es: 'Por qué el reloj corre igual para todos' },
         body: {
-          en: 'Hair grows about half an inch a month, no matter the style — what changes is how much growth a style can hide. A skin fade shows a week of growth; a classic cut forgives a month. Need to stretch your interval? Two tricks from the chair: ask for a slightly softer blend, which grows out more gracefully, and book a quick line-up and neck cleanup between full cuts — ten minutes that buy you another week or two. (If your calendar runs your cut for work reasons, our Two-Week Haircut Routine post breaks down the professional version of this schedule.)',
-          es: 'El cabello crece alrededor de media pulgada al mes, sin importar el estilo; lo que cambia es cuánto crecimiento puede esconder cada estilo. Un degradado al ras muestra una semana de crecimiento; un corte clásico perdona un mes. ¿Necesitas estirar tu intervalo? Dos trucos de la silla: pide una mezcla un poco más suave, que crece con más gracia, y reserva un delineado y limpieza de cuello rápidos entre cortes completos: diez minutos que te compran una o dos semanas más. (Si tu calendario manda sobre tu corte por motivos de trabajo, nuestra publicación sobre la rutina de corte de dos semanas detalla la versión profesional de este calendario.)',
+          en: 'Hair grows about half an inch a month, no matter the style — what changes is how much growth a style can hide. A skin fade shows a week of growth; a classic cut forgives a month. Need to stretch your interval? The tricks from the chair: ask for a slightly softer blend, which grows out more gracefully, and book a quick line-up and neck cleanup between full cuts — ten to fifteen minutes in the chair that restore the edges and buy you another week or two; on a fade, that one visit is the single biggest difference between a cut that lasts two weeks and one that lasts three. At home, only maintain the edges you can see — the front hairline and around the ears — with a light hand; never chase the blend itself with home clippers, because one wrong guard erases the fade your barber built. Rinse the sweat out at night and keep product on the top only — the faded sides need nothing, and heavy product on short sides just makes growth look greasier. And the simplest trick of all: book your next cut before you leave the chair, on the schedule your style actually keeps — not when it already looks grown out. (If your calendar runs your cut for work reasons, our Two-Week Haircut Routine post breaks down the professional version of this schedule.)',
+          es: 'El cabello crece alrededor de media pulgada al mes, sin importar el estilo; lo que cambia es cuánto crecimiento puede esconder cada estilo. Un degradado al ras muestra una semana de crecimiento; un corte clásico perdona un mes. ¿Necesitas estirar tu intervalo? Los trucos de la silla: pide una mezcla un poco más suave, que crece con más gracia, y reserva un delineado y limpieza de cuello rápidos entre cortes completos: diez a quince minutos en la silla que restauran los bordes y te compran una o dos semanas más; en un degradado, esa visita es la diferencia más grande entre un corte que dura dos semanas y uno que dura tres. En casa mantén solo los bordes que puedes ver — la línea frontal y alrededor de las orejas — con mano ligera; nunca persigas la mezcla con máquinas caseras, porque un peine guía equivocado borra el degradado que tu barbero construyó. Enjuaga el sudor por la noche y usa producto solo en la parte de arriba: los lados degradados no necesitan nada, y el producto pesado en los lados cortos solo hace que el crecimiento se vea grasoso. Y el truco más simple de todos: reserva tu próximo corte antes de levantarte de la silla, con el calendario que tu estilo realmente lleva — no cuando ya se ve crecido. (Si tu calendario manda sobre tu corte por motivos de trabajo, nuestra publicación sobre la rutina de corte de dos semanas detalla la versión profesional de este calendario.)',
         },
       },
       {
@@ -1546,67 +1553,6 @@ const localPosts: Post[] = [
       },
     ],
   },
-  {
-    _id: 'post-29',
-    slug: 'blog/how-long-does-a-fade-last',
-    image: '/images/blog-29-fade-lasts.webp',
-    imageAlt: {
-      en: 'Barber cleaning up the side of a client’s fade with a trimmer, seen from behind the chair',
-      es: 'Barbero repasando el lateral del degradado de un cliente con la máquina, visto desde detrás de la silla',
-    },
-    locales: {
-      en: {
-        title: 'How Long Does a Fade Last? (And How to Make Yours Last Longer in Florida Heat)',
-        seoTitle: 'How Long Does a Fade Last? An Orlando Barber’s Guide',
-        metaDescription:
-          'How long does a fade last? Skin fades stay sharp 1–2 weeks, mid fades 2–3, low fades and tapers 3–4 — plus Florida-heat tips from Orlando barbers. Call (407) 470-4846.',
-        intro:
-          'It is the second question we hear most in the chair, right after “how often should I get a haircut?”: how long does a fade last? The honest answer: a fade never stops growing out — it stops looking sharp. Hair grows about half an inch a month for everyone, but each type of fade can hide a different amount of that growth before the blend softens and the edges blur. Here is the real timeline, fade by fade, and what we tell our own clients in south Orlando about stretching it — because Florida heat and humidity are working against your cut every single day.',
-        closing:
-          'Stop by either shop or call to book your chair. Find both locations and hours on our Contact page.',
-      },
-      es: {
-        title: '¿Cuánto dura un degradado? (Y cómo hacer que dure más con el calor de Florida)',
-        seoTitle: '¿Cuánto dura un degradado? Guía de un barbero en Orlando',
-        metaDescription:
-          '¿Cuánto dura un degradado? Al ras: 1–2 semanas; medio: 2–3; bajo y taper: 3–4. Consejos de barberos en Orlando para que dure más con la humedad. Llama al (407) 470-4846.',
-        intro:
-          'Es la segunda pregunta que más escuchamos en la silla, justo después de “¿cada cuánto debo cortarme el cabello?”: ¿cuánto dura un degradado? La respuesta honesta: un degradado nunca deja de crecer — deja de verse definido. El cabello crece alrededor de media pulgada al mes para todos, pero cada tipo de degradado esconde una cantidad distinta de ese crecimiento antes de que la mezcla se suavice y los bordes se borren. Aquí está el calendario real, degradado por degradado, y lo que les decimos a nuestros propios clientes en el sur de Orlando para estirarlo — porque el calor y la humedad de Florida trabajan contra tu corte todos los días.',
-        closing:
-          'Pasa por cualquiera de las dos barberías o llama para reservar tu silla. Encuentra ambas ubicaciones y horarios en nuestra página de Contacto.',
-      },
-    },
-    sections: [
-      {
-        heading: { en: 'The Honest Timeline, by Fade Type', es: 'El calendario honesto, según el tipo de degradado' },
-        body: {
-          en: 'Skin fades (zero/bald fades): 1–2 weeks. The whole look is the contrast between bare skin and hair, and that contrast is the first thing to soften — by day 7 to 10 the edge has visibly blurred, and by week two it reads as a short haircut, not a skin fade. High fades: about 2 weeks; the blend sits high where the head curves, so growth shows quickly. Mid fades: 2–3 weeks, the most forgiving of the true fades. Low fades: 2–3 weeks, and they grow out the most gracefully because the blend stays low and close to your natural hairline. Tapers: 3–4 weeks — the blend only lives at the sideburns and neckline, so it fades into your natural growth instead of fighting it. If you want the longest runway between cuts, a low fade or a taper is the honest pick; if you want the sharpest look, a skin fade is a 10-day cut and you should plan on it.',
-          es: 'Degradado al ras (skin fade): de 1 a 2 semanas. Todo el estilo es el contraste entre la piel y el cabello, y ese contraste es lo primero que se suaviza: entre el día 7 y el 10 el borde ya se ve borroso, y a las dos semanas parece un corte corto, no un degradado al ras. Degradado alto: unas 2 semanas; la mezcla va alta, donde la cabeza se curva, y el crecimiento se nota rápido. Degradado medio: de 2 a 3 semanas, el más llevadero de los degradados verdaderos. Degradado bajo: de 2 a 3 semanas, y es el que crece con más gracia porque la mezcla queda baja y cerca de tu línea natural. Taper: de 3 a 4 semanas — la mezcla solo vive en las patillas y la nuca, así que se funde con tu crecimiento natural en vez de pelear contra él. Si quieres el mayor tiempo entre cortes, el degradado bajo o el taper son la elección honesta; si quieres el look más definido, el degradado al ras es un corte de 10 días y debes planearlo así.',
-        },
-      },
-      {
-        heading: { en: 'Why Florida Heat Shortens the Clock', es: 'Por qué el calor de Florida acorta el reloj' },
-        body: {
-          en: 'Orlando is harder on a fade than most places. Sweat breaks down the clean finish and pushes you to rinse or wash more often. Humidity swells the hair shaft, so the top frizzes and the sides look puffier sooner. Hats, helmets and hard hats — theme-park shifts, warehouse and construction work up and down Orange Blossom Trail — flatten the top and rough up the blend daily. And a fade that spends weekends in a pool or at the water parks grows out looking tired faster. None of that means your fade is badly cut; it means the two-week mark in Florida is honest in a way it is not in a cooler, drier city. Plan your touch-ups on the Florida calendar, not the internet’s.',
-          es: 'Orlando es más duro con un degradado que la mayoría de los lugares. El sudor deshace el acabado limpio y te obliga a enjuagarte o lavarte más seguido. La humedad hincha el cabello, así que la parte de arriba se esponja y los lados se ven más abultados antes. Las gorras, los cascos y el trabajo físico — turnos en los parques temáticos, almacenes y construcción a lo largo de Orange Blossom Trail — aplanan la parte superior y maltratan la mezcla a diario. Y un degradado que pasa los fines de semana en la piscina o en los parques acuáticos se ve cansado más rápido. Nada de eso significa que tu corte esté mal hecho; significa que en Florida las dos semanas son honestas de una forma que no lo son en una ciudad más fresca y seca. Planifica tus retoques con el calendario de Florida, no con el de internet.',
-        },
-      },
-      {
-        heading: { en: 'How to Make Your Fade Last Longer', es: 'Cómo hacer que tu degradado dure más' },
-        body: {
-          en: 'Four things actually work. First, book a line-up and neck cleanup between full cuts — ten to fifteen minutes in the chair restores the edges, and it is the single biggest difference between a fade that lasts two weeks and one that lasts three. Second, when you sit down, ask for a slightly softer blend: a gentler transition grows out more gracefully than a hard, high-contrast one. Third, at home, only maintain the edges you can see — the front hairline and around the ears — with a light hand; never chase the blend itself with home clippers, because one wrong guard erases the fade your barber built. Fourth, rinse the sweat out at night and keep product on the top only — the faded sides need nothing, and heavy product on short sides just makes growth look greasier. And the simplest trick of all: book your next cut before you leave the chair, on the schedule your fade actually keeps — not when it already looks grown out.',
-          es: 'Cuatro cosas sí funcionan. Primero, reserva un delineado y limpieza de cuello entre cortes completos: diez a quince minutos en la silla restauran los bordes, y es la diferencia más grande entre un degradado que dura dos semanas y uno que dura tres. Segundo, al sentarte, pide una mezcla un poco más suave: una transición más gentil crece con más gracia que una de alto contraste. Tercero, en casa mantén solo los bordes que puedes ver — la línea frontal y alrededor de las orejas — con mano ligera; nunca persigas la mezcla con máquinas caseras, porque un peine guía equivocado borra el degradado que tu barbero construyó. Cuarto, enjuaga el sudor por la noche y usa producto solo en la parte de arriba: los lados degradados no necesitan nada, y el producto pesado en los lados cortos solo hace que el crecimiento se vea grasoso. Y el truco más simple de todos: reserva tu próximo corte antes de levantarte de la silla, con el calendario que tu degradado realmente lleva — no cuando ya se ve crecido.',
-        },
-      },
-      {
-        heading: { en: 'Keep It Sharp — Book the Touch-Up', es: 'Manténlo definido — reserva tu retoque' },
-        body: {
-          en: 'Call to book: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp is available at Southchase.',
-          es: 'Llama para reservar: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp está disponible en Southchase.',
-        },
-      },
-    ],
-  },
 ];
 
 // ——— Sanity swap (wiring guide §6, Blog query verbatim) ———
@@ -1642,13 +1588,13 @@ export function postThumb(post: Post): string {
 
 const CLUSTERS: string[][] = [
   // Fades & styles
-  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-long-does-a-fade-last'],
+  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-often-haircut-men'],
   // Braids, waves & textured hair
   ['blog/braids-orlando', 'blog/braids-aftercare', 'blog/360-waves-routine', 'blog/curly-hair-routine-men', 'blog/orlando-textured-hair-barber'],
   // Beard & grooming habits
   ['blog/beard-care-at-home', 'blog/are-beards-attractive', 'blog/beard-shaping-sensitive-skin', 'blog/men-grooming-habits'],
   // Hair care & routine
-  ['blog/how-often-wash-hair-men', 'blog/best-hair-product-for-men', 'blog/how-often-haircut-men', 'blog/two-week-haircut-routine-professionals'],
+  ['blog/how-often-wash-hair-men', 'blog/best-hair-product-for-men', 'blog/two-week-haircut-routine-professionals'],
   // Local & visits
   ['blog/haircut-near-florida-mall', 'blog/haircut-layover-orlando-airport', 'blog/haircut-orange-blossom-trail-car-shopping', 'blog/new-car-haircut', 'blog/holiday-haircuts-orlando'],
   // The shop & fresh starts
