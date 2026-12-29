@@ -990,6 +990,31 @@ table.hours tr.today td { color: var(--red-dark); font-weight: 700; }
 .post-locations { margin-top: 36px; }
 .post-hero-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin-bottom: 28px; }
 
+/* ——— Style Directory (2026-12-28, staging) ———
+   Hub + style pages. Cards reuse .post-cards/.card; the filter bar
+   only shows/hides what is already in the static HTML ([hidden]
+   wins over the card/section display rules by construction here). */
+.glance-box { background: var(--paper); border-radius: 12px; padding: 20px 24px; margin: 28px 0; }
+.glance-box dl { margin: 0; }
+.glance-row { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(18,6,8,0.10); }
+.glance-row:last-child { border-bottom: 0; }
+.glance-row dt { font-weight: 700; min-width: 132px; }
+.glance-row dd { margin: 0; }
+.style-strip { background: var(--paper); border-radius: 12px; padding: 18px 22px; margin-bottom: 28px; }
+.style-strip p { margin: 0; }
+.style-filters { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.style-filters label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.style-filters select, .style-filters input { padding: 10px 12px; border: 1px solid #d8cfc9; border-radius: 8px; font: inherit; font-weight: 400; background: var(--white); color: var(--ink); }
+.style-filters-search { flex: 1 1 200px; }
+.style-sec { margin-top: 40px; scroll-margin-top: 84px; }
+.style-sec > h2 { border-bottom: 3px solid var(--red); padding-bottom: 6px; }
+.style-sec[hidden], .card[hidden] { display: none; }
+.style-meta { color: var(--smoke); font-size: 15px; margin-bottom: 0; }
+.style-roadmap { margin-top: 48px; }
+.roadmap-list li { margin-bottom: 10px; }
+.style-bottom { margin-top: 48px; }
+.style-empty { background: var(--paper); border-radius: 12px; padding: 16px 20px; }
+
 /* ——— Blog band ——— */
 .blog-band { text-align: center; }
 .blog-band .in { max-width: 720px; margin: 0 auto; }

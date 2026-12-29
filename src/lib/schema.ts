@@ -183,3 +183,31 @@ export function breadcrumbNode(items: { name: string; url: string }[]) {
     })),
   };
 }
+
+// Service node for a Style Directory page (plan 2026-12-28 §3):
+// provider references the two shops by their stable homepage-graph
+// @ids; areaServed is Orlando. NO `offers` (no prices, ever) and NO
+// aggregateRating (banned site-wide).
+export function styleServiceNode(args: {
+  siteUrl: string;
+  pageUrl: string;
+  name: string;
+  description: string;
+  lang: Lang;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: args.name,
+    description: args.description,
+    url: args.pageUrl,
+    inLanguage: args.lang,
+    areaServed: { '@type': 'City', name: 'Orlando' },
+    provider: locations.map((loc) => ({
+      '@type': 'HairSalon',
+      '@id': `${args.siteUrl}/#${loc._id}`,
+      name: loc.name,
+      url: `${args.siteUrl}/locations/${loc.slug}/`,
+    })),
+  };
+}

@@ -1,0 +1,140 @@
+---
+/* Style Directory page (plan 2026-12-28 §3): the fixed 10-section
+   skeleton — hero + call block, at-a-glance box, what it is, who it
+   suits, lasts & maintenance, tell-your-barber script, how we cut it,
+   variations (plain text until each sibling ships), FAQ, book-this-cut.
+   Schema: Service (no offers, no aggregateRating) + BreadcrumbList. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, path, type Lang } from '../data/ui';
+import { shop1, shop2, locations } from '../data/locations';
+import { getStyle } from '../data/styles';
+import { breadcrumbNode, styleServiceNode } from '../lib/schema';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const style = getStyle(slug.replace(/^styles\//, ''));
+const page = style.page!;
+const loc = page[lang];
+const site = Astro.site!;
+const siteRoot = site.href.replace(/\/$/, '');
+const pageUrl = new URL(path(lang, `styles/${style.slug}`), site).href;
+const hubUrl = new URL(path(lang, 'styles'), site).href;
+const homeUrl = new URL(path(lang, ''), site).href;
+const walkInsLine = lang === 'en' ? 'Walk-ins welcome.' : 'Se aceptan clientes sin cita (walk-ins).';
+const bookWalkIns =
+  lang === 'en'
+    ? 'Walk-ins welcome at both shops. Booking is by phone — no forms, no apps.'
+    : 'Se aceptan clientes sin cita en ambas barberías. Las reservas son por teléfono — sin formularios ni aplicaciones.';
+---
+
+<BaseLayout
+  lang={lang}
+  slug={`styles/${style.slug}`}
+  title={loc.seoTitle}
+  description={loc.metaDescription}
+  jsonLd={[
+    styleServiceNode({
+      siteUrl: siteRoot,
+      pageUrl,
+      name: loc.title,
+      description: loc.metaDescription,
+      lang,
+    }),
+    breadcrumbNode([
+      { name: lang === 'en' ? 'Home' : 'Inicio', url: homeUrl },
+      { name: lang === 'en' ? 'Style Directory' : 'Directorio de estilos', url: hubUrl },
+      { name: loc.title, url: pageUrl },
+    ]),
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="post-body">
+        <h1>{loc.h1}</h1>
+        <img class="post-hero-img" src={style.photo} alt={style.imageAlt![lang]} width="1024" height="682" fetchpriority="high" />
+        <p>{loc.intro}</p>
+        <div class="btn-stack" style="margin-top:20px">
+          <a class="btn btn--call cta-call cta-page" data-shop="shop_1" href={shop1.phoneHref}>☎ {t.callShop1} · {shop1.phoneDisplay}</a>
+          <a class="btn btn--call cta-call cta-page" data-shop="shop_2" href={shop2.phoneHref}>☎ {t.callShop2} · {shop2.phoneDisplay}</a>
+        </div>
+        <p style="margin-top:14px">{walkInsLine}</p>
+
+        <div class="glance-box">
+          <dl>
+            {loc.glance.map((row) => (
+              <div class="glance-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <h2>{loc.headings.whatItIs}</h2>
+        {loc.whatItIs.map((p) => <p>{p}</p>)}
+
+        <h2>{loc.headings.whoItSuits}</h2>
+        {loc.whoItSuits.map((p) => <p>{p}</p>)}
+
+        <h2>{loc.headings.lasts}</h2>
+        {loc.lasts.map((p) => <p>{p}</p>)}
+        <p>
+          {loc.lastsBlogLead}<a href={path(lang, 'blog/how-often-haircut-men')}>{loc.lastsBlogLabel}</a>.
+        </p>
+
+        <h2>{loc.headings.script}</h2>
+        <p>{lang === 'en' ? 'Say it like this — in either chair, in English or Spanish:' : 'Pídelo así — en cualquiera de las dos sillas, en español o en inglés:'}</p>
+        <ul>
+          {loc.script.map((line) => <li>{line}</li>)}
+        </ul>
+
+        <h2>{loc.headings.howWeCut}</h2>
+        <ol>
+          {loc.howWeCut.map((step) => <li>{step}</li>)}
+        </ol>
+        {style.secondaryImage && (
+          <img class="post-hero-img" src={style.secondaryImage} alt={style.secondaryAlt![lang]} width="1024" height="682" loading="lazy" decoding="async" />
+        )}
+        <p>
+          {loc.serviceLead}<a href={`${path(lang, 'services')}#${style.serviceAnchor}`}>{loc.serviceName}</a>{loc.serviceTail}
+        </p>
+
+        <h2>{loc.headings.variations}</h2>
+        <ul>
+          {loc.variations.map((v) => (
+            <li><strong>{v.name}</strong> — {v.note}</li>
+          ))}
+        </ul>
+
+        <h2>{loc.headings.faq}</h2>
+        {loc.faqs.map((f) => (
+          <>
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </>
+        ))}
+
+        <h2>{loc.headings.book}</h2>
+        {locations.map((l) => (
+          <p>
+            <strong>{l.name} — {l.area[lang]}</strong> · {l.street}, {l.city}, {l.state} {l.zip}
+            <br />
+            {l._id === 'shop1'
+              ? (lang === 'en' ? 'Open daily 8:00 AM – 10:30 PM' : 'Abierto todos los días 8:00 AM – 10:30 PM')
+              : (lang === 'en' ? 'Sun–Wed 9:00 AM – 8:00 PM · Thu–Sat 9:00 AM – 10:00 PM' : 'Dom–Mié 9:00 AM – 8:00 PM · Jue–Sáb 9:00 AM – 10:00 PM')}
+            <br />
+            <a class="cta-call cta-page" data-shop={l._id === 'shop1' ? 'shop_1' : 'shop_2'} href={l.phoneHref}>{l._id === 'shop1' ? t.callShop1 : t.callShop2} · {l.phoneDisplay}</a>
+            {l._id === 'shop1' && <> · {loc.whatsappNote}</>}
+            <br />
+            <a href={path(lang, `locations/${l.slug}`)}>{loc.directionsLabel}</a>
+          </p>
+        ))}
+        <p>{bookWalkIns}</p>
+        <p>
+          {loc.closingLead}<a href={path(lang, 'styles')}>{loc.closingLinkLabel}</a>{loc.closingTail}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -289,6 +289,11 @@ const ES_SLUGS: Record<string, string> = {
      'comentarios', mirroring the other translated core sections. */
   'feedback/new-barbershop-1': 'comentarios/new-barbershop-1',
   'feedback/new-barbershop-2': 'comentarios/new-barbershop-2',
+  /* Style Directory (2026-12-28, staging): ES section name is
+     'estilos'; style slugs stay shared across locales, exactly like
+     the blog. */
+  styles: 'estilos',
+  'styles/low-taper-fade': 'estilos/low-taper-fade',
 };
 
 /** Path helper: EN is unprefixed, ES lives under /es/ with translated slugs. */

@@ -1,0 +1,879 @@
+// Structured content — Style Directory (owner-approved plan
+// 2026-12-28, Style-Directory-Plan-2026-12-28.md). Mirrors the posts.ts
+// data pattern: one entry per style with the shared (English) slug in
+// both locales; ES pages live under /es/estilos/ via the ES_SLUGS map
+// in ui.ts.
+//
+// STATUS RULE (owner decision 2026-12-28, "Option B + roadmap"):
+//   live      → renders as a clickable card on the hub + has a page
+//   roadmap   → renders on the hub ONLY as a plain-text roadmap item
+//               (no link, no button, no placeholder page)
+//   inventory → renders NOWHERE; data only, until its page ships
+// Shipping a style page = write its `page` content + flip status to
+// 'live'. Never create a placeholder page for an unbuilt style.
+//
+// HARD RULES for every string in this file: no prices (the price FAQ
+// answers "call for prices" only), call-only booking, no dreadlock /
+// locs content, no hair-coloring mentions, no customer-facing email,
+// WhatsApp is Shop 1 only, ES copy uses "degradado" (never
+// "desvanecido"), stock photos are illustrative only (alt text
+// describes the scene, never the shops' own work).
+
+import type { LocalizedString } from './locations';
+
+export type StyleStatus = 'live' | 'roadmap' | 'inventory';
+export type StyleCategoryId =
+  | 'fades'
+  | 'tapers'
+  | 'classic-modern'
+  | 'beard-styles'
+  | 'kids'
+  | 'fixes';
+export type HairType = 'straight' | 'wavy' | 'curly' | 'textured';
+export type TopLength = 'short' | 'medium' | 'long';
+export type Upkeep = 'low' | 'medium' | 'high';
+
+export interface StyleCardLocale {
+  name: string;
+  oneLiner: string;
+}
+
+export interface StylePageLocale {
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  intro: string;
+  glance: { label: string; value: string }[];
+  headings: {
+    whatItIs: string;
+    whoItSuits: string;
+    lasts: string;
+    script: string;
+    howWeCut: string;
+    variations: string;
+    faq: string;
+    book: string;
+  };
+  whatItIs: string[];
+  whoItSuits: string[];
+  lasts: string[];
+  /** Link line appended after the lasts paragraphs → how-often post:
+      lastsBlogLead + <a lastsBlogLabel> + '.'. */
+  lastsBlogLead: string;
+  lastsBlogLabel: string;
+  script: string[];
+  howWeCut: string[];
+  /** §7 closing paragraph, split around the service link:
+      lead + <a serviceName> + tail. */
+  serviceLead: string;
+  serviceName: string;
+  serviceTail: string;
+  variations: { name: string; note: string }[];
+  faqs: { q: string; a: string }[];
+  /** §10 shop-block extras. */
+  whatsappNote: string;
+  directionsLabel: string;
+  /** §10 closing line, split around the hub link:
+      closingLead + <a closingLinkLabel> + closingTail. */
+  closingLead: string;
+  closingLinkLabel: string;
+  closingTail: string;
+}
+
+export interface StyleEntry {
+  _id: string;
+  slug: string;
+  category: StyleCategoryId;
+  status: StyleStatus;
+  /** Filter tags. Empty array = not applicable (beard styles). */
+  hairTypes: HairType[];
+  topLength: TopLength[];
+  upkeep: Upkeep;
+  lastsWeeks?: string;
+  /** Processed site image (live pages): /images/<family>.webp */
+  photo?: string;
+  imageAlt?: LocalizedString;
+  secondaryImage?: string;
+  secondaryAlt?: LocalizedString;
+  /** blog-images library source filename (photo mapping of record). */
+  photoSource?: string;
+  /** Services-page group anchor this style belongs to. */
+  serviceAnchor?: string;
+  locales: { en: StyleCardLocale; es: StyleCardLocale };
+  page?: { en: StylePageLocale; es: StylePageLocale };
+}
+
+/* ——— Categories (hub sections, in hub order) ——— */
+
+export interface StyleCategory {
+  id: StyleCategoryId;
+  heading: LocalizedString;
+  description: LocalizedString;
+}
+
+export const styleCategories: StyleCategory[] = [
+  {
+    id: 'fades',
+    heading: { en: 'Fades', es: 'Degradados (fades)' },
+    description: {
+      en: 'A fade blends the sides from short to shorter — down to the skin if you want it — with no hard line where the length changes. The only real choice is where the fade starts: low around the ears, mid at the temples, or high above them. Lower starts look softer and keep more hair; higher starts look sharper and grow out faster. Every fade we cut is finished with a clean neckline.',
+      es: 'Un degradado mezcla los lados de corto a más corto — hasta la piel si así lo quieres — sin ninguna línea marcada donde cambia el largo. La única decisión real es dónde empieza el degradado: bajo, alrededor de las orejas; medio, a la altura de las sienes; o alto, por encima de ellas. Los comienzos bajos se ven más suaves y conservan más cabello; los altos se ven más definidos y crecen más rápido. Todo degradado que hacemos termina con la nuca limpia.',
+    },
+  },
+  {
+    id: 'tapers',
+    heading: { en: 'Tapers', es: 'Tapers' },
+    description: {
+      en: 'A taper cleans up only the edges — the sideburns and the neckline — and keeps real hair on the sides. It’s the cut for men who want to look sharp without a fade: professional, natural, and the slowest of all our cuts to grow out. The low taper fade is the most-requested cut of 2026 for exactly that reason.',
+      es: 'Un taper limpia solo los bordes — las patillas y la nuca — y conserva cabello de verdad en los lados. Es el corte para quien quiere verse definido sin un degradado completo: profesional, natural y el que más tarda en crecer de todos nuestros cortes. El degradado taper bajo es el corte más pedido de 2026 exactamente por eso.',
+    },
+  },
+  {
+    id: 'classic-modern',
+    heading: { en: 'Classic & Modern Cuts', es: 'Cortes clásicos y modernos' },
+    description: {
+      en: 'The scissor-and-clipper cuts that never leave the menu: buzz cuts, crew cuts, crops, side parts, pompadours — and the modern names our clients ask for, like the Edgar and the modern mullet. Some need length on top and two minutes of styling; some need nothing at all. Each guide says honestly which is which.',
+      es: 'Los cortes de tijera y máquina que nunca salen del menú: rapados, crew, crop, raya lateral, pompadour — y los nombres modernos que nuestros clientes piden, como el Edgar y el mullet moderno. Algunos necesitan largo arriba y dos minutos de peinado; otros no necesitan nada. Cada guía dice con honestidad cuál es cuál.',
+    },
+  },
+  {
+    id: 'beard-styles',
+    heading: { en: 'Beard Styles', es: 'Estilos de barba' },
+    description: {
+      en: 'A beard trim keeps your length tidy; beard shaping sculpts the cheek line, the neckline and the bulk to your face — a different service, and the one that makes a beard look deliberate. From a full beard to a goatee to clean stubble, every beard style here is finished with straight-razor detail work.',
+      es: 'Un arreglo de barba mantiene tu largo ordenado; el perfilado esculpe la línea de las mejillas, el cuello y el volumen según tu cara — un servicio diferente, y el que hace que una barba se vea intencional. Desde la barba completa hasta la perilla y la barba de pocos días, todo estilo de barba aquí se termina con detalle a navaja clásica.',
+    },
+  },
+  {
+    id: 'kids',
+    heading: { en: 'Kids', es: 'Niños' },
+    description: {
+      en: 'Kids’ cuts get the same menu as the grown-ups — fades, tapers and classic cuts — in a patient chair, at the child’s pace. First haircuts, school-ready fades, and father-and-son visits in side-by-side chairs. Quiet weekday mornings are the calmest time to bring a little one in.',
+      es: 'Los cortes para niños tienen el mismo menú que los adultos — degradados, taper y cortes clásicos — en una silla paciente, al ritmo del niño. Primeros cortes, degradados listos para la escuela y visitas de padre e hijo en sillas lado a lado. Las mañanas tranquilas entre semana son el momento más calmado para traer a los pequeños.',
+    },
+  },
+  {
+    id: 'fixes',
+    heading: { en: 'Fixes & Special Cases', es: 'Correcciones y casos especiales' },
+    description: {
+      en: 'The honest-advice section: a line-up to make any cut look new again, designs cut to your photo, the cuts that work with a receding hairline or thinning hair instead of against it, curly cuts done for the curl pattern, and corrective cuts when someone else got it wrong. No treatments, no promises we can’t keep — just the right cut.',
+      es: 'La sección de consejos honestos: un delineado para que cualquier corte se vea nuevo otra vez, diseños cortados según tu foto, los cortes que trabajan con tus entradas o tu cabello fino en vez de contra ellos, cortes para rizos hechos para tu patrón de rizo, y cortes correctivos cuando otro lugar lo hizo mal. Sin tratamientos ni promesas que no podamos cumplir — solo el corte correcto.',
+    },
+  },
+];
+
+/* ——— Hub chrome (both locales) ——— */
+
+export const styleHub = {
+  seoTitle: {
+    en: 'Men’s Haircut & Style Directory in Orlando — New Barbershop',
+    es: 'Directorio de cortes y estilos para hombre en Orlando — New Barbershop',
+  } as LocalizedString,
+  metaDescription: {
+    en: 'Every cut we do, explained: fades, tapers, classic cuts, beard styles and kids’ cuts in Orlando — what each style is, who it suits and what to ask for. Call (407) 470-4846.',
+    es: 'Todos los cortes que hacemos, explicados: degradados, taper, cortes clásicos, estilos de barba y cortes para niños en Orlando — qué es cada estilo y qué pedir. Llama al (407) 470-4846.',
+  } as LocalizedString,
+  h1: {
+    en: 'Men’s Haircut & Style Directory — Orlando',
+    es: 'Directorio de cortes y estilos para hombre — Orlando',
+  } as LocalizedString,
+  intro: {
+    en: 'The cuts we do, explained one style at a time: what the style is, who it suits, how long it stays sharp, and the exact words to say in the chair. We’re adding new style guides every week — pick your cut here, then call either shop and ask for it by name. Walk-ins are always welcome, and our barbers work in English and Spanish.',
+    es: 'Los cortes que hacemos, explicados estilo por estilo: qué es el estilo, a quién le queda bien, cuánto tiempo se mantiene definido y las palabras exactas para pedirlo en la silla. Agregamos guías de estilos nuevas cada semana — elige tu corte aquí y luego llama a cualquiera de las dos barberías y pídelo por su nombre. Siempre aceptamos clientes sin cita, y nuestros barberos trabajan en español y en inglés.',
+  } as LocalizedString,
+  hero: '/images/style-hub-v1.webp',
+  heroAlt: {
+    en: 'Barber chairs and mirrors along the counter inside a barbershop',
+    es: 'Sillas de barbero y espejos a lo largo del mostrador dentro de una barbería',
+  } as LocalizedString,
+  /* "Not sure what to ask for?" routing strip. */
+  strip: {
+    heading: { en: 'Not sure what to ask for?', es: '¿No sabes qué pedir?' } as LocalizedString,
+    routes: [
+      {
+        q: { en: 'Want it short and sharp on the sides?', es: '¿Lo quieres corto y definido en los lados?' } as LocalizedString,
+        label: { en: 'Fades', es: 'Degradados' } as LocalizedString,
+        anchor: 'fades',
+      },
+      {
+        q: { en: 'Prefer to keep the sides covered?', es: '¿Prefieres conservar el cabello en los lados?' } as LocalizedString,
+        label: { en: 'Tapers', es: 'Tapers' } as LocalizedString,
+        anchor: 'tapers',
+      },
+      {
+        q: { en: 'Growing a beard, or cleaning one up?', es: '¿Te estás dejando la barba, o quieres arreglarla?' } as LocalizedString,
+        label: { en: 'Beard Styles', es: 'Estilos de barba' } as LocalizedString,
+        anchor: 'beard-styles',
+      },
+      {
+        q: { en: 'Bringing your son?', es: '¿Traes a tu hijo?' } as LocalizedString,
+        label: { en: 'Kids', es: 'Niños' } as LocalizedString,
+        anchor: 'kids',
+      },
+    ],
+    blogQ: { en: 'Still deciding? Read', es: '¿Todavía decidiendo? Lee' } as LocalizedString,
+    blogLabel: {
+      en: 'Fade vs Taper: What’s the Difference?',
+      es: 'Degradado vs taper: ¿cuál es la diferencia?',
+    } as LocalizedString,
+    blogSlug: 'blog/fade-vs-taper',
+  },
+  /* Filter bar labels (client-side only — see StyleIndexView). */
+  filters: {
+    category: { en: 'Category', es: 'Categoría' } as LocalizedString,
+    hairType: { en: 'Hair type', es: 'Tipo de cabello' } as LocalizedString,
+    topLength: { en: 'Length on top', es: 'Largo arriba' } as LocalizedString,
+    upkeep: { en: 'Upkeep', es: 'Mantenimiento' } as LocalizedString,
+    search: { en: 'Search by name', es: 'Buscar por nombre' } as LocalizedString,
+    any: { en: 'All', es: 'Todos' } as LocalizedString,
+    hair: {
+      straight: { en: 'Straight', es: 'Liso' } as LocalizedString,
+      wavy: { en: 'Wavy', es: 'Ondulado' } as LocalizedString,
+      curly: { en: 'Curly', es: 'Rizado' } as LocalizedString,
+      textured: { en: 'Textured', es: 'Texturizado' } as LocalizedString,
+    } as Record<HairType, LocalizedString>,
+    top: {
+      short: { en: 'Short', es: 'Corto' } as LocalizedString,
+      medium: { en: 'Medium', es: 'Medio' } as LocalizedString,
+      long: { en: 'Long', es: 'Largo' } as LocalizedString,
+    } as Record<TopLength, LocalizedString>,
+    upkeepLevels: {
+      low: { en: 'Low', es: 'Bajo' } as LocalizedString,
+      medium: { en: 'Medium', es: 'Medio' } as LocalizedString,
+      high: { en: 'High', es: 'Alto' } as LocalizedString,
+    } as Record<Upkeep, LocalizedString>,
+    empty: {
+      en: 'No published guides match those filters yet — new guides land every week, and every cut is already on our chairs. Call either shop and ask for yours by name.',
+      es: 'Todavía no hay guías publicadas que coincidan con esos filtros — cada semana llegan guías nuevas, y todos los cortes ya se hacen en nuestras sillas. Llama a cualquiera de las dos barberías y pide el tuyo por su nombre.',
+    } as LocalizedString,
+  },
+  /* Card meta line under the one-liner. */
+  cardMeta: {
+    upkeep: { en: 'Upkeep', es: 'Mantenimiento' } as LocalizedString,
+    lasts: { en: 'Stays sharp', es: 'Se mantiene definido' } as LocalizedString,
+    weeks: { en: 'weeks', es: 'semanas' } as LocalizedString,
+  },
+  /* Roadmap section ("Styles we're adding next"). */
+  roadmap: {
+    heading: { en: 'Styles We’re Adding Next', es: 'Estilos que agregaremos pronto' } as LocalizedString,
+    intro: {
+      en: 'New guides land here every week. Don’t want to wait for the guide? Every one of these cuts is already on our chairs — just call and ask for it by name.',
+      es: 'Cada semana llegan guías nuevas. ¿No quieres esperar la guía? Todos estos cortes ya se hacen en nuestras sillas — solo llama y pídelo por su nombre.',
+    } as LocalizedString,
+    bookingLine: {
+      en: 'Guide coming soon. Want this cut? Call and book it today.',
+      es: 'Guía próximamente. ¿Quieres este corte? Llama y reserva hoy.',
+    } as LocalizedString,
+  },
+  /* Bottom block. */
+  bottom: {
+    heading: { en: 'Two shops, one standard.', es: 'Dos barberías, un mismo estándar.' } as LocalizedString,
+    intro: {
+      en: 'Every style in this directory is cut at both locations.',
+      es: 'Todos los estilos de este directorio se cortan en ambas ubicaciones.',
+    } as LocalizedString,
+    hoursLine: {
+      shop1: { en: 'Daily 8:00 AM – 10:30 PM', es: 'Todos los días 8:00 AM – 10:30 PM' } as LocalizedString,
+      shop2: {
+        en: 'Sun–Wed 9:00 AM – 8:00 PM · Thu–Sat 9:00 AM – 10:00 PM',
+        es: 'Dom–Mié 9:00 AM – 8:00 PM · Jue–Sáb 9:00 AM – 10:00 PM',
+      } as LocalizedString,
+    },
+    note: {
+      en: 'Our barbers work in English and Spanish — explain your cut in whichever language is easier.',
+      es: 'Nuestros barberos trabajan en español y en inglés — explica tu corte en el idioma que te sea más fácil.',
+    } as LocalizedString,
+  },
+  /* Hub FAQs (content only — no FAQPage schema; the owner's
+     Contact-FAQ-schema decision has not been extended to it). */
+  faqs: [
+    {
+      question: { en: 'Do I need an appointment, or can I just walk in?', es: '¿Necesito cita, o puedo llegar sin avisar?' },
+      answer: {
+        en: 'Walk-ins are welcome at both shops, every day. Calling ahead — (407) 470-4846 for Southchase, (407) 820-4541 for Florida Mall — is the surest way to skip the wait at busy times.',
+        es: 'Aceptamos clientes sin cita en ambas barberías, todos los días. Llamar antes — (407) 470-4846 para Southchase, (407) 820-4541 para Florida Mall — es la forma más segura de evitar la espera en las horas ocupadas.',
+      },
+    },
+    {
+      question: { en: 'How do I know which fade to ask for?', es: '¿Cómo sé qué degradado pedir?' },
+      answer: {
+        en: 'Start with where you want the fade to begin: low is softest, high is sharpest, mid is the middle ground. The Low Taper Fade guide shows the gentlest option; or just bring a photo — our barbers will translate it into guard numbers.',
+        es: 'Empieza por dónde quieres que empiece el degradado: bajo es lo más suave, alto lo más definido, y medio es el punto intermedio. La guía del degradado taper bajo muestra la opción más suave; o simplemente trae una foto — nuestros barberos la traducen a números de peine.',
+      },
+    },
+    {
+      question: { en: 'Do both shops cut every style in this directory?', es: '¿Ambas barberías hacen todos los estilos de este directorio?' },
+      answer: {
+        en: 'Yes. Every style listed here is cut at both locations, by barbers who work in English and Spanish.',
+        es: 'Sí. Todos los estilos de esta lista se cortan en ambas ubicaciones, con barberos que trabajan en español y en inglés.',
+      },
+    },
+    {
+      question: { en: 'How long will my cut stay sharp?', es: '¿Cuánto tiempo se mantiene definido mi corte?' },
+      answer: {
+        en: 'It depends on the style: a skin fade is at its best for about a week, a mid fade for about two, and a low taper fade for three to four. Each style guide gives its own timeline — and a between-cuts line-up makes any of them look new again.',
+        es: 'Depende del estilo: un degradado al ras está en su mejor punto por una semana, un degradado medio por unas dos, y un degradado taper bajo por tres o cuatro. Cada guía de estilo da su propio tiempo — y un delineado entre cortes hace que cualquiera se vea nuevo otra vez.',
+      },
+    },
+    {
+      question: { en: 'Can I explain my cut in Spanish?', es: '¿Puedo explicar mi corte en español?' },
+      answer: {
+        en: 'Of course. Our barbers work in Spanish and English — describe your cut in whichever language is easier, at either shop.',
+        es: 'Claro que sí. Nuestros barberos trabajan en español y en inglés — describe tu corte en el idioma que te sea más fácil, en cualquiera de las dos barberías.',
+      },
+    },
+    {
+      question: { en: 'Do you cut kids’ hair?', es: '¿Cortan el cabello de niños?' },
+      answer: {
+        en: 'Yes — kids of all ages, including first haircuts and father-and-son visits. Quiet weekday mornings are the calmest time for little ones.',
+        es: 'Sí — niños de todas las edades, incluyendo primeros cortes y visitas de padre e hijo. Las mañanas tranquilas entre semana son el momento más calmado para los pequeños.',
+      },
+    },
+  ] as { question: LocalizedString; answer: LocalizedString }[],
+};
+
+/* ——— The 42-style inventory ———
+   Names + one-liners are the hub card / roadmap copy of record
+   (directory-00-hub.md). `photoSource` is the blog-images library
+   filename mapped to the style (CREDITS.md §8); a missing photoSource
+   is a recorded GAP — the page waits, the card ships photo-less only
+   if the plan allows, and gaps are never filled with mis-captioned
+   shots. */
+
+const ALL_HAIR: HairType[] = ['straight', 'wavy', 'curly', 'textured'];
+const SM: TopLength[] = ['short', 'medium'];
+const ML: TopLength[] = ['medium', 'long'];
+const NONE: HairType[] = [];
+const NOTOP: TopLength[] = [];
+
+const s = (
+  _id: string,
+  slug: string,
+  category: StyleCategoryId,
+  status: StyleStatus,
+  hairTypes: HairType[],
+  topLength: TopLength[],
+  upkeep: Upkeep,
+  enName: string,
+  enLiner: string,
+  esName: string,
+  esLiner: string,
+  extra?: Partial<StyleEntry>,
+): StyleEntry => ({
+  _id,
+  slug,
+  category,
+  status,
+  hairTypes,
+  topLength,
+  upkeep,
+  locales: {
+    en: { name: enName, oneLiner: enLiner },
+    es: { name: esName, oneLiner: esLiner },
+  },
+  ...extra,
+});
+
+export const styles: StyleEntry[] = [
+  /* Fades */
+  s('style-1', 'fade-haircut', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
+    'Fade Haircut',
+    'The pillar style — the blend itself, at whatever height your head and hair wear best.',
+    'Corte degradado (fade)',
+    'El estilo central — la mezcla misma, a la altura que mejor le quede a tu cabeza y tu cabello.',
+    { photoSource: 'fade-hero-candidate-01.jpg' }),
+  s('style-2', 'low-fade', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
+    'Low Fade',
+    'The fade starts low, around the ears — clean and sharp, with more hair kept on the sides.',
+    'Degradado bajo (low fade)',
+    'El degradado empieza bajo, alrededor de las orejas — limpio y definido, conservando más cabello en los lados.',
+    { photoSource: 'fade-hero-candidate-02.jpg' }),
+  s('style-3', 'mid-fade', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
+    'Mid Fade',
+    'The middle ground — fade line at the temples; balanced for almost every face and workplace.',
+    'Degradado medio (mid fade)',
+    'El punto medio — la línea del degradado a la altura de las sienes; equilibrado para casi toda cara y todo trabajo.',
+    { photoSource: 'fade-side-profile-01.jpg' }),
+  s('style-4', 'high-fade', 'fades', 'inventory', ALL_HAIR, SM, 'high',
+    'High Fade',
+    'Maximum contrast, taken high above the temples — the boldest fade, and the fastest to grow out.',
+    'Degradado alto (high fade)',
+    'Contraste máximo, subido por encima de las sienes — el degradado más marcado, y el que crece más rápido.',
+    { photoSource: 'fade-clippers-01.jpg' }),
+  s('style-5', 'skin-fade', 'fades', 'roadmap', ALL_HAIR, ['short'], 'high',
+    'Skin Fade (Bald Fade)',
+    'Down to the skin at the bottom — the sharpest look we cut, at its best for about a week.',
+    'Degradado al ras (skin fade)',
+    'Hasta la piel en la parte baja — el acabado más definido que hacemos, en su mejor punto por una semana.'),
+  s('style-6', 'drop-fade', 'fades', 'inventory', ['wavy', 'curly', 'textured'], ['medium'], 'medium',
+    'Drop Fade',
+    'The fade line arcs down behind the ear, following your head — a natural partner for curls and longer tops.',
+    'Degradado caído (drop fade)',
+    'La línea del degradado cae en arco detrás de la oreja, siguiendo tu cabeza — el socio natural de los rizos y las partes de arriba largas.'),
+  s('style-7', 'burst-fade', 'fades', 'inventory', ['wavy', 'curly', 'textured'], ML, 'medium',
+    'Burst Fade',
+    'A semicircle burst around the ear with length kept at the back — the modern mullet and faux-hawk partner.',
+    'Degradado burst (burst fade)',
+    'Un semicírculo alrededor de la oreja con largo conservado atrás — el compañero del mullet moderno y el faux-hawk.'),
+  s('style-8', 'temple-fade', 'fades', 'roadmap', ALL_HAIR, ML, 'low',
+    'Temple Fade',
+    'Only the temples and neckline are faded — the subtle, grown-up entry fade that lasts the longest.',
+    'Degradado de sienes (temple fade)',
+    'Solo se degradan las sienes y la nuca — el degradado de entrada, sutil y adulto, que más dura.'),
+
+  /* Tapers — style-9 (Low Taper Fade) is appended below with its
+     full page content; it is the launch LIVE entry. */
+  s('style-10', 'mid-taper-fade', 'tapers', 'inventory', ALL_HAIR, SM, 'low',
+    'Mid Taper Fade',
+    'The taper taken a little higher than the low — still no full fade, still easy to wear.',
+    'Degradado taper medio',
+    'El taper un poco más arriba que el bajo — todavía sin degradado completo, todavía fácil de llevar.',
+    { photoSource: 'low-taper-fade-02.jpg' }),
+  s('style-11', 'high-taper-fade', 'tapers', 'inventory', ['straight', 'wavy'], SM, 'medium',
+    'High Taper Fade',
+    'The boldest taper — approaching fade territory without ever going to the skin.',
+    'Degradado taper alto',
+    'El taper más marcado — se acerca al territorio del degradado sin llegar nunca a la piel.'),
+  s('style-12', 'taper-fade', 'tapers', 'inventory', ALL_HAIR, SM, 'low',
+    'Taper Fade',
+    'The umbrella term clients actually say at the counter — what it means, and which taper is yours.',
+    'Degradado taper',
+    'El término general que los clientes realmente dicen al llegar — qué significa y cuál taper es el tuyo.'),
+  s('style-13', 'classic-taper', 'tapers', 'inventory', ['straight', 'wavy'], SM, 'low',
+    'Classic Taper',
+    'The scissor-led original — clean tapered neckline, no clipper fade; grows out the most gracefully of all.',
+    'Corte taper clásico',
+    'El original a tijera — nuca taper limpia, sin degradado de máquina; es el que crece con más gracia de todos.'),
+
+  /* Classic & Modern Cuts */
+  s('style-14', 'buzz-cut', 'classic-modern', 'inventory', ALL_HAIR, ['short'], 'low',
+    'Buzz Cut',
+    'One length all over — and with a taper and a line-up, a barber’s buzz beats a bathroom buzz every time.',
+    'Corte rapado (buzz cut)',
+    'Una sola longitud en toda la cabeza — y con taper y delineado, el rapado de barbero supera al de casa siempre.',
+    { photoSource: 'products-tools-flatlay-01.jpg' }),
+  s('style-15', 'crew-cut', 'classic-modern', 'inventory', ['straight', 'wavy'], ['short'], 'low',
+    'Crew Cut & Ivy League',
+    'Short top, tapered sides; the Ivy League keeps a longer, brushable front. Low effort, always neat.',
+    'Corte crew e Ivy League',
+    'Parte de arriba corta, lados taper; el Ivy League conserva un frente más largo y peinable. Poco esfuerzo, siempre impecable.'),
+  s('style-16', 'french-crop', 'classic-modern', 'inventory', ['straight', 'wavy'], ['short'], 'medium',
+    'French Crop & Textured Fringe',
+    'Short forward fringe with a textured top — the forgiving cut, and a quiet ally for a receding hairline.',
+    'Corte francés (French crop) y flequillo texturizado',
+    'Flequillo corto hacia adelante con la parte de arriba texturizada — el corte que perdona, y un aliado discreto para las entradas.'),
+  s('style-17', 'edgar-cut', 'classic-modern', 'inventory', ['straight'], ['short'], 'high',
+    'Edgar Cut',
+    'High straight fringe with a fade — the cut our clients ask for by name; the straight line is the whole cut.',
+    'Corte Edgar',
+    'Flequillo recto y alto con degradado — el corte que nuestros clientes piden por nombre; la línea recta es todo el corte.'),
+  s('style-18', 'pompadour', 'classic-modern', 'inventory', ['straight', 'wavy'], ['long'], 'high',
+    'Pompadour',
+    'Volume swept up and back — needs length on top and two minutes of styling; worth both.',
+    'Tupé (pompadour)',
+    'Volumen peinado hacia arriba y atrás — necesita largo arriba y dos minutos de peinado; vale la pena.'),
+  s('style-19', 'quiff', 'classic-modern', 'inventory', ['straight', 'wavy'], ML, 'medium',
+    'Quiff',
+    'The pompadour’s looser, textured cousin — shorter commitment, more forgiving grow-out.',
+    'Quiff',
+    'El primo relajado y texturizado del pompadour — menos compromiso, y crece con más gracia.'),
+  s('style-20', 'side-part', 'classic-modern', 'inventory', ['straight', 'wavy'], ['medium'], 'medium',
+    'Side Part & Slick Back',
+    'The two classic finishes on a tapered base — hard part or natural part, matte or shine.',
+    'Raya lateral y peinado hacia atrás',
+    'Los dos acabados clásicos sobre una base taper — raya marcada o natural, mate o con brillo.'),
+  s('style-21', 'middle-part', 'classic-modern', 'inventory', ['straight', 'wavy'], ['long'], 'medium',
+    'Middle Part & Curtains',
+    'Needs grow-out length first — the honest timeline, and how to survive Florida humidity while it grows.',
+    'Raya al medio',
+    'Primero necesita crecer — el tiempo honesto que toma, y cómo sobrevivir la humedad de Florida mientras crece.'),
+  s('style-22', 'modern-mullet', 'classic-modern', 'inventory', ['wavy', 'curly', 'textured'], ['long'], 'medium',
+    'Modern Mullet',
+    'Burst or temple fade in front, length kept at the back — the modern version, cut the local way.',
+    'Mullet moderno',
+    'Degradado burst o de sienes al frente, largo conservado atrás — la versión moderna, cortada al estilo local.'),
+  s('style-23', '360-waves', 'classic-modern', 'inventory', ['textured'], ['short'], 'high',
+    '360 Waves',
+    'The cut behind the pattern — the right guard depth for waves, cut and maintained in the chair.',
+    '360 waves',
+    'El corte detrás del patrón — la profundidad de peine correcta para los waves, cortado y mantenido en la silla.'),
+
+  /* Beard Styles */
+  s('style-24', 'beard-shaping', 'beard-styles', 'inventory', NONE, NOTOP, 'medium',
+    'Beard Shaping & Detailing',
+    'Not a tidy-up — cheek line, neckline and bulk sculpted to your face, finished with the razor.',
+    'Perfilado y detalle de barba',
+    'No es un simple arreglo — línea de mejillas, cuello y volumen esculpidos según tu cara, con acabado a navaja.',
+    { photoSource: 'beard-razor-01.jpg' }),
+  s('style-25', 'beard-trim', 'beard-styles', 'inventory', NONE, NOTOP, 'medium',
+    'Beard Trim',
+    'The maintenance service — length, shape check and line cleanup, on a schedule by beard length.',
+    'Arreglo de barba',
+    'El servicio de mantenimiento — largo, revisión de forma y limpieza de líneas, con un calendario según el largo de tu barba.',
+    { photoSource: 'beard-trim-01.jpg' }),
+  s('style-26', 'goatee', 'beard-styles', 'roadmap', NONE, NOTOP, 'medium',
+    'Goatee',
+    'Classic, Van Dyke or anchor — the shape that skips your weak zones and sharpens your jaw.',
+    'Perilla (goatee)',
+    'Clásica, Van Dyke o ancla — la forma que evita tus zonas débiles y define tu mandíbula.'),
+  s('style-27', 'full-beard', 'beard-styles', 'inventory', NONE, NOTOP, 'medium',
+    'Full Beard',
+    'The long-beard service — shape by face, bulk under control, and the neckline decision made right.',
+    'Barba completa',
+    'El servicio para la barba larga — forma según tu cara, volumen bajo control y la decisión del cuello bien tomada.',
+    { photoSource: 'beard-full-01.jpg' }),
+  s('style-28', 'stubble-beard', 'beard-styles', 'inventory', NONE, NOTOP, 'low',
+    'Stubble & Short Beard',
+    'Deliberate stubble is a maintained style, not skipped shaving — even length, clean edges.',
+    'Barba corta y de pocos días',
+    'La barba de pocos días con intención es un estilo mantenido, no dejar de afeitarse — largo parejo, bordes limpios.'),
+  s('style-29', 'mustache', 'beard-styles', 'inventory', NONE, NOTOP, 'low',
+    'Mustache Trim & Styles',
+    'Chevron and classic shapes, trimmed and balanced with your beard — a small service that changes the whole face.',
+    'Arreglo y estilos de bigote',
+    'Formas chevron y clásicas, recortadas y en equilibrio con tu barba — un servicio pequeño que cambia toda la cara.'),
+  s('style-30', 'hot-towel-shave', 'beard-styles', 'inventory', NONE, NOTOP, 'low',
+    'Hot Towel Shave',
+    'The traditional service, step by step — hot towels, lather, straight razor, clean finish.',
+    'Afeitado con toalla caliente',
+    'El servicio tradicional, paso a paso — toallas calientes, espuma, navaja clásica y un acabado limpio.',
+    { photoSource: 'hot-towel-shave-01.jpg' }),
+
+  /* Kids */
+  s('style-31', 'kids-haircuts', 'kids', 'inventory', ALL_HAIR, SM, 'low',
+    'Kids Haircuts',
+    'Cuts for kids of all ages, with a patience-first chair and a plan for what to expect.',
+    'Cortes de cabello para niños',
+    'Cortes para niños de todas las edades, con una silla paciente y un plan claro de qué esperar.',
+    { photoSource: 'kids-first-haircut-01.jpg' }),
+  s('style-32', 'kids-fades', 'kids', 'inventory', ALL_HAIR, ['short'], 'medium',
+    'Kids Fades',
+    'The grown-up menu sized for kids — low and mid fades that pass dress codes and grow out kindly.',
+    'Degradados para niños',
+    'El menú de adultos en tamaño niño — degradados bajos y medios que pasan el código de vestimenta y crecen con gracia.'),
+  s('style-33', 'first-haircut', 'kids', 'inventory', ALL_HAIR, ['short'], 'low',
+    'First Haircut',
+    'His first cut, done right — when to come in, what the visit looks like, and the keepsake moment.',
+    'El primer corte de tu hijo',
+    'Su primer corte, bien hecho — cuándo venir, cómo es la visita y el momento para guardar.',
+    { photoSource: 'kids-father-son-01.jpg' }),
+  s('style-34', 'father-son-cuts', 'kids', 'inventory', ALL_HAIR, SM, 'low',
+    'Father & Son Cuts',
+    'Side-by-side chairs, one visit — even matching cuts, the same fade in two sizes.',
+    'Cortes padre e hijo',
+    'Sillas lado a lado, una sola visita — incluso cortes iguales, el mismo degradado en dos tamaños.'),
+
+  /* Fixes & Special Cases */
+  s('style-35', 'line-up', 'fixes', 'inventory', ALL_HAIR, ['short'], 'low',
+    'Line-Up, Edge-Up & Shape-Up',
+    'Three names, one razor finish — the between-cuts refresh that makes any fade look new again.',
+    'Delineado (line-up)',
+    'Tres nombres, un solo acabado a navaja — el retoque entre cortes que hace que cualquier degradado se vea nuevo otra vez.'),
+  s('style-36', 'hair-designs', 'fixes', 'inventory', ALL_HAIR, ['short'], 'high',
+    'Hair Designs & Freestyle',
+    'Parts, lines and freestyle designs cut to your idea — bring a photo and we’ll build it.',
+    'Diseños en el cabello',
+    'Rayas, líneas y diseños freestyle cortados según tu idea — trae una foto y lo construimos.'),
+  s('style-37', 'receding-hairline-haircuts', 'fixes', 'inventory', ['straight', 'wavy'], ['short'], 'low',
+    'Haircuts for a Receding Hairline',
+    'The honest barber’s picks by stage — what works with your hairline, never against it. No treatments, no promises.',
+    'Cortes para entradas',
+    'Las recomendaciones honestas del barbero según la etapa — lo que trabaja con tus entradas, nunca contra ellas. Sin tratamientos ni promesas.',
+    { photoSource: 'bad-haircut-consult-01.jpg' }),
+  s('style-38', 'thin-hair-haircuts', 'fixes', 'inventory', ['straight', 'wavy'], ['short'], 'low',
+    'Haircuts for Thin & Thinning Hair',
+    'Shorter reads thicker — the cuts and styling choices that make fine hair look like more.',
+    'Cortes para cabello fino',
+    'Más corto se ve más abundante — los cortes y el peinado que hacen que el cabello fino se vea con más volumen.'),
+  s('style-39', 'curly-hair-cuts', 'fixes', 'inventory', ['curly'], SM, 'medium',
+    'Curly Hair Cuts',
+    'Curly tapers and fades cut for the curl pattern — no unasked thinning shears, ever.',
+    'Cortes para cabello rizado',
+    'Tapers y degradados rizados cortados para tu patrón de rizo — sin tijeras de entresacar sin permiso, nunca.'),
+  s('style-40', 'face-shape-haircuts', 'fixes', 'inventory', ALL_HAIR, SM, 'low',
+    'The Best Haircut for Your Face Shape',
+    'Round, square, oval or long — what your face shape needs, with every pick linked to its style page.',
+    'El mejor corte según la forma de tu cara',
+    'Redonda, cuadrada, ovalada o larga — lo que la forma de tu cara necesita, con cada recomendación enlazada a su página de estilo.',
+    { photoSource: 'barber-at-work-01.jpg' }),
+  s('style-41', 'bad-haircut-fix', 'fixes', 'inventory', ALL_HAIR, ['short'], 'medium',
+    'Bad Haircut Fix',
+    'Uneven blend, bad lines, rough outline — what a corrective cut can fix today, and what only time fixes.',
+    '¿Un mal corte? Lo arreglamos',
+    'Mezcla dispareja, líneas malas, contorno dañado — lo que un corte correctivo arregla hoy, y lo que solo el tiempo arregla.',
+    { photoSource: 'bad-haircut-fix-01.jpg' }),
+  s('style-42', 'senior-cuts', 'fixes', 'inventory', ALL_HAIR, ['short'], 'low',
+    'Senior Cuts',
+    'A relaxed chair and an easy pace — easy-care shapes that keep looking right for weeks.',
+    'Cortes para adultos mayores',
+    'Una silla tranquila y sin prisas — formas fáciles de mantener que se siguen viendo bien por semanas.'),
+];
+
+/* ——— Style 9 — Low Taper Fade (LIVE at launch, full page) ———
+   Inserted at its inventory position (first Taper) below. Page copy
+   is directory-01-low-taper-fade.md verbatim (site typographic
+   conventions applied). Alt texts describe the processed photos as
+   they actually are: the hero shows scissor-and-comb work, the
+   secondary a trimmer on the taper — scene only, never the shops'
+   own work. */
+
+export const lowTaperFade: StyleEntry = {
+  _id: 'style-9',
+  slug: 'low-taper-fade',
+  category: 'tapers',
+  status: 'live',
+  hairTypes: ALL_HAIR,
+  topLength: SM,
+  upkeep: 'low',
+  lastsWeeks: '3–4',
+  photo: '/images/style-low-taper-fade-v1.webp',
+  photoSource: 'low-taper-fade-01.jpg',
+  imageAlt: {
+    en: 'Barber cutting a client’s hair with scissors and a comb in a barbershop',
+    es: 'Barbero cortando el cabello de un cliente con tijera y peine en una barbería',
+  },
+  secondaryImage: '/images/style-low-taper-fade-cut-v1.webp',
+  secondaryAlt: {
+    en: 'Close-up of a barber trimming a taper with a trimmer (black and white)',
+    es: 'Primer plano de un barbero recortando un taper con una recortadora (blanco y negro)',
+  },
+  /* The Services page carries no per-service anchor; the Fade
+     Haircut service lives in the Haircuts & Fades group. */
+  serviceAnchor: 'haircuts-fades',
+  locales: {
+    en: {
+      name: 'Low Taper Fade',
+      oneLiner:
+        'Taper only at the sideburns and neckline, hair kept on the sides — the most-requested cut of 2026, sharp for 3–4 weeks.',
+    },
+    es: {
+      name: 'Degradado taper bajo (low taper fade)',
+      oneLiner:
+        'Taper solo en las patillas y la nuca, con el cabello conservado en los lados — el corte más pedido de 2026, definido por 3–4 semanas.',
+    },
+  },
+  page: {
+    en: {
+      title: 'Low Taper Fade',
+      seoTitle: 'Low Taper Fade in Orlando — New Barbershop',
+      metaDescription:
+        'The low taper fade, explained by Orlando barbers: what it is, who it suits, how long it lasts and exactly what to ask for. Walk-ins welcome. Call (407) 470-4846.',
+      h1: 'Low Taper Fade in Orlando',
+      intro:
+        'A low taper fade cleans up only the sideburns and the neckline — the edges are faded short while the sides keep their hair, so there is no skin showing and no hard line. It is the most-requested cut in our chairs right now, because it looks sharp on day one and still looks right three or four weeks later.',
+      glance: [
+        { label: 'Hair types', value: 'straight, wavy, curly, textured — all of them' },
+        { label: 'Length on top', value: 'short to medium, your choice (scissors or clippers)' },
+        { label: 'Fade height', value: 'taper only — sideburns and neckline, the sides keep their hair' },
+        { label: 'Stays sharp', value: '3–4 weeks — the longest-wearing cut in the fade family' },
+        { label: 'Upkeep', value: 'low' },
+      ],
+      headings: {
+        whatItIs: 'What it is',
+        whoItSuits: 'Who it suits',
+        lasts: 'How long it lasts & maintenance',
+        script: 'Tell your barber',
+        howWeCut: 'How we cut it here',
+        variations: 'Variations & related styles',
+        faq: 'FAQ',
+        book: 'Book this cut',
+      },
+      whatItIs: [
+        'A taper is the smallest version of a fade. Instead of blending a whole panel up the side of the head, the barber fades only two small zones: the sideburns in front of the ear, and the neckline at the back. At the very edge those zones go down to the shortest guard and melt upward into your hair; a few inches above them, the sides keep their full length and weight, blended in with scissors or clippers-over-comb. There is no carved guideline running up the side, and the neckline is faded out naturally — no blocked, squared-off line unless you ask for one.',
+        'That is also the difference from a low fade: a low fade takes the blend up around the ear and removes noticeably more hair from the sides. The low taper fade leaves the sides covered — from a few feet away it reads as a clean, classic haircut; only the edges are faded.',
+      ],
+      whoItSuits: [
+        'Almost everyone — which is exactly why it is the cut of the moment. It is the easiest first step into fades, because nothing about it is extreme and it grows out gently. It is one of the best options for wavy and curly hair: the sides keep enough length to lie the way your hair wants to lie, instead of being taken down to where curls fight back. It passes any workplace or school dress code, and it is the taper men choose when they are growing out a sharper fade and want the in-between months to look deliberate.',
+        'Not ideal if… you want real contrast or skin showing on the sides — that is a low fade or a skin fade, not a taper. And if you wear the top buzz-short already, a taper adds little; a clean line-up will do more for you.',
+      ],
+      lasts: [
+        'Plan on 3–4 weeks of looking sharp — the longest runway of any cut in the fade family, because the faded zones are small and settle into your natural growth instead of fighting it. What goes first is the neckline: the clean edge at the back softens, and the sideburn points lose their precision, while the rest of the cut still looks fine.',
+        'Between full cuts, a quick neck cleanup or line-up (about 10–15 minutes in the chair) restores the edges and stretches the cut another week or two. At home, leave the edges alone — one pass with home clippers at the wrong guard can erase the taper your barber built.',
+      ],
+      lastsBlogLead: 'Our full schedule for every style is in the blog post ',
+      lastsBlogLabel: 'How Often Should a Man Get a Haircut?',
+      script: [
+        '“Low taper fade.”',
+        '“Keep the length on the sides — just clean up the sideburns and the neckline.”',
+        '“On top: [keep it natural / scissor cut / a number 4]” — pick your length.',
+        '“Tapered neckline, no hard line.”',
+        'Bringing a photo is always welcome — it settles the top length in two seconds.',
+      ],
+      howWeCut: [
+        'We start with your hair dry and a quick consult — how you wear the top decides everything else.',
+        'The top is cut to your length, scissors or clippers, and textured if your hair needs it.',
+        'The sideburns are tapered: shortest at the edge, melting into the side length.',
+        'The neckline is tapered and cleaned out, faded so no line is left behind.',
+        'The sides are blended into the two taper zones, the front edge is lined up if you want it, and we finish with a mirror check from every angle.',
+      ],
+      serviceLead: 'The low taper fade is part of our ',
+      serviceName: 'Fade Haircut',
+      serviceTail: ' service. Explain it in English or Spanish — we work in both, at both shops.',
+      variations: [
+        { name: 'Mid Taper Fade', note: 'the same idea, taken a little higher' },
+        { name: 'High Taper Fade', note: 'the boldest taper, close to fade territory' },
+        { name: 'Classic Taper', note: 'the scissor-led original, no clipper fade at all' },
+        { name: 'Low Fade', note: 'one step sharper: the blend rises around the ear' },
+        { name: 'Temple Fade', note: 'even more subtle: temples and neckline only' },
+      ],
+      faqs: [
+        {
+          q: 'Is a low taper fade the same as a low fade?',
+          a: 'No. A low fade blends up around the ear and takes more hair off the sides; a low taper fade fades only the sideburns and the neckline and leaves the sides covered. Same family, different amount of fade.',
+        },
+        {
+          q: 'How long does a low taper fade last?',
+          a: 'About 3–4 weeks looking sharp — the longest of any fade-family cut. A quick neck cleanup between cuts stretches it further.',
+        },
+        {
+          q: 'Does a low taper fade work with curly hair?',
+          a: 'It is one of the best cuts for curly and wavy hair. The sides keep enough length to sit naturally, and only the edges are faded, so the curl pattern is never fought.',
+        },
+        {
+          q: 'I want something even more subtle. What should I ask for?',
+          a: 'A temple fade (temples and neckline only) or a classic scissor taper. Either one reads as a clean haircut with almost no visible fade.',
+        },
+        {
+          q: 'What does a low taper fade cost?',
+          a: 'We don’t post prices — the honest answer depends on the full service in the chair. Call either shop and we will quote you on the phone: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp available at this shop',
+      directionsLabel: 'Directions',
+      closingLead: 'Not sure the low taper is your cut? Browse the full ',
+      closingLinkLabel: 'Style Directory',
+      closingTail: ' and compare — or bring us a photo and we will tell you honestly what it takes.',
+    },
+    es: {
+      title: 'Degradado taper bajo (low taper fade)',
+      seoTitle: 'Degradado taper bajo en Orlando — New Barbershop',
+      metaDescription:
+        'El degradado taper bajo explicado por barberos de Orlando: qué es, a quién le queda bien, cuánto dura y qué pedir exactamente. Llama al (407) 470-4846.',
+      h1: 'Degradado taper bajo (low taper fade) en Orlando',
+      intro:
+        'El degradado taper bajo limpia solamente las patillas y la nuca: los bordes se degradan bien cortos mientras los lados conservan su cabello, sin que se vea la piel y sin líneas marcadas. Es el corte más pedido en nuestras sillas ahora mismo, porque se ve definido el primer día y todavía se ve bien tres o cuatro semanas después.',
+      glance: [
+        { label: 'Tipos de cabello', value: 'liso, ondulado, rizado y texturizado — todos' },
+        { label: 'Largo arriba', value: 'corto a medio, tú eliges (tijera o máquina)' },
+        { label: 'Altura del degradado', value: 'solo taper — patillas y nuca; los lados conservan su cabello' },
+        { label: 'Se mantiene definido', value: '3–4 semanas — el corte que más dura de la familia de los degradados' },
+        { label: 'Mantenimiento', value: 'bajo' },
+      ],
+      headings: {
+        whatItIs: 'Qué es',
+        whoItSuits: 'A quién le queda bien',
+        lasts: 'Cuánto dura y cómo mantenerlo',
+        script: 'Dile a tu barbero',
+        howWeCut: 'Cómo lo cortamos aquí',
+        variations: 'Variaciones y estilos relacionados',
+        faq: 'Preguntas frecuentes',
+        book: 'Reserva este corte',
+      },
+      whatItIs: [
+        'El taper es la versión más pequeña de un degradado. En vez de difuminar todo un panel por el lado de la cabeza, el barbero degrada solo dos zonas pequeñas: las patillas, frente a la oreja, y la línea de la nuca. En el borde mismo, esas zonas bajan al peine guía más corto y se funden hacia arriba con tu cabello; unas pulgadas más arriba, los lados mantienen todo su largo y su peso, integrados con tijera o con máquina sobre peine. No hay ninguna línea guía marcada subiendo por el lado, y la nuca se degrada de forma natural, sin línea dura ni cuadrada, a menos que la pidas.',
+        'Ahí está también la diferencia con un degradado bajo (low fade): el low fade sube la mezcla alrededor de la oreja y quita bastante más cabello de los lados. El taper bajo deja los lados cubiertos: de lejos se lee como un corte clásico y limpio; solo los bordes van degradados.',
+      ],
+      whoItSuits: [
+        'Prácticamente a todo el mundo — y por eso es el corte del momento. Es el primer paso más fácil hacia los degradados, porque no tiene nada de extremo y crece con suavidad. Es una de las mejores opciones para el cabello ondulado y rizado: los lados conservan suficiente largo para caer como tu cabello quiere caer, en vez de bajarlos hasta donde el rizo se defiende. Pasa cualquier código de vestimenta del trabajo o la escuela, y es el taper que eligen los hombres que están dejando crecer un degradado más marcado y quieren que los meses intermedios se vean intencionales.',
+        'No es ideal si… buscas contraste real o que se vea la piel en los lados — eso es un degradado bajo o un degradado al ras (skin fade), no un taper. Y si ya llevas la parte de arriba rapada, el taper aporta poco; un buen delineado hará más por ti.',
+      ],
+      lasts: [
+        'Cuenta con 3–4 semanas viéndose definido: el mayor tiempo entre cortes de cualquier estilo de la familia de los degradados, porque las zonas degradadas son pequeñas y se funden con tu crecimiento natural en vez de pelear contra él. Lo primero que se pierde es la nuca: el borde limpio de atrás se suaviza y las puntas de las patillas pierden precisión, mientras el resto del corte todavía se ve bien.',
+        'Entre cortes completos, un retoque de cuello o un delineado rápido (unos 10–15 minutos en la silla) restaura los bordes y estira el corte una o dos semanas más. En casa, deja los bordes tranquilos: una pasada con la máquina casera y el peine guía equivocado puede borrar el taper que tu barbero construyó.',
+      ],
+      lastsBlogLead: 'El calendario completo para cada estilo está en nuestra publicación del blog ',
+      lastsBlogLabel: '¿Cada cuánto debe cortarse el cabello un hombre?',
+      script: [
+        '«Un degradado taper bajo (low taper fade).»',
+        '«Déjame el largo en los lados — solo limpia las patillas y la nuca.»',
+        '«Arriba: [natural / a tijera / un número 4]» — elige tu largo.',
+        '«La nuca degradada, sin línea marcada.»',
+        'Traer una foto siempre ayuda: define el largo de arriba en dos segundos.',
+      ],
+      howWeCut: [
+        'Empezamos con tu cabello seco y una consulta rápida: cómo llevas la parte de arriba decide todo lo demás.',
+        'La parte de arriba se corta a tu largo, con tijera o máquina, y se texturiza si tu cabello lo necesita.',
+        'Las patillas se degradan: más corto en el borde, fundiéndose con el largo del lado.',
+        'La nuca se degrada y se limpia, difuminada para que no quede ninguna línea.',
+        'Los lados se integran con las dos zonas taper, el borde frontal se delinea si lo quieres, y terminamos con revisión en el espejo desde todos los ángulos.',
+      ],
+      serviceLead: 'El degradado taper bajo forma parte de nuestro servicio de ',
+      serviceName: 'Corte degradado (Fade)',
+      serviceTail: '. Explícalo en español o en inglés — trabajamos en los dos idiomas, en ambas barberías.',
+      variations: [
+        { name: 'Degradado taper medio (mid taper fade)', note: 'la misma idea, un poco más arriba' },
+        { name: 'Degradado taper alto (high taper fade)', note: 'el taper más marcado, cerca del territorio del degradado' },
+        { name: 'Corte taper clásico', note: 'el original a tijera, sin degradado de máquina' },
+        { name: 'Degradado bajo (low fade)', note: 'un paso más definido: la mezcla sube alrededor de la oreja' },
+        { name: 'Degradado de sienes (temple fade)', note: 'todavía más sutil: solo sienes y nuca' },
+      ],
+      faqs: [
+        {
+          q: '¿El degradado taper bajo es lo mismo que un degradado bajo (low fade)?',
+          a: 'No. El low fade difumina subiendo alrededor de la oreja y quita más cabello de los lados; el taper bajo degrada solo las patillas y la nuca y deja los lados cubiertos. Misma familia, distinta cantidad de degradado.',
+        },
+        {
+          q: '¿Cuánto dura un degradado taper bajo?',
+          a: 'Unas 3–4 semanas viéndose definido — lo que más dura de cualquier corte de la familia de los degradados. Un retoque de cuello entre cortes lo estira todavía más.',
+        },
+        {
+          q: '¿El degradado taper bajo funciona con el cabello rizado?',
+          a: 'Es uno de los mejores cortes para el cabello rizado y ondulado. Los lados conservan suficiente largo para asentarse de forma natural, y solo los bordes van degradados, así que nunca se pelea contra el patrón de tu rizo.',
+        },
+        {
+          q: 'Quiero algo todavía más sutil. ¿Qué pido?',
+          a: 'Un degradado de sienes (temple fade — solo sienes y nuca) o un taper clásico a tijera. Cualquiera de los dos se lee como un corte limpio, casi sin degradado visible.',
+        },
+        {
+          q: '¿Cuánto cuesta un degradado taper bajo?',
+          a: 'No publicamos precios — la respuesta honesta depende del servicio completo en la silla. Llama a cualquiera de las dos barberías y te damos el precio por teléfono: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp disponible en esta barbería',
+      directionsLabel: 'Cómo llegar',
+      closingLead: '¿No estás seguro de que el taper bajo sea tu corte? Explora el ',
+      closingLinkLabel: 'Directorio de estilos completo',
+      closingTail: ' y compara — o tráenos una foto y te decimos honestamente lo que necesitas.',
+    },
+  },
+};
+
+/* Inventory position: style-9 is the first Taper (after the 8 Fades). */
+styles.splice(8, 0, lowTaperFade);
+
+/* ——— Helpers (posts.ts pattern) ——— */
+
+export function getStyle(slug: string): StyleEntry {
+  const st = styles.find((x) => x.slug === slug);
+  if (!st) throw new Error(`styles.ts: no style with slug "${slug}"`);
+  return st;
+}
+
+export function liveStyles(): StyleEntry[] {
+  return styles.filter((x) => x.status === 'live');
+}
+
+export function roadmapStyles(): StyleEntry[] {
+  return styles.filter((x) => x.status === 'roadmap');
+}
+
+/** Roadmap display order = the Tier-1 build order (plan §6); the
+    roadmap section shows the NEXT styles in the order they ship. */
+export const roadmapOrder: string[] = [
+  'low-fade',
+  'goatee',
+  'fade-haircut',
+  'mid-fade',
+  'temple-fade',
+  'skin-fade',
+];
+
+export function liveStylesByCategory(cat: StyleCategoryId): StyleEntry[] {
+  return styles.filter((x) => x.category === cat && x.status === 'live');
+}
+
+/** Card thumbnail for a style's hero family (postThumb convention). */
+export function styleThumb(style: StyleEntry): string {
+  return style.photo ? style.photo.replace(/\.webp$/, '-480.webp') : '';
+}

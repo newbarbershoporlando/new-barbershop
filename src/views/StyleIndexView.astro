@@ -1,0 +1,253 @@
+---
+/* Style Directory hub (plan 2026-12-28 §4 + owner decision
+   2026-12-28 "Option B + roadmap"): the main grid renders ONLY live,
+   clickable style cards; upcoming styles appear as plain-text
+   roadmap items (no links, no buttons); inventory renders nowhere.
+   Filters are client-side only, operate on the published cards, keep
+   all cards in the static HTML, and use no query-string facets. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { ui, path, type Lang } from '../data/ui';
+import { shop1, shop2, locations } from '../data/locations';
+import {
+  styleCategories,
+  styleHub,
+  liveStylesByCategory,
+  roadmapStyles,
+  roadmapOrder,
+  styleThumb,
+  type StyleEntry,
+} from '../data/styles';
+import { breadcrumbNode } from '../lib/schema';
+import type { Faq } from '../data/faqs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const hub = styleHub;
+const site = Astro.site!;
+const siteRoot = site.href.replace(/\/$/, '');
+const hubUrl = new URL(path(lang, 'styles'), site).href;
+const homeUrl = new URL(path(lang, ''), site).href;
+
+const roadmap = roadmapStyles().sort((a, b) => {
+  const ia = roadmapOrder.indexOf(a.slug);
+  const ib = roadmapOrder.indexOf(b.slug);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+
+const hubFaqs: Faq[] = hub.faqs.map((f, i) => ({
+  _id: `hub-faq-${i + 1}`,
+  scope: 'general',
+  question: f.question,
+  answer: f.answer,
+}));
+
+const cardMeta = (st: StyleEntry) =>
+  `${hub.cardMeta.upkeep[lang]}: ${hub.filters.upkeepLevels[st.upkeep][lang]}` +
+  (st.lastsWeeks
+    ? ` · ${hub.cardMeta.lasts[lang]} ${st.lastsWeeks} ${hub.cardMeta.weeks[lang]}`
+    : '');
+---
+
+<BaseLayout
+  lang={lang}
+  slug="styles"
+  title={hub.seoTitle[lang]}
+  description={hub.metaDescription[lang]}
+  jsonLd={breadcrumbNode([
+    { name: lang === 'en' ? 'Home' : 'Inicio', url: homeUrl },
+    { name: lang === 'en' ? 'Style Directory' : 'Directorio de estilos', url: hubUrl },
+  ])}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>{hub.h1[lang]}</h1>
+      <p style="max-width:800px">{hub.intro[lang]}</p>
+      <img class="post-hero-img" src={hub.hero} alt={hub.heroAlt[lang]} width="1024" height="682" fetchpriority="high" />
+      <div class="btn-stack" style="margin:20px 0 28px">
+        <a class="btn btn--call cta-call cta-page" data-shop="shop_1" href={shop1.phoneHref}>☎ {t.callShop1} · {shop1.phoneDisplay}</a>
+        <a class="btn btn--call cta-call cta-page" data-shop="shop_2" href={shop2.phoneHref}>☎ {t.callShop2} · {shop2.phoneDisplay}</a>
+      </div>
+
+      <div class="style-strip">
+        <p>
+          <strong>{hub.strip.heading[lang]}</strong>
+          {hub.strip.routes.map((r) => (
+            <>
+              {' · '}{r.q[lang]} → <a href={`#${r.anchor}`}>{r.label[lang]}</a>
+            </>
+          ))}
+          {' · '}{hub.strip.blogQ[lang]} <a href={path(lang, hub.strip.blogSlug)}>{hub.strip.blogLabel[lang]}</a>
+        </p>
+      </div>
+
+      <div class="style-filters" data-style-filters>
+        <label>
+          {hub.filters.category[lang]}
+          <select id="sf-category">
+            <option value="all">{hub.filters.any[lang]}</option>
+            {styleCategories.map((cat) => <option value={cat.id}>{cat.heading[lang]}</option>)}
+          </select>
+        </label>
+        <label>
+          {hub.filters.hairType[lang]}
+          <select id="sf-hair">
+            <option value="all">{hub.filters.any[lang]}</option>
+            <option value="straight">{hub.filters.hair.straight[lang]}</option>
+            <option value="wavy">{hub.filters.hair.wavy[lang]}</option>
+            <option value="curly">{hub.filters.hair.curly[lang]}</option>
+            <option value="textured">{hub.filters.hair.textured[lang]}</option>
+          </select>
+        </label>
+        <label>
+          {hub.filters.topLength[lang]}
+          <select id="sf-top">
+            <option value="all">{hub.filters.any[lang]}</option>
+            <option value="short">{hub.filters.top.short[lang]}</option>
+            <option value="medium">{hub.filters.top.medium[lang]}</option>
+            <option value="long">{hub.filters.top.long[lang]}</option>
+          </select>
+        </label>
+        <label>
+          {hub.filters.upkeep[lang]}
+          <select id="sf-upkeep">
+            <option value="all">{hub.filters.any[lang]}</option>
+            <option value="low">{hub.filters.upkeepLevels.low[lang]}</option>
+            <option value="medium">{hub.filters.upkeepLevels.medium[lang]}</option>
+            <option value="high">{hub.filters.upkeepLevels.high[lang]}</option>
+          </select>
+        </label>
+        <label class="style-filters-search">
+          {hub.filters.search[lang]}
+          <input type="search" id="sf-search" autocomplete="off" />
+        </label>
+      </div>
+      <p id="sf-empty" class="style-empty" hidden>{hub.filters.empty[lang]}</p>
+
+      {styleCategories.map((cat) => {
+        const cards = liveStylesByCategory(cat.id);
+        return (
+          <div class="style-sec" id={cat.id} data-style-section={cat.id}>
+            <h2>{cat.heading[lang]}</h2>
+            <p style="max-width:800px">{cat.description[lang]}</p>
+            {cards.length > 0 && (
+              <div class="post-cards">
+                {cards.map((st) => (
+                  <article
+                    class="card"
+                    data-style-card
+                    data-cat={st.category}
+                    data-hair={st.hairTypes.join(' ')}
+                    data-top={st.topLength.join(' ')}
+                    data-upkeep={st.upkeep}
+                    data-name={`${st.locales.en.name} ${st.locales.es.name} ${st.slug}`}
+                  >
+                    {st.photo && (
+                      <a href={path(lang, `styles/${st.slug}`)}>
+                        <img src={styleThumb(st)} alt={st.imageAlt![lang]} loading="lazy" decoding="async" width="480" height="320" style="border-radius:8px;margin-bottom:14px" />
+                      </a>
+                    )}
+                    <h3><a href={path(lang, `styles/${st.slug}`)}>{st.locales[lang].name}</a></h3>
+                    <p>{st.locales[lang].oneLiner}</p>
+                    <p class="style-meta">{cardMeta(st)}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+
+      <div class="style-roadmap">
+        <h2>{hub.roadmap.heading[lang]}</h2>
+        <p style="max-width:800px">{hub.roadmap.intro[lang]}</p>
+        <ul class="roadmap-list">
+          {roadmap.map((st) => (
+            <li>
+              <strong>{st.locales[lang].name}</strong> — {st.locales[lang].oneLiner}{' '}
+              <em>{hub.roadmap.bookingLine[lang]}</em>
+            </li>
+          ))}
+        </ul>
+        <div class="btn-stack" style="margin-top:20px">
+          <a class="btn btn--call cta-call cta-page" data-shop="shop_1" href={shop1.phoneHref}>☎ {t.callShop1} · {shop1.phoneDisplay}</a>
+          <a class="btn btn--call cta-call cta-page" data-shop="shop_2" href={shop2.phoneHref}>☎ {t.callShop2} · {shop2.phoneDisplay}</a>
+        </div>
+        <p style="margin-top:14px">{lang === 'en' ? 'Walk-ins welcome at both shops.' : 'Aceptamos clientes sin cita en ambas barberías.'}</p>
+      </div>
+
+      <div class="style-bottom">
+        <h2>{hub.bottom.heading[lang]}</h2>
+        <p>{hub.bottom.intro[lang]}</p>
+        <div class="cards">
+          {locations.map((l) => (
+            <div class="card shop-card">
+              <h3>{l.name} — {l.area[lang]}</h3>
+              <p class="addr">{l.street}, {l.city}, {l.state} {l.zip}</p>
+              <p class="hours-line">{(l._id === 'shop1' ? hub.bottom.hoursLine.shop1 : hub.bottom.hoursLine.shop2)[lang]}</p>
+              <a class="btn btn--call cta-call cta-page" data-shop={l._id === 'shop1' ? 'shop_1' : 'shop_2'} href={l.phoneHref}>☎ {l._id === 'shop1' ? t.callShop1 : t.callShop2} · {l.phoneDisplay}</a>
+            </div>
+          ))}
+        </div>
+        <p style="margin-top:18px">{hub.bottom.note[lang]}</p>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock lang={lang} items={hubFaqs} paper />
+
+  <script>
+    (function () {
+      var root = document.querySelector('[data-style-filters]');
+      if (!root) return;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-style-card]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-style-section]'));
+      var empty = document.getElementById('sf-empty');
+      var sel = {
+        cat: document.getElementById('sf-category'),
+        hair: document.getElementById('sf-hair'),
+        top: document.getElementById('sf-top'),
+        upkeep: document.getElementById('sf-upkeep'),
+        q: document.getElementById('sf-search'),
+      };
+      function norm(x) {
+        return (x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      }
+      function apply() {
+        var cat = sel.cat.value;
+        var hair = sel.hair.value;
+        var top = sel.top.value;
+        var up = sel.upkeep.value;
+        var q = norm(sel.q.value.trim());
+        var anyFilter = cat !== 'all' || hair !== 'all' || top !== 'all' || up !== 'all' || q !== '';
+        var visibleCount = 0;
+        cards.forEach(function (card) {
+          var ok =
+            (cat === 'all' || card.dataset.cat === cat) &&
+            (hair === 'all' || (card.dataset.hair || '').split(' ').indexOf(hair) >= 0) &&
+            (top === 'all' || (card.dataset.top || '').split(' ').indexOf(top) >= 0) &&
+            (up === 'all' || card.dataset.upkeep === up) &&
+            (q === '' || norm(card.dataset.name).indexOf(q) >= 0);
+          card.hidden = !ok;
+          if (ok) visibleCount++;
+        });
+        sections.forEach(function (sec) {
+          if (!anyFilter) {
+            sec.hidden = false;
+            return;
+          }
+          var hasVisible = cards.some(function (c) {
+            return c.dataset.cat === sec.dataset.styleSection && !c.hidden;
+          });
+          sec.hidden = !(hasVisible || cat === sec.dataset.styleSection);
+        });
+        if (empty) empty.hidden = !(anyFilter && visibleCount === 0 && cat === 'all');
+      }
+      [sel.cat, sel.hair, sel.top, sel.upkeep].forEach(function (el) {
+        el.addEventListener('change', apply);
+      });
+      sel.q.addEventListener('input', apply);
+    })();
+  </script>
+</BaseLayout>
