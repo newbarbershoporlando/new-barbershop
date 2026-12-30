@@ -383,12 +383,8 @@ export const styles: StyleEntry[] = [
     'Corte degradado (fade)',
     'El estilo central — la mezcla misma, a la altura que mejor le quede a tu cabeza y tu cabello.',
     { photoSource: 'fade-hero-candidate-01.jpg' }),
-  s('style-2', 'low-fade', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
-    'Low Fade',
-    'The fade starts low, around the ears — clean and sharp, with more hair kept on the sides.',
-    'Degradado bajo (low fade)',
-    'El degradado empieza bajo, alrededor de las orejas — limpio y definido, conservando más cabello en los lados.',
-    { photoSource: 'fade-hero-candidate-02.jpg' }),
+  /* style-2 (Low Fade) is appended below with its full page content;
+     it is the second LIVE entry (Tier 1 build order #2). */
   s('style-3', 'mid-fade', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
     'Mid Fade',
     'The middle ground — fade line at the temples; balanced for almost every face and workplace.',
@@ -839,8 +835,243 @@ export const lowTaperFade: StyleEntry = {
   },
 };
 
-/* Inventory position: style-9 is the first Taper (after the 8 Fades). */
-styles.splice(8, 0, lowTaperFade);
+/* Inventory position: style-9 is the first Taper. It splices at 7
+   because style-2 (Low Fade) is held out of the base array and
+   spliced back in at index 1 below, shifting this entry to 8. */
+styles.splice(7, 0, lowTaperFade);
+
+/* ——— Style 2 — Low Fade (LIVE, Tier 1 build order #2, 2026-12-30) ———
+   Page copy is directory-02-low-fade.md. Hero-photo deviation of
+   record: the plan mapped fade-hero-candidate-02.jpg to this page,
+   but that photo is Blog Post #2's hero (staged 2026-12-29), so the
+   hero here is fade-hero-candidate-01.jpg (Pexels 7447148, Gustavo
+   Fring) — not used as a live hero anywhere else. Knock-on: the
+   future Fade Haircut pillar page needs a fresh verified photo.
+   Alt texts describe the scene only, never the shops' own work. */
+
+export const lowFade: StyleEntry = {
+  _id: 'style-2',
+  slug: 'low-fade',
+  category: 'fades',
+  status: 'live',
+  hairTypes: ALL_HAIR,
+  topLength: SM,
+  upkeep: 'medium',
+  lastsWeeks: '2–3',
+  photo: '/images/style-low-fade-v1.webp',
+  photoSource: 'fade-hero-candidate-01.jpg',
+  imageAlt: {
+    en: 'Barber using clippers to cut a client’s fade in a barbershop',
+    es: 'Barbero usando la máquina para cortar el degradado de un cliente en una barbería',
+  },
+  secondaryImage: '/images/style-low-fade-cut-v1.webp',
+  secondaryAlt: {
+    en: 'Close-up of a barber creating a haircut with clippers at a client’s neckline in a barbershop',
+    es: 'Primer plano de un barbero creando un corte con la máquina en la nuca de un cliente en una barbería',
+  },
+  serviceAnchor: 'haircuts-fades',
+  locales: {
+    en: {
+      name: 'Low Fade',
+      oneLiner:
+        'The fade starts low, around the ears — clean and sharp, with more hair kept on the sides.',
+    },
+    es: {
+      name: 'Degradado bajo (low fade)',
+      oneLiner:
+        'El degradado empieza bajo, alrededor de las orejas — limpio y definido, conservando más cabello en los lados.',
+    },
+  },
+  page: {
+    en: {
+      title: 'Low Fade',
+      seoTitle: 'Low Fade in Orlando — New Barbershop',
+      metaDescription:
+        'The low fade, explained by Orlando barbers: what it is, who it suits, how long it lasts and exactly what to ask for. Walk-ins welcome. Call (407) 470-4846.',
+      h1: 'Low Fade in Orlando',
+      intro:
+        'A low fade starts the blend low — around the ears and the neckline — and keeps more hair on the sides than any other true fade. It is the clean, sharp look that still reads professional: the sides are faded, not just cleaned up, but the fade never climbs high enough to change the shape of your head. If you want a real fade without the bold contrast of a mid or high fade, this is the one most men start with — and plenty never switch.',
+      glance: [
+        { label: 'Hair types', value: 'straight, wavy, curly, textured — all of them' },
+        { label: 'Length on top', value: 'short to medium, your choice (scissors or clippers)' },
+        { label: 'Fade height', value: 'low — the blend starts around the ears and the neckline' },
+        { label: 'Stays sharp', value: 'about 2 weeks at its sharpest; most clients rebook every 2–3 weeks' },
+        { label: 'Upkeep', value: 'medium' },
+      ],
+      headings: {
+        whatItIs: 'What it is',
+        whoItSuits: 'Who it suits',
+        lasts: 'How long it lasts & maintenance',
+        script: 'Tell your barber',
+        howWeCut: 'How we cut it here',
+        variations: 'Variations & related styles',
+        faq: 'FAQ',
+        book: 'Book this cut',
+      },
+      whatItIs: [
+        'A fade blends the sides from longer at the top of the side down to shortest at the bottom, with no hard line where the length changes. In a low fade, that whole blend sits low on the head: the shortest part starts just above the ear and around the neckline, and the blend is finished before it reaches the temples. Above the blend, the sides keep noticeably more hair and weight than they do in a mid or high fade — which is why a low fade looks softer and more natural while still being unmistakably a fade.',
+        'The bottom of the blend is your choice: it can stop at a very short guard for a softer finish, or go down to the skin around the ear and neckline for the sharpest version (a low skin fade). Either way, “low” describes where the fade starts, not how short it goes — tell your barber both things.',
+        'That is also the difference from a low taper fade: a taper fades only two small zones — the sideburns and the neckline — and leaves the rest of the sides covered. A low fade fades the whole side and back, just starting low. And against a mid fade, the low fade’s blend finishes lower, keeps more side hair, and grows out more gently.',
+      ],
+      whoItSuits: [
+        'Almost everyone, and it is the fade we recommend to first-timers: the contrast is real but restrained, so it passes in conservative workplaces and schools, and if you decide you want more contrast next time, your barber just takes the blend higher. It suits round faces especially well — keeping weight low on the sides avoids adding width up high — and it is a kind choice for wavy and curly hair, because the sides keep enough length for the hair to lie naturally instead of being taken down to where it fights back.',
+        'Not ideal if… you want maximum contrast or a lot of skin showing high on the sides — that is a mid or high fade. And if you want the absolute longest time between cuts, a low taper fade (3–4 weeks) outlasts this one.',
+      ],
+      lasts: [
+        'A low fade looks its sharpest for about 2 weeks. After that the shortest part around the ears and neckline grows in and the blend softens — the cut still looks tidy, just less crisp — and most clients are back in the chair at 2–3 weeks. What goes first is the edge around the ear and the neckline; the top and the upper sides hold their shape the longest.',
+        'Between full cuts, a quick line-up or neck cleanup (about 10–15 minutes in the chair) restores the edges and makes the fade read new again. At home, leave the blend alone — home clippers at the wrong guard will cut a line into it that only a shorter fade can fix. Rinse sweat out after workouts in the Florida heat; salt and product build-up dull the blend faster than growth does.',
+      ],
+      lastsBlogLead: 'Our full schedule for every style is in the blog post ',
+      lastsBlogLabel: 'How Often Should a Man Get a Haircut?',
+      script: [
+        '“Low fade — keep the blend low, around the ears.”',
+        '“At the bottom: [down to the skin / leave a short guard]” — pick your finish.',
+        '“On top: [keep it natural / scissor cut / a number 4]” — pick your length.',
+        '“Clean neckline, tapered out — no hard line.”',
+        'Bringing a photo is always welcome — it settles how low “low” is in two seconds.',
+      ],
+      howWeCut: [
+        'We start with your hair dry and a quick consult — how low, and whether the bottom goes to the skin.',
+        'The top is cut to your length, scissors or clippers, and textured if your hair needs it.',
+        'The fade is built low: shortest around the ear and neckline, blended up and finished below the temples.',
+        'The blend is refined guard by guard until no line shows from any angle.',
+        'The neckline is tapered clean, the front edge is lined up if you want it, and we finish with a mirror check from every angle.',
+      ],
+      serviceLead: 'The low fade is part of our ',
+      serviceName: 'Fade Haircut',
+      serviceTail: ' service. Explain it in English or Spanish — we work in both, at both shops.',
+      variations: [
+        { name: 'Low Taper Fade', note: 'even softer: only the sideburns and neckline are faded, the sides keep their hair' },
+        { name: 'Mid Fade', note: 'the blend rises to the temples; more contrast' },
+        { name: 'High Fade', note: 'the boldest fade, taken high above the temples' },
+        { name: 'Skin Fade', note: 'the blend taken all the way down to the skin' },
+        { name: 'Temple Fade', note: 'only the temples and neckline, the most subtle fade of all' },
+      ],
+      faqs: [
+        {
+          q: 'Is a low fade the same as a low taper fade?',
+          a: 'No. A low fade fades the whole side and back, starting low around the ears. A low taper fade fades only the sideburns and the neckline and leaves the sides covered. If you want a visible fade, ask for the low fade; if you want just the edges cleaned, ask for the taper.',
+        },
+        {
+          q: 'How long does a low fade last?',
+          a: 'About 2 weeks at its sharpest, and most clients rebook every 2–3 weeks. A line-up or neck cleanup between cuts stretches it further.',
+        },
+        {
+          q: 'Can a low fade go down to the skin?',
+          a: 'Yes — that is a low skin fade: the same low starting point, with the bottom of the blend taken to the skin around the ear and neckline. Or keep a short guard at the bottom for a softer finish. Tell your barber which one you want.',
+        },
+        {
+          q: 'Does a low fade work with curly hair?',
+          a: 'Yes — it is one of the better fades for curls, because the sides keep enough length for the curl pattern to sit naturally. Only the lowest part of the side is taken short.',
+        },
+        {
+          q: 'What does a low fade cost?',
+          a: 'We don’t post prices — the honest answer depends on the full service in the chair. Call either shop and we will quote you on the phone: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp available at this shop',
+      directionsLabel: 'Directions',
+      closingLead: 'Want it even softer? See the Low Taper Fade in the full ',
+      closingLinkLabel: 'Style Directory',
+      closingTail: ' — or bring us a photo and we will tell you honestly which one it is.',
+    },
+    es: {
+      title: 'Degradado bajo (low fade)',
+      seoTitle: 'Degradado bajo en Orlando — New Barbershop',
+      metaDescription:
+        'El degradado bajo explicado por barberos de Orlando: qué es, a quién le queda bien, cuánto dura y qué pedir exactamente. Llama al (407) 470-4846.',
+      h1: 'Degradado bajo (low fade) en Orlando',
+      intro:
+        'El degradado bajo empieza la mezcla abajo — alrededor de las orejas y la nuca — y conserva más cabello en los lados que cualquier otro degradado verdadero. Es el look limpio y definido que todavía se ve profesional: los lados van degradados, no solo limpios, pero el degradado nunca sube lo suficiente para cambiar la forma de tu cabeza. Si quieres un degradado de verdad sin el contraste fuerte de uno medio o alto, este es con el que empiezan la mayoría — y muchos nunca cambian.',
+      glance: [
+        { label: 'Tipos de cabello', value: 'liso, ondulado, rizado y texturizado — todos' },
+        { label: 'Largo arriba', value: 'corto a medio, tú eliges (tijera o máquina)' },
+        { label: 'Altura del degradado', value: 'baja — la mezcla empieza alrededor de las orejas y la nuca' },
+        { label: 'Se mantiene definido', value: 'unas 2 semanas en su punto más definido; la mayoría vuelve cada 2–3 semanas' },
+        { label: 'Mantenimiento', value: 'medio' },
+      ],
+      headings: {
+        whatItIs: 'Qué es',
+        whoItSuits: 'A quién le queda bien',
+        lasts: 'Cuánto dura y cómo mantenerlo',
+        script: 'Dile a tu barbero',
+        howWeCut: 'Cómo lo cortamos aquí',
+        variations: 'Variaciones y estilos relacionados',
+        faq: 'Preguntas frecuentes',
+        book: 'Reserva este corte',
+      },
+      whatItIs: [
+        'Un degradado mezcla los lados desde más largo arriba hasta lo más corto abajo, sin ninguna línea marcada donde cambia el largo. En el degradado bajo, toda esa mezcla queda baja en la cabeza: la parte más corta empieza justo encima de la oreja y alrededor de la nuca, y la mezcla termina antes de llegar a las sienes. Encima de la mezcla, los lados conservan bastante más cabello y peso que en un degradado medio o alto — por eso el bajo se ve más suave y natural, sin dejar de ser claramente un degradado.',
+        'La parte baja de la mezcla la eliges tú: puede terminar en un peine guía bien corto para un acabado más suave, o bajar hasta la piel alrededor de la oreja y la nuca para la versión más definida (un low fade al ras). En cualquier caso, “bajo” describe dónde empieza el degradado, no qué tan corto queda — dile a tu barbero las dos cosas.',
+        'Ahí está también la diferencia con el degradado taper bajo: el taper degrada solo dos zonas pequeñas — las patillas y la nuca — y deja el resto de los lados cubiertos. El degradado bajo degrada todo el lado y la parte de atrás, solo que empezando bajo. Y frente al degradado medio, la mezcla del bajo termina más abajo, conserva más cabello en los lados y crece con más suavidad.',
+      ],
+      whoItSuits: [
+        'Prácticamente a todo el mundo, y es el degradado que recomendamos a quien lo prueba por primera vez: el contraste es real pero discreto, así que pasa en trabajos y escuelas conservadoras, y si la próxima vez quieres más contraste, tu barbero solo sube la mezcla un poco más. Le queda especialmente bien a las caras redondas — mantener el peso bajo en los lados evita agregar ancho arriba — y es una opción amable para el cabello ondulado y rizado, porque los lados conservan suficiente largo para que el cabello caiga natural, en vez de bajarlo hasta donde el rizo se defiende.',
+        'No es ideal si… buscas el contraste máximo o mucha piel visible alto en los lados — eso es un degradado medio o alto. Y si quieres el mayor tiempo posible entre cortes, el degradado taper bajo (3–4 semanas) dura más que este.',
+      ],
+      lasts: [
+        'El degradado bajo se ve en su punto más definido por unas 2 semanas. Después, la parte más corta alrededor de las orejas y la nuca crece y la mezcla se suaviza — el corte todavía se ve ordenado, solo menos definido — y la mayoría de los clientes vuelve a la silla a las 2–3 semanas. Lo primero que se pierde es el borde alrededor de la oreja y la nuca; la parte de arriba y los lados altos conservan su forma por más tiempo.',
+        'Entre cortes completos, un delineado o retoque de nuca rápido (unos 10–15 minutos en la silla) restaura los bordes y hace que el degradado se vea nuevo otra vez. En casa, deja la mezcla tranquila: la máquina casera con el peine guía equivocado corta una línea que solo se arregla bajando más el degradado. Enjuaga el sudor después de entrenar bajo el calor de Florida; la sal y la acumulación de producto opacan la mezcla más rápido que el crecimiento.',
+      ],
+      lastsBlogLead: 'El calendario completo para cada estilo está en nuestra publicación del blog ',
+      lastsBlogLabel: '¿Cada cuánto debe cortarse el cabello un hombre?',
+      script: [
+        '«Degradado bajo (low fade) — la mezcla baja, alrededor de las orejas.»',
+        '«Abajo: [hasta la piel / déjalo con un peine corto]» — elige tu acabado.',
+        '«Arriba: [natural / a tijera / un número 4]» — elige tu largo.',
+        '«La nuca limpia y degradada, sin línea marcada.»',
+        'Traer una foto siempre ayuda: define qué tan bajo es “bajo” en dos segundos.',
+      ],
+      howWeCut: [
+        'Empezamos con tu cabello seco y una consulta rápida: qué tan bajo, y si la parte baja va hasta la piel.',
+        'La parte de arriba se corta a tu largo, con tijera o máquina, y se texturiza si tu cabello lo necesita.',
+        'El degradado se construye bajo: más corto alrededor de la oreja y la nuca, mezclado hacia arriba y terminado debajo de las sienes.',
+        'La mezcla se refina peine por peine hasta que no se vea ninguna línea desde ningún ángulo.',
+        'La nuca se degrada y se limpia, el borde frontal se delinea si lo quieres, y terminamos con revisión en el espejo desde todos los ángulos.',
+      ],
+      serviceLead: 'El degradado bajo forma parte de nuestro servicio de ',
+      serviceName: 'Corte degradado (Fade)',
+      serviceTail: '. Explícalo en español o en inglés — trabajamos en los dos idiomas, en ambas barberías.',
+      variations: [
+        { name: 'Degradado taper bajo (low taper fade)', note: 'todavía más suave: solo se degradan las patillas y la nuca, los lados conservan su cabello' },
+        { name: 'Degradado medio (mid fade)', note: 'la mezcla sube hasta las sienes; más contraste' },
+        { name: 'Degradado alto (high fade)', note: 'el degradado más marcado, subido por encima de las sienes' },
+        { name: 'Degradado al ras (skin fade)', note: 'la mezcla llevada hasta la piel' },
+        { name: 'Degradado de sienes (temple fade)', note: 'solo las sienes y la nuca, el degradado más sutil de todos' },
+      ],
+      faqs: [
+        {
+          q: '¿El degradado bajo es lo mismo que el degradado taper bajo?',
+          a: 'No. El degradado bajo degrada todo el lado y la parte de atrás, empezando bajo alrededor de las orejas. El taper bajo degrada solo las patillas y la nuca y deja los lados cubiertos. Si quieres un degradado visible, pide el bajo; si quieres solo los bordes limpios, pide el taper.',
+        },
+        {
+          q: '¿Cuánto dura un degradado bajo?',
+          a: 'Unas 2 semanas en su punto más definido, y la mayoría de los clientes vuelve cada 2–3 semanas. Un delineado o retoque de nuca entre cortes lo estira todavía más.',
+        },
+        {
+          q: '¿El degradado bajo puede bajar hasta la piel?',
+          a: 'Sí — ese es el degradado bajo al ras: el mismo punto de inicio bajo, con la parte baja de la mezcla hasta la piel alrededor de la oreja y la nuca. O déjalo con un peine corto abajo para un acabado más suave. Dile a tu barbero cuál quieres.',
+        },
+        {
+          q: '¿El degradado bajo funciona con el cabello rizado?',
+          a: 'Sí — es uno de los mejores degradados para los rizos, porque los lados conservan suficiente largo para que el patrón de rizo se asiente natural. Solo la parte más baja del lado se corta bien corta.',
+        },
+        {
+          q: '¿Cuánto cuesta un degradado bajo?',
+          a: 'No publicamos precios — la respuesta honesta depende del servicio completo en la silla. Llama a cualquiera de las dos barberías y te damos el precio por teléfono: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp disponible en esta barbería',
+      directionsLabel: 'Cómo llegar',
+      closingLead: '¿Lo quieres todavía más suave? Mira el degradado taper bajo en el ',
+      closingLinkLabel: 'Directorio de estilos completo',
+      closingTail: ' — o tráenos una foto y te decimos honestamente cuál es.',
+    },
+  },
+};
+
+/* Inventory position: style-2 is the second Fade (after fade-haircut). */
+styles.splice(1, 0, lowFade);
 
 /* ——— Helpers (posts.ts pattern) ——— */
 
@@ -861,7 +1092,6 @@ export function roadmapStyles(): StyleEntry[] {
 /** Roadmap display order = the Tier-1 build order (plan §6); the
     roadmap section shows the NEXT styles in the order they ship. */
 export const roadmapOrder: string[] = [
-  'low-fade',
   'goatee',
   'fade-haircut',
   'mid-fade',

@@ -294,6 +294,7 @@ const ES_SLUGS: Record<string, string> = {
      the blog. */
   styles: 'estilos',
   'styles/low-taper-fade': 'estilos/low-taper-fade',
+  'styles/low-fade': 'estilos/low-fade',
 };
 
 /** Path helper: EN is unprefixed, ES lives under /es/ with translated slugs. */
