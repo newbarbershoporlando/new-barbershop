@@ -1621,6 +1621,82 @@ const localPosts: Post[] = [
       },
     ],
   },
+  {
+    _id: 'post-30',
+    slug: 'blog/low-taper-fade-vs-mid-taper-fade',
+    image: '/images/blog-30-low-vs-mid-taper-v1.webp',
+    imageAlt: {
+      en: 'Close-up of a barber trimming a taper with a trimmer (black and white)',
+      es: 'Primer plano de un barbero recortando un taper con una recortadora (blanco y negro)',
+    },
+    locales: {
+      en: {
+        title: 'Low Taper Fade vs. Mid Taper Fade: Which One Should You Ask For?',
+        seoTitle: 'Low Taper Fade vs. Mid Taper Fade: The Difference',
+        metaDescription:
+          'Low taper fade or mid taper fade? Where the blend sits, how long each stays sharp, and which one fits your hair and routine. Walk-ins welcome. Call (407) 470-4846.',
+        intro:
+          'Both cuts are tapers, both keep hair on the sides, and both are among the most-requested cuts in our chairs — so why do two names exist? Because where the taper stops changes everything you see in the mirror: how much of the side is cleaned up, how sharp the cut looks on day one, and how gracefully it grows out over the next three weeks. This is the honest comparison, from the barbers who cut both every day: the one difference that matters, how long each one stays sharp, who should pick which, and the exact words to say in the chair, in English or Spanish.',
+        closing:
+          'Stop by either shop or call to book your chair. Find both locations and hours on our Contact page.',
+      },
+      es: {
+        title: 'Degradado taper bajo vs. taper medio: ¿cuál deberías pedir?',
+        seoTitle: 'Degradado taper bajo vs. medio: la diferencia',
+        metaDescription:
+          '¿Degradado taper bajo o taper medio? Dónde va la mezcla, cuánto dura definido cada uno y cuál va con tu cabello y tu rutina. Llama al (407) 470-4846.',
+        intro:
+          'Los dos son taper, los dos conservan cabello en los lados y los dos están entre los cortes más pedidos en nuestras sillas — entonces, ¿por qué existen dos nombres? Porque el punto donde se detiene el taper cambia todo lo que ves en el espejo: cuánto del lado queda limpio, qué tan definido se ve el corte el primer día y con qué suavidad crece durante las próximas tres semanas. Esta es la comparación honesta, de los barberos que hacen ambos todos los días: la única diferencia que importa, cuánto dura definido cada uno, quién debería elegir cuál y las palabras exactas para decirlas en la silla, en español o en inglés.',
+        closing:
+          'Pasa por cualquiera de las dos barberías o llama para reservar tu silla. Encuentra ambas ubicaciones y horarios en nuestra página de Contacto.',
+      },
+    },
+    sections: [
+      {
+        heading: { en: 'The one difference that matters: where the taper stops', es: 'La única diferencia que importa: dónde se detiene el taper' },
+        body: {
+          en: 'A taper fades only the edges — the sideburns and the neckline — instead of blending a whole panel up the side of your head the way a fade does. A low taper fade keeps that faded zone small and low: just the sideburn points and a clean, naturally faded neckline, with the sides above them keeping their full length and weight. A mid taper fade takes the same idea higher: the cleaned-up zone climbs further around the ear and up the side, so more of the side is blended short before it meets the length on top. Neither one goes down to the skin, and neither one removes the sides the way a low fade does — if skin showing is what you want, that is a fade, not a taper, and our Low Taper Fade directory page and our Fade vs. Taper post will help you sort that family out.',
+          es: 'Un taper degrada solo los bordes — las patillas y la nuca — en vez de mezclar un panel completo hacia arriba por el lado de la cabeza, como hace un degradado (fade). El degradado taper bajo mantiene esa zona degradada pequeña y baja: solo las puntas de las patillas y una nuca limpia con acabado natural, mientras los lados por encima conservan todo su largo y su peso. El degradado taper medio lleva la misma idea más alto: la zona limpia sube más alrededor de la oreja y por el lado, así que una parte mayor del lado queda mezclada en corto antes de encontrarse con el largo de arriba. Ninguno de los dos llega hasta la piel, y ninguno elimina los lados como lo hace un degradado bajo (low fade): si lo que quieres es que se vea la piel, eso es un fade, no un taper, y nuestra página del directorio de estilos sobre el low taper fade y nuestra publicación Degradado vs. taper te ayudan a ordenar esa familia.',
+        },
+      },
+      {
+        heading: { en: 'Side by side: what actually changes', es: 'Lado a lado: qué cambia de verdad' },
+        body: {
+          en: 'On the low taper, the sides read as a classic, covered haircut from a few feet away — only the edges are faded, so the contrast is subtle and the cut looks deliberate without looking dramatic. On the mid taper, the blend is visible as part of the style: the area around the ear is cleaner and shorter, the transition up the side is longer, and the whole cut reads sharper and a little bolder, while still keeping real hair on the sides. The top can be exactly the same on both — scissor-cut and natural, a number on the clippers, or long enough to style — because the low-versus-mid choice lives entirely in the edges. That is also why a photo helps: show your barber where you want the clean zone to stop, and the rest of the cut follows.',
+          es: 'Con el taper bajo, los lados se leen como un corte clásico y cubierto desde unos pasos de distancia: solo los bordes están degradados, así que el contraste es sutil y el corte se ve intencional sin verse dramático. Con el taper medio, la mezcla se ve como parte del estilo: la zona alrededor de la oreja queda más limpia y más corta, la transición hacia arriba por el lado es más larga, y todo el corte se lee más definido y un poco más marcado, conservando todavía cabello de verdad en los lados. La parte de arriba puede ser exactamente la misma en los dos — a tijera y natural, un número de máquina, o con largo suficiente para peinar — porque la decisión entre bajo y medio vive por completo en los bordes. Por eso una foto ayuda tanto: muéstrale a tu barbero dónde quieres que se detenga la zona limpia, y el resto del corte sigue solo.',
+        },
+      },
+      {
+        heading: { en: 'How long each one stays sharp — and how it grows out', es: 'Cuánto dura definido cada uno — y cómo crece' },
+        body: {
+          en: 'The low taper fade is the longest-wearing cut in the fade family: plan on three to four weeks of looking sharp, because the faded zones are small and settle into your natural growth. What softens first is the neckline edge and the sideburn points, while the rest of the cut still looks right. The mid taper fade stays sharp about three weeks: its faded zone is bigger, so the grow-out shows a little sooner and reads a little more obviously around the ears — still far more forgiving than any true fade, which can show its grow-out in one to two weeks. With either one, a quick line-up or neck cleanup between full cuts — about ten to fifteen minutes in the chair — restores the edges and stretches the cut another week or so.',
+          es: 'El degradado taper bajo es el corte que más dura de toda la familia de los degradados: cuenta con tres a cuatro semanas viéndose definido, porque las zonas degradadas son pequeñas y se acomodan a tu crecimiento natural. Lo primero que se suaviza es el borde de la nuca y las puntas de las patillas, mientras el resto del corte se sigue viendo bien. El degradado taper medio se mantiene definido unas tres semanas: su zona degradada es mayor, así que el crecimiento se nota un poco antes y se lee un poco más alrededor de las orejas — aun así, mucho más noble que cualquier degradado completo, que puede mostrar su crecimiento en una o dos semanas. Con cualquiera de los dos, una delineada rápida o una limpieza de nuca entre cortes completos — unos diez a quince minutos en la silla — restaura los bordes y estira el corte una semana más, más o menos.',
+        },
+      },
+      {
+        heading: { en: 'Who should pick low — and who should pick mid', es: 'Quién debería elegir el bajo — y quién el medio' },
+        body: {
+          en: 'Pick the low taper fade if it is your first step into tapers or fades, if your workplace or school dress code is conservative, or if you want the lowest upkeep we offer. It is also the kinder choice for wavy and curly hair, because the sides keep enough length to lie the way your hair wants to lie, and it is the cut men choose when they are growing out a sharper fade and want the in-between months to look intentional. Pick the mid taper fade if you liked the low taper but want it cleaner and more noticeable, if your hair is straight or thick and can show the longer blend, or if you simply want more contrast without committing to a fade and its shorter rebooking cycle. Not sure? Start low — you can always take a taper higher at the next visit, and your barber can show you in the mirror exactly where the mid would stop before anyone cuts it.',
+          es: 'Elige el degradado taper bajo si es tu primer paso hacia los taper o los degradados, si el código de vestimenta de tu trabajo o tu escuela es conservador, o si quieres el mantenimiento más bajo que ofrecemos. También es la opción más amable para el cabello ondulado y rizado, porque los lados conservan largo suficiente para caer como tu cabello quiere caer, y es el corte que eligen los hombres que están dejando crecer un degradado más marcado y quieren que los meses intermedios se vean intencionales. Elige el degradado taper medio si te gustó el bajo pero lo quieres más limpio y más notable, si tu cabello es lacio o grueso y puede mostrar la mezcla más larga, o si simplemente quieres más contraste sin comprometerte con un degradado completo y su ciclo de visitas más corto. ¿No estás seguro? Empieza con el bajo: siempre puedes subir un taper en la próxima visita, y tu barbero puede mostrarte en el espejo exactamente dónde se detendría el medio antes de que nadie corte nada.',
+        },
+      },
+      {
+        heading: { en: 'Can you switch between them?', es: '¿Puedes cambiar de uno a otro?' },
+        body: {
+          en: 'Yes — in both directions, and the timing is the only catch. Going from low to mid is easy at any visit: the barber simply takes the taper higher, and you leave with the sharper version the same day. Going from mid back to low takes patience, not skill: the higher blended zone has to grow back until the sides carry their full length again, which usually means one grow-out cycle of about three to four weeks wearing it as it grows, then a fresh low taper once the length is there. Plenty of our clients run the mid in the summer, when a cleaner side feels cooler in the Florida heat, and the low the rest of the year. There is no wrong season for either — only the look you want this month.',
+          es: 'Sí — en las dos direcciones, y el único detalle es el tiempo. Pasar del bajo al medio es fácil en cualquier visita: el barbero simplemente sube el taper más alto, y sales con la versión más definida el mismo día. Volver del medio al bajo pide paciencia, no habilidad: la zona mezclada más alta tiene que volver a crecer hasta que los lados recuperen su largo completo, lo que normalmente significa un ciclo de crecimiento de unas tres a cuatro semanas llevándolo como crece, y luego un taper bajo fresco cuando el largo ya está. Muchos de nuestros clientes usan el medio en el verano, cuando un lado más limpio se siente más fresco con el calor de Florida, y el bajo el resto del año. No hay una temporada incorrecta para ninguno: solo el look que quieres este mes.',
+        },
+      },
+      {
+        heading: { en: 'Tell your barber — the exact words', es: 'Dilo a tu barbero: las palabras exactas' },
+        body: {
+          en: 'For the low: "Low taper fade — keep the length on the sides, just clean up the sideburns and the neckline, tapered with no hard line." In Spanish: "Degradado taper bajo — deja el largo en los lados, solo limpia las patillas y la nuca, sin línea marcada." For the mid: "Mid taper fade — take the taper higher around the ear, keep hair on the sides, no skin." In Spanish: "Degradado taper medio — sube el taper más alto alrededor de la oreja, deja cabello en los lados, sin llegar a la piel." Then add your top: natural and scissor-cut, a clipper number, or long enough to style. Say it in whichever language is easier — our barbers work in both. Call to book: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp is available at Southchase.',
+          es: 'Para el bajo: "Degradado taper bajo — deja el largo en los lados, solo limpia las patillas y la nuca, sin línea marcada". En inglés: "Low taper fade — keep the length on the sides, just clean up the sideburns and the neckline, tapered with no hard line." Para el medio: "Degradado taper medio — sube el taper más alto alrededor de la oreja, deja cabello en los lados, sin llegar a la piel". En inglés: "Mid taper fade — take the taper higher around the ear, keep hair on the sides, no skin." Después agrega lo de arriba: natural y a tijera, un número de máquina, o con largo para peinar. Dilo en el idioma que te sea más fácil: nuestros barberos trabajan en los dos. Llama para reservar: Southchase (407) 470-4846 · Florida Mall (407) 820-4541. WhatsApp está disponible en Southchase.',
+        },
+      },
+    ],
+  },
+
 ];
 
 // ——— Sanity swap (wiring guide §6, Blog query verbatim) ———
@@ -1656,7 +1732,7 @@ export function postThumb(post: Post): string {
 
 const CLUSTERS: string[][] = [
   // Fades & styles
-  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-often-haircut-men', 'blog/degradado-fade-taper-guide'],
+  ['blog/expert-fades-orlando', 'blog/fade-vs-taper', 'blog/skin-fade-textured-hair', 'blog/line-up-haircut', 'blog/freestyle-hair-designs', 'blog/wave-haircut-technique', 'blog/how-often-haircut-men', 'blog/degradado-fade-taper-guide', 'blog/low-taper-fade-vs-mid-taper-fade'],
   // Braids, waves & textured hair
   ['blog/braids-orlando', 'blog/braids-aftercare', 'blog/360-waves-routine', 'blog/curly-hair-routine-men', 'blog/orlando-textured-hair-barber'],
   // Beard & grooming habits
