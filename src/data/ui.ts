@@ -295,6 +295,7 @@ const ES_SLUGS: Record<string, string> = {
   styles: 'estilos',
   'styles/low-taper-fade': 'estilos/low-taper-fade',
   'styles/low-fade': 'estilos/low-fade',
+  'styles/mid-fade': 'estilos/mid-fade',
 };
 
 /** Path helper: EN is unprefixed, ES lives under /es/ with translated slugs. */

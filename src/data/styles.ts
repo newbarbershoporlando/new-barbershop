@@ -385,12 +385,9 @@ export const styles: StyleEntry[] = [
     { photoSource: 'fade-hero-candidate-01.jpg' }),
   /* style-2 (Low Fade) is appended below with its full page content;
      it is the second LIVE entry (Tier 1 build order #2). */
-  s('style-3', 'mid-fade', 'fades', 'roadmap', ALL_HAIR, SM, 'medium',
-    'Mid Fade',
-    'The middle ground — fade line at the temples; balanced for almost every face and workplace.',
-    'Degradado medio (mid fade)',
-    'El punto medio — la línea del degradado a la altura de las sienes; equilibrado para casi toda cara y todo trabajo.',
-    { photoSource: 'fade-side-profile-01.jpg' }),
+  /* style-3 (Mid Fade) is appended below with its full page content;
+     it is the third LIVE entry (Tier 1 build order #5, built
+     2027-01-01 after Goatee was skipped on its photo gap). */
   s('style-4', 'high-fade', 'fades', 'inventory', ALL_HAIR, SM, 'high',
     'High Fade',
     'Maximum contrast, taken high above the temples — the boldest fade, and the fastest to grow out.',
@@ -1073,6 +1070,236 @@ export const lowFade: StyleEntry = {
 /* Inventory position: style-2 is the second Fade (after fade-haircut). */
 styles.splice(1, 0, lowFade);
 
+/* ——— Style 3 — Mid Fade (LIVE, Tier 1 build order #5, 2027-01-01) ———
+   Page copy is directory-03-mid-fade.md. Built out of strict build
+   order because Tier 1 #3 Goatee's hero photo gap (goatee close-up)
+   could not be honestly filled with a verified free-license photo,
+   and Tier 1 #4 Fade Haircut still needs a fresh hero (its mapped
+   candidate is the Low Fade hero). Hero is fade-side-profile-01.jpg
+   (Pexels 4351726, Maksim Goncharenok) — clipper-over-comb work at
+   the side of the head; alt describes the scene only. No secondary
+   image: the library's other fade close-up is the Low Fade page's
+   secondary and is mapped to High Fade. */
+
+export const midFade: StyleEntry = {
+  _id: 'style-3',
+  slug: 'mid-fade',
+  category: 'fades',
+  status: 'live',
+  hairTypes: ALL_HAIR,
+  topLength: SM,
+  upkeep: 'medium',
+  lastsWeeks: '2–3',
+  photo: '/images/style-mid-fade-v1.webp',
+  photoSource: 'fade-side-profile-01.jpg',
+  imageAlt: {
+    en: 'Barber working clippers over a comb at the side of a client’s head in a barbershop',
+    es: 'Barbero trabajando la máquina sobre un peine en el lado de la cabeza de un cliente en una barbería',
+  },
+  serviceAnchor: 'haircuts-fades',
+  locales: {
+    en: {
+      name: 'Mid Fade',
+      oneLiner:
+        'The middle ground — fade line at the temples; balanced for almost every face and workplace.',
+    },
+    es: {
+      name: 'Degradado medio (mid fade)',
+      oneLiner:
+        'El punto medio — la línea del degradado a la altura de las sienes; equilibrado para casi toda cara y todo trabajo.',
+    },
+  },
+  page: {
+    en: {
+      title: 'Mid Fade',
+      seoTitle: 'Mid Fade in Orlando — New Barbershop',
+      metaDescription:
+        'The mid fade, explained by Orlando barbers: what it is, who it suits, how long it lasts and exactly what to ask for. Walk-ins welcome. Call (407) 470-4846.',
+      h1: 'Mid Fade in Orlando',
+      intro:
+        'A mid fade puts the blend line at the temples — right between the soft low fade and the bold high fade. It is the middle ground most men land on: clean, sharp sides with real contrast, but enough hair kept above the blend that the cut still reads balanced from every angle. If a low fade feels too quiet and a high fade feels like too much, this is the one in the middle — and it suits more faces and more workplaces than either extreme.',
+      glance: [
+        { label: 'Hair types', value: 'straight, wavy, curly, textured — all of them' },
+        { label: 'Length on top', value: 'short to medium, your choice (scissors or clippers)' },
+        { label: 'Fade height', value: 'mid — the blend line sits at the temples' },
+        { label: 'Stays sharp', value: 'about 2 weeks at its sharpest; most clients rebook every 2–3 weeks' },
+        { label: 'Upkeep', value: 'medium' },
+      ],
+      headings: {
+        whatItIs: 'What it is',
+        whoItSuits: 'Who it suits',
+        lasts: 'How long it lasts & maintenance',
+        script: 'Tell your barber',
+        howWeCut: 'How we cut it here',
+        variations: 'Variations & related styles',
+        faq: 'FAQ',
+        book: 'Book this cut',
+      },
+      whatItIs: [
+        'A fade blends the sides from longer at the top of the side down to shortest at the bottom, with no hard line where the length changes. In a mid fade, that blend is centered at the temples: the shortest part starts around the temple line and just above the ear, and the transition runs through the middle band of the side before it meets the length on top. Barbers place that line slightly differently from head to head — at the temples, or a touch above the ears — which is why a photo of the height you want settles the question faster than any description.',
+        'The bottom of the blend is your choice, the same as on any fade: it can stop at a very short guard for a softer finish, or go down to the skin for the sharpest version (a mid skin fade). “Mid” describes where the fade sits, not how short it goes — tell your barber both things.',
+        'That is also the difference from a low fade: the low fade’s blend finishes below the temples and keeps noticeably more hair on the sides, so it reads softer and grows out more gently. And against a high fade, the mid keeps the blend from climbing above the temples, so the contrast is strong without the cut looking severe — and the grow-out is kinder.',
+      ],
+      whoItSuits: [
+        'Most face shapes and most workplaces — that is exactly why it is the middle option. The blend at the temples adds definition without adding width up high, so it balances round faces, works with square and oval faces, and pairs with almost any top: scissor-cut and natural, a number on the clippers, or textured and styled forward. It is also the natural step up for low-fade clients who want more contrast, and the natural step down for high-fade clients who want an easier grow-out.',
+        'Not ideal if… you want the softest, most conservative fade possible — that is the low fade — or the longest time between cuts, which is the low taper fade (3–4 weeks). On very curly hair the blend needs a barber who works with the growth pattern, because curls spring back at different lengths around the temple; we cut it dry enough to see how your curls actually sit before the blend is set.',
+      ],
+      lasts: [
+        'A mid fade looks its sharpest for about 2 weeks. After that, the shortest part around the temples and ears grows in and the blend softens — the cut still looks tidy, just less crisp — and most clients are back in the chair at 2–3 weeks. What goes first is the clean edge at the temple and around the ear; the top holds its shape the longest.',
+        'Between full cuts, a quick line-up or neck cleanup (about 10–15 minutes in the chair) restores the edges and makes the fade read new again. At home, leave the blend alone — home clippers at the wrong guard will cut a line into it that only a shorter fade can fix. Rinse sweat out after workouts in the Florida heat; salt and product build-up dull the blend faster than growth does.',
+      ],
+      lastsBlogLead: 'Our full schedule for every style is in the blog post ',
+      lastsBlogLabel: 'How Often Should a Man Get a Haircut?',
+      script: [
+        '“Mid fade — the blend line at the temples.”',
+        '“At the bottom: [down to the skin / leave a short guard]” — pick your finish.',
+        '“On top: [keep it natural / scissor cut / a number 4]” — pick your length.',
+        '“Clean neckline, tapered out — no hard line.”',
+        'Bringing a photo is always welcome — it settles exactly where “mid” sits on your head.',
+      ],
+      howWeCut: [
+        'We start with your hair dry and a quick consult — where the mid line sits on your head, and whether the bottom goes to the skin.',
+        'The top is cut to your length, scissors or clippers, and textured if your hair needs it.',
+        'The fade is built at the temples: shortest at the temple line and above the ear, blended down and up until no line shows.',
+        'The blend is refined guard by guard, checked against your growth pattern so it grows out evenly.',
+        'The neckline is tapered clean, the front edge is lined up if you want it, and we finish with a mirror check from every angle.',
+      ],
+      serviceLead: 'The mid fade is part of our ',
+      serviceName: 'Fade Haircut',
+      serviceTail: ' service. Explain it in English or Spanish — we work in both, at both shops.',
+      variations: [
+        { name: 'Low Fade', note: 'the blend finishes lower, around the ears; softer, more side hair kept' },
+        { name: 'High Fade', note: 'the boldest fade, taken high above the temples' },
+        { name: 'Low Taper Fade', note: 'only the sideburns and neckline are faded; the longest-wearing option' },
+        { name: 'Skin Fade', note: 'the blend taken all the way down to the skin' },
+        { name: 'Temple Fade', note: 'only the temples and neckline, the most subtle fade of all' },
+      ],
+      faqs: [
+        {
+          q: 'Is a mid fade the same as a medium fade?',
+          a: 'Yes — “mid fade” and “medium fade” are two names for the same cut: the blend line at the temples, between low and high.',
+        },
+        {
+          q: 'How long does a mid fade last?',
+          a: 'About 2 weeks at its sharpest, and most clients rebook every 2–3 weeks. A line-up or neck cleanup between cuts stretches it further.',
+        },
+        {
+          q: 'Can a mid fade go down to the skin?',
+          a: 'Yes — that is a mid skin fade: the same temple-height starting point, with the bottom of the blend taken to the skin. Or keep a short guard at the bottom for a softer finish. Tell your barber which one you want.',
+        },
+        {
+          q: 'Mid fade or low fade — which should I pick?',
+          a: 'Pick the mid fade for visible contrast and definition at the temples; pick the low fade for a softer look that keeps more hair on the sides and grows out more gently. Plenty of clients start low and move up to mid once they see how a fade wears on them.',
+        },
+        {
+          q: 'What does a mid fade cost?',
+          a: 'We don’t post prices — the honest answer depends on the full service in the chair. Call either shop and we will quote you on the phone: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp available at this shop',
+      directionsLabel: 'Directions',
+      closingLead: 'Want it softer? See the Low Fade in the full ',
+      closingLinkLabel: 'Style Directory',
+      closingTail: ' — or bring us a photo and we will tell you honestly which height it is.',
+    },
+    es: {
+      title: 'Degradado medio (mid fade)',
+      seoTitle: 'Degradado medio en Orlando — New Barbershop',
+      metaDescription:
+        'El degradado medio explicado por barberos de Orlando: qué es, a quién le queda bien, cuánto dura y qué pedir exactamente. Llama al (407) 470-4846.',
+      h1: 'Degradado medio (mid fade) en Orlando',
+      intro:
+        'El degradado medio pone la línea de la mezcla a la altura de las sienes — justo entre el degradado bajo, que es suave, y el alto, que es el más marcado. Es el punto medio que eligen la mayoría: lados limpios y definidos con contraste de verdad, pero con suficiente cabello sobre la mezcla para que el corte se vea equilibrado desde todos los ángulos. Si el degradado bajo te parece muy discreto y el alto demasiado, este es el de en medio — y le queda bien a más caras y más trabajos que cualquiera de los dos extremos.',
+      glance: [
+        { label: 'Tipos de cabello', value: 'liso, ondulado, rizado y texturizado — todos' },
+        { label: 'Largo arriba', value: 'corto a medio, tú eliges (tijera o máquina)' },
+        { label: 'Altura del degradado', value: 'media — la línea de la mezcla queda a la altura de las sienes' },
+        { label: 'Se mantiene definido', value: 'unas 2 semanas en su punto más definido; la mayoría vuelve cada 2–3 semanas' },
+        { label: 'Mantenimiento', value: 'medio' },
+      ],
+      headings: {
+        whatItIs: 'Qué es',
+        whoItSuits: 'A quién le queda bien',
+        lasts: 'Cuánto dura y cómo mantenerlo',
+        script: 'Dile a tu barbero',
+        howWeCut: 'Cómo lo cortamos aquí',
+        variations: 'Variaciones y estilos relacionados',
+        faq: 'Preguntas frecuentes',
+        book: 'Reserva este corte',
+      },
+      whatItIs: [
+        'Un degradado mezcla los lados desde más largo arriba hasta lo más corto abajo, sin ninguna línea marcada donde cambia el largo. En el degradado medio, esa mezcla se centra a la altura de las sienes: la parte más corta empieza alrededor de la línea de las sienes y justo encima de la oreja, y la transición recorre la banda media del lado antes de encontrarse con el largo de arriba. Cada barbero coloca esa línea un poco distinto según la cabeza — a la altura de las sienes, o un toque encima de las orejas — por eso una foto de la altura que quieres resuelve la pregunta más rápido que cualquier descripción.',
+        'La parte baja de la mezcla la eliges tú, igual que en cualquier degradado: puede terminar en un peine guía bien corto para un acabado más suave, o bajar hasta la piel para la versión más definida (un mid fade al ras). «Medio» describe dónde queda el degradado, no qué tan corto va — dile a tu barbero las dos cosas.',
+        'Ahí está también la diferencia con el degradado bajo: la mezcla del bajo termina debajo de las sienes y conserva bastante más cabello en los lados, así que se ve más suave y crece con más suavidad. Y frente al degradado alto, el medio evita que la mezcla suba por encima de las sienes, así que el contraste es fuerte sin que el corte se vea severo — y el crecimiento es más amable.',
+      ],
+      whoItSuits: [
+        'A la mayoría de las formas de cara y la mayoría de los trabajos — exactamente por eso es la opción del medio. La mezcla a la altura de las sienes agrega definición sin agregar ancho arriba, así que equilibra las caras redondas, funciona con caras cuadradas y ovaladas, y combina con casi cualquier parte de arriba: natural a tijera, un número de máquina, o texturizada y peinada hacia adelante. También es el paso natural para quien usa el degradado bajo y quiere más contraste, y el paso natural hacia abajo para quien usa el alto y quiere un crecimiento más fácil.',
+        'No es ideal si… buscas el degradado más suave y conservador posible — ese es el degradado bajo — o el mayor tiempo entre cortes, que es el degradado taper bajo (3–4 semanas). En el cabello muy rizado, la mezcla necesita un barbero que trabaje con tu patrón de crecimiento, porque los rizos rebotan a largos distintos alrededor de la sien; lo cortamos lo suficientemente seco para ver cómo caen tus rizos antes de fijar la mezcla.',
+      ],
+      lasts: [
+        'El degradado medio se ve en su punto más definido por unas 2 semanas. Después, la parte más corta alrededor de las sienes y las orejas crece y la mezcla se suaviza — el corte todavía se ve ordenado, solo menos definido — y la mayoría de los clientes vuelve a la silla a las 2–3 semanas. Lo primero que se pierde es el borde limpio en la sien y alrededor de la oreja; la parte de arriba conserva su forma por más tiempo.',
+        'Entre cortes completos, un delineado o retoque de nuca rápido (unos 10–15 minutos en la silla) restaura los bordes y hace que el degradado se vea nuevo otra vez. En casa, deja la mezcla tranquila: la máquina casera con el peine guía equivocado corta una línea que solo se arregla bajando más el degradado. Enjuaga el sudor después de entrenar bajo el calor de Florida; la sal y la acumulación de producto opacan la mezcla más rápido que el crecimiento.',
+      ],
+      lastsBlogLead: 'El calendario completo para cada estilo está en nuestra publicación del blog ',
+      lastsBlogLabel: '¿Cada cuánto debe cortarse el cabello un hombre?',
+      script: [
+        '«Degradado medio (mid fade) — la línea de la mezcla a la altura de las sienes.»',
+        '«Abajo: [hasta la piel / déjalo con un peine corto]» — elige tu acabado.',
+        '«Arriba: [natural / a tijera / un número 4]» — elige tu largo.',
+        '«La nuca limpia y degradada, sin línea marcada.»',
+        'Traer una foto siempre ayuda: define exactamente dónde queda el «medio» en tu cabeza.',
+      ],
+      howWeCut: [
+        'Empezamos con tu cabello seco y una consulta rápida: dónde queda la línea media en tu cabeza, y si la parte baja va hasta la piel.',
+        'La parte de arriba se corta a tu largo, con tijera o máquina, y se texturiza si tu cabello lo necesita.',
+        'El degradado se construye a la altura de las sienes: más corto en la línea de las sienes y encima de la oreja, mezclado hacia abajo y hacia arriba hasta que no se vea ninguna línea.',
+        'La mezcla se refina peine por peine, revisada contra tu patrón de crecimiento para que crezca pareja.',
+        'La nuca se degrada y se limpia, el borde frontal se delinea si lo quieres, y terminamos con revisión en el espejo desde todos los ángulos.',
+      ],
+      serviceLead: 'El degradado medio forma parte de nuestro servicio de ',
+      serviceName: 'Corte degradado (Fade)',
+      serviceTail: '. Explícalo en español o en inglés — trabajamos en los dos idiomas, en ambas barberías.',
+      variations: [
+        { name: 'Degradado bajo (low fade)', note: 'la mezcla termina más abajo, alrededor de las orejas; más suave, conserva más cabello en los lados' },
+        { name: 'Degradado alto (high fade)', note: 'el degradado más marcado, subido por encima de las sienes' },
+        { name: 'Degradado taper bajo (low taper fade)', note: 'solo se degradan las patillas y la nuca; la opción que más dura' },
+        { name: 'Degradado al ras (skin fade)', note: 'la mezcla llevada hasta la piel' },
+        { name: 'Degradado de sienes (temple fade)', note: 'solo las sienes y la nuca, el degradado más sutil de todos' },
+      ],
+      faqs: [
+        {
+          q: '¿El degradado medio es lo mismo que el medium fade?',
+          a: 'Sí — «degradado medio» y «mid fade» o «medium fade» son nombres del mismo corte: la línea de la mezcla a la altura de las sienes, entre el bajo y el alto.',
+        },
+        {
+          q: '¿Cuánto dura un degradado medio?',
+          a: 'Unas 2 semanas en su punto más definido, y la mayoría de los clientes vuelve cada 2–3 semanas. Un delineado o retoque de nuca entre cortes lo estira todavía más.',
+        },
+        {
+          q: '¿El degradado medio puede bajar hasta la piel?',
+          a: 'Sí — ese es el degradado medio al ras: el mismo punto de inicio a la altura de las sienes, con la parte baja de la mezcla hasta la piel. O déjalo con un peine corto abajo para un acabado más suave. Dile a tu barbero cuál quieres.',
+        },
+        {
+          q: '¿Degradado medio o bajo — cuál elijo?',
+          a: 'Elige el medio para un contraste visible y definición en las sienes; elige el bajo para un look más suave que conserva más cabello en los lados y crece con más suavidad. Muchos clientes empiezan con el bajo y suben al medio cuando ven cómo les dura un degradado.',
+        },
+        {
+          q: '¿Cuánto cuesta un degradado medio?',
+          a: 'No publicamos precios — la respuesta honesta depende del servicio completo en la silla. Llama a cualquiera de las dos barberías y te damos el precio por teléfono: Southchase (407) 470-4846 · Florida Mall (407) 820-4541.',
+        },
+      ],
+      whatsappNote: 'WhatsApp disponible en esta barbería',
+      directionsLabel: 'Cómo llegar',
+      closingLead: '¿Lo quieres más suave? Mira el degradado bajo en el ',
+      closingLinkLabel: 'Directorio de estilos completo',
+      closingTail: ' — o tráenos una foto y te decimos honestamente de qué altura es.',
+    },
+  },
+};
+
+/* Inventory position: style-3 is the third Fade (after low fade). */
+styles.splice(2, 0, midFade);
+
 /* ——— Helpers (posts.ts pattern) ——— */
 
 export function getStyle(slug: string): StyleEntry {
@@ -1094,7 +1321,6 @@ export function roadmapStyles(): StyleEntry[] {
 export const roadmapOrder: string[] = [
   'goatee',
   'fade-haircut',
-  'mid-fade',
   'temple-fade',
   'skin-fade',
 ];
