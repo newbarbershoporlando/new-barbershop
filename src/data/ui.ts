@@ -62,7 +62,7 @@ export const ui = {
     fbVisitLink: 'How was your visit?',
     fbTitle: (name: string) => `How Was Your Visit? — ${name} | New Barbershop`,
     fbDescription: (name: string, phone: string) =>
-      `Tell ${name} in Orlando how your visit went — leave a Google review, send the owner a private note, or get a cut fixed free within 7 days. Call ${phone}.`,
+      `Tell ${name} in Orlando how your visit went — leave a Google review, send a private note, or get a cut fixed free within 7 days. Call ${phone}.`,
     fbHeading: (name: string) => `How was your visit to ${name}?`,
     fbIntro:
       'Thanks for coming in. Pick whichever door fits — a public review, a private note to the owner, or a fix if something wasn’t right.',
@@ -187,7 +187,7 @@ export const ui = {
     fbVisitLink: '¿Cómo fue tu visita?',
     fbTitle: (name: string) => `¿Cómo fue tu visita? — ${name} | New Barbershop`,
     fbDescription: (name: string, phone: string) =>
-      `Cuéntale a ${name} en Orlando cómo fue tu visita: deja una reseña en Google, envía una nota privada al dueño o arregla tu corte gratis dentro de 7 días. Llama al ${phone}.`,
+      `Cuéntale a ${name} en Orlando cómo fue tu visita: reseña en Google, nota privada o tu corte arreglado gratis en 7 días. Llama al ${phone}.`,
     fbHeading: (name: string) => `¿Cómo fue tu visita a ${name}?`,
     fbIntro:
       'Gracias por visitarnos. Elige la opción que prefieras: una reseña pública, una nota privada para el dueño o un arreglo si algo no quedó bien.',

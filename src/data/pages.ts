@@ -61,27 +61,27 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
   locations: {
     // FINAL: Agent B's new-copy.md §5A (closes content-pack Gap 1).
     en: {
-      title: 'Barber Shops on Orange Blossom Trail, Orlando | New Barbershop',
+      title: 'Barber Shops on Orange Blossom Trail | New Barbershop',
       description:
-        'Two barber shops on Orange Blossom Trail in Orlando — New Barbershop 1 in Southchase and New Barbershop 2 near Florida Mall, open 7 days a week. Call (407) 470-4846 or (407) 820-4541 to book.',
+        'Two barber shops on Orange Blossom Trail — New Barbershop 1 in Southchase, New Barbershop 2 near Florida Mall. Call (407) 470-4846 or (407) 820-4541.',
     },
     es: {
       title: 'Barberías en Orange Blossom Trail, Orlando | New Barbershop',
       description:
-        'Dos barberías en Orange Blossom Trail en Orlando — New Barbershop 1 en Southchase y New Barbershop 2 cerca de Florida Mall, abiertas los 7 días de la semana. Llama al (407) 470-4846 o al (407) 820-4541 para reservar.',
+        'Dos barberías en Orange Blossom Trail — New Barbershop 1 en Southchase, New Barbershop 2 cerca de Florida Mall. Llama al (407) 470-4846 o al (407) 820-4541.',
     },
   },
   blog: {
     // FINAL: Agent B's new-copy.md §5B (closes content-pack Gap 2).
     en: {
-      title: 'Grooming Tips, Styles & Shop News | New Barbershop Orlando',
+      title: 'Grooming Tips, Styles & News | New Barbershop Orlando',
       description:
-        'Grooming tips, style ideas and shop news from the barbers at New Barbershop in Orlando — fades, braids, beard care and more. Call (407) 470-4846 or (407) 820-4541 to book.',
+        'Grooming tips, style ideas and shop news from New Barbershop in Orlando — fades, braids, beard care and more. Call (407) 470-4846 or (407) 820-4541.',
     },
     es: {
       title: 'Consejos de cuidado y estilos | New Barbershop Orlando',
       description:
-        'Consejos de cuidado personal, ideas de estilo y novedades de los barberos de New Barbershop en Orlando — degradados, trenzas, cuidado de la barba y más. Llama al (407) 470-4846 o al (407) 820-4541 para reservar.',
+        'Consejos de cuidado, ideas de estilo y novedades de New Barbershop en Orlando — degradados, trenzas, barba y más. Llama al (407) 470-4846 o al (407) 820-4541.',
     },
   },
   shop1: {
@@ -98,12 +98,12 @@ export const pageSeo: Record<string, Record<Lang, Seo>> = {
   },
   shop2: {
     en: {
-      title: 'Barber Shop near Florida Mall, Orlando 32809 | New Barbershop 2',
+      title: 'Barber Shop in Orlando near Florida Mall | New Barbershop 2',
       description:
         'New Barbershop 2 near Florida Mall, Orlando 32809 — family-run since 2003, open 7 days, serving Oak Ridge. Walk-ins welcome. Call (407) 820-4541.',
     },
     es: {
-      title: 'Barbería cerca de Florida Mall, Orlando 32809 | New Barbershop 2',
+      title: 'Barbería cerca de Florida Mall, Orlando | New Barbershop 2',
       description:
         'New Barbershop 2 cerca de Florida Mall, Orlando 32809: barbería familiar desde 2003, abierta los 7 días. Sin cita o llama al (407) 820-4541.',
     },

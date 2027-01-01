@@ -167,12 +167,12 @@ export const styleCategories: StyleCategory[] = [
 
 export const styleHub = {
   seoTitle: {
-    en: 'Men’s Haircut & Style Directory in Orlando — New Barbershop',
-    es: 'Directorio de cortes y estilos para hombre en Orlando — New Barbershop',
+    en: 'Cuts & Styles for Men in Orlando — New Barbershop',
+    es: 'Cortes y estilos para hombre en Orlando — New Barbershop',
   } as LocalizedString,
   metaDescription: {
-    en: 'Every cut we do, explained: fades, tapers, classic cuts, beard styles and kids’ cuts in Orlando — what each style is, who it suits and what to ask for. Call (407) 470-4846.',
-    es: 'Todos los cortes que hacemos, explicados: degradados, taper, cortes clásicos, estilos de barba y cortes para niños en Orlando — qué es cada estilo y qué pedir. Llama al (407) 470-4846.',
+    en: 'Every cut we do, explained: fades, tapers, classic cuts, beard styles and kids’ cuts in Orlando — what each style is and what to ask for. Call (407) 470-4846.',
+    es: 'Los cortes que hacemos, explicados: degradados, taper, clásicos, barba y cortes para niños en Orlando — qué es cada estilo y qué pedir. Llama al (407) 470-4846.',
   } as LocalizedString,
   h1: {
     en: 'Men’s Haircut & Style Directory — Orlando',
@@ -651,7 +651,7 @@ export const lowTaperFade: StyleEntry = {
       title: 'Low Taper Fade',
       seoTitle: 'Low Taper Fade in Orlando — New Barbershop',
       metaDescription:
-        'The low taper fade, explained by Orlando barbers: what it is, who it suits, how long it lasts and exactly what to ask for. Walk-ins welcome. Call (407) 470-4846.',
+        'The low taper fade, explained by Orlando barbers: what it is, who it suits, how long it lasts and what to ask for. Walk-ins welcome. Call (407) 470-4846.',
       h1: 'Low Taper Fade in Orlando',
       intro:
         'A low taper fade cleans up only the sideburns and the neckline — the edges are faded short while the sides keep their hair, so there is no skin showing and no hard line. It is the most-requested cut in our chairs right now, because it looks sharp on day one and still looks right three or four weeks later.',

@@ -265,7 +265,7 @@ const localPosts: Post[] = [
         title: 'Visiting Orlando? Get a Fresh Haircut Near Florida Mall',
         seoTitle: 'Visiting Orlando? Get a Fresh Haircut Near Florida Mall',
         metaDescription:
-          'Visiting Orlando? Get a fresh haircut minutes from Florida Mall — walk-ins welcome, bilingual service, open 7 days a week. Call (407) 820-4541 or (407) 470-4846.',
+          'Visiting Orlando? Get a fresh haircut minutes from Florida Mall — walk-ins welcome, bilingual service, open 7 days. Call (407) 820-4541 or (407) 470-4846.',
         intro:
           'In Orlando on vacation and your haircut did not survive the trip? It happens — Florida heat, pool days and theme parks are rough on a fresh cut. The good news: you do not need an appointment or a plan. Walk into New Barbershop, sit down, and walk out looking sharp for the rest of your trip.',
         closing:
@@ -319,7 +319,7 @@ const localPosts: Post[] = [
         title: 'Car Shopping on Orange Blossom Trail? Get a Haircut While You’re Around',
         seoTitle: 'Car Shopping on Orange Blossom Trail? Get a Haircut Nearby',
         metaDescription:
-          'Spending the day at the dealerships on Orange Blossom Trail? Both New Barbershop locations are right on the Trail — walk-ins welcome. Call (407) 470-4846 or (407) 820-4541.',
+          'Spending the day at the dealerships on Orange Blossom Trail? Both shops are right on the Trail — walk-ins welcome. Call (407) 470-4846 or (407) 820-4541.',
         intro:
           'If you are spending the day on Orange Blossom Trail, you know the rhythm: a test drive, some paperwork, a wait in the service lounge, more paperwork. The Trail is Orlando’s car row — and both of our barber shops sit right on it, close enough that a fresh cut fits neatly into the hours you are already here.',
         closing:
@@ -373,7 +373,7 @@ const localPosts: Post[] = [
         title: 'Realtors, Loan Officers & Sales Pros: The Two-Week Haircut Routine',
         seoTitle: 'The Two-Week Haircut Routine for Sales Pros & Realtors',
         metaDescription:
-          'Realtors, loan officers and sales pros: keep your fade sharp on a two-week routine — full cuts, line-up and beard touch-ups, walk-ins welcome. Call (407) 470-4846 or (407) 820-4541.',
+          'Realtors, loan officers, sales pros: keep your fade sharp every 2 weeks — line-up and beard touch-ups. Walk-ins welcome. Call (407) 470-4846 or (407) 820-4541.',
         intro:
           'When your job is face-to-face — showings, closings, client meetings, the sales floor — your haircut is part of the first impression, and it is on a clock. A fade that looks perfect this week starts growing out the next. The fix is not a better cut; it is a routine: a full cut about every two weeks, with quick touch-ups in between.',
         closing:
@@ -427,7 +427,7 @@ const localPosts: Post[] = [
         title: 'Holiday Haircuts in Orlando: Look Sharp for Thanksgiving, Christmas & New Year’s',
         seoTitle: 'Holiday Haircuts in Orlando for Thanksgiving & Christmas',
         metaDescription:
-          'Holiday haircuts in Orlando — fades, line-ups, beard trims, hot towel shaves and kids cuts for Thanksgiving, Christmas and New Year’s photos. Call (407) 470-4846 or (407) 820-4541.',
+          'Holiday haircuts in Orlando — fades, line-ups, beard trims, kids cuts for Thanksgiving, Christmas and New Year’s photos. Call (407) 470-4846 or (407) 820-4541.',
         intro:
           'The holidays put you in more photos than any other season — family gatherings at Thanksgiving, Christmas pictures, New Year’s Eve. A fresh cut is the easiest upgrade in every one of those photos, and a little timing makes it look even better. Here is how our regulars plan their holiday haircuts.',
         closing:
@@ -481,7 +481,7 @@ const localPosts: Post[] = [
         title: 'How Often Should a Man Get a Haircut? A Barber’s Honest Schedule by Style',
         seoTitle: 'How Often Should a Man Get a Haircut? A Barber’s Schedule',
         metaDescription:
-          'How often should a man get a haircut? An Orlando barber’s honest schedule by style — skin fades, fades, tapers, classics and beards. Walk-ins welcome. Call (407) 470-4846.',
+          'How often should a man get a haircut? An Orlando barber’s schedule by style — fades, tapers, classics and beards. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'It is the question we hear more than any other in the chair: how often should a man get a haircut? The honest answer is that there is no single number — it depends on the style you wear, because every style grows out at the same speed but stops looking sharp at a different week. Here is the schedule we give our own clients, style by style.',
         closing:
@@ -542,7 +542,7 @@ const localPosts: Post[] = [
         title: 'The Psychology of a Fresh Haircut: Why You Walk Out Standing Taller',
         seoTitle: 'The Psychology of a Fresh Haircut — Why It Boosts Confidence',
         metaDescription:
-          'The psychology of a fresh haircut: the mirror effect, first impressions and the reset of a clean cut, explained by Orlando barbers. Walk-ins welcome. Call (407) 470-4846.',
+          'The psychology of a fresh haircut: the mirror effect, first impressions and the fresh-cut reset, from Orlando barbers. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Nobody has ever measured it in a lab, but every barber has watched it happen: a client walks in slumped and walks out standing taller, shoulders back, checking the mirror on the way to the door. There is a real psychology to a fresh haircut — nothing clinical, just the everyday way looking sharp changes how you carry yourself.',
         closing:
@@ -596,7 +596,7 @@ const localPosts: Post[] = [
         title: 'New Look, New Chapter: Why a Fresh Cut Is Step One of a Fresh Start',
         seoTitle: 'Haircut for a New Start: Why a Fresh Cut Is Step One',
         metaDescription:
-          'A haircut for a new start: why a fresh cut is step one of a fresh chapter — new job, new city, back on the dating scene. Orlando barbers, walk-ins welcome. Call (407) 470-4846.',
+          'A haircut for a new start: why a fresh cut starts a fresh chapter — new job, new city, dating again. Orlando barbers, walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Breakup, new job, new city, back on the dating scene — whatever the turning point, the first move is almost always the same: change the hair. It is not vanity. A fresh cut is the fastest visible change you fully control, and it tells you, before it tells anyone else, that the new chapter has started.',
         closing:
@@ -650,7 +650,7 @@ const localPosts: Post[] = [
         title: 'Look Like You Mean Business: The Grooming Habits of Men Who Always Look Put Together',
         seoTitle: 'Men’s Grooming Habits: How Put-Together Men Stay Sharp',
         metaDescription:
-          'The men’s grooming habits that keep you looking put together — a fixed haircut cadence, deliberate beard lines, a five-minute daily routine. Orlando barbers. Call (407) 470-4846.',
+          'Men’s grooming habits that keep you looking put together — a haircut cadence, clean beard lines, a five-minute routine. Orlando barbers. Call (407) 470-4846.',
         intro:
           'Some men always look put together — not dressed up, just deliberate, every day, even on a random Tuesday. It is rarely about owning more products. Watching our regulars over the years, it comes down to a handful of grooming habits, and the first one is a calendar, not a bottle.',
         closing:
@@ -704,7 +704,7 @@ const localPosts: Post[] = [
         title: 'Flying Through MCO? The Layover & Crew Guide to Getting a Haircut in Orlando',
         seoTitle: 'Haircut on a Layover at Orlando Airport (MCO)? Crew Guide',
         metaDescription:
-          'Getting a haircut on a layover at Orlando airport (MCO) — crew and travelers: two walk-in barber shops about 15–20 minutes from MCO, open 7 days. Call (407) 820-4541.',
+          'Haircut on a layover at Orlando airport (MCO) — crew and travelers: two walk-in shops about 15–20 minutes from MCO, open 7 days. Call (407) 820-4541.',
         intro:
           'Orlando International Airport moves millions of people through this city — and a good number of them are working the flights, not taking them. Pilots and flight attendants land at MCO with a grooming standard to keep and a schedule that changes by text message. Travelers land with long layovers and vacation photos ahead. Both groups ask the same question: where can I get a proper haircut near the airport, without an appointment? This guide is the honest answer.',
         closing:
@@ -758,7 +758,7 @@ const localPosts: Post[] = [
         title: 'Fade vs Taper: Which One Is Right for You?',
         seoTitle: 'Fade vs Taper Haircut: What’s the Difference?',
         metaDescription:
-          'Fade vs taper haircut — what’s the difference, which grows out better, and what to ask your barber for. Explained by Orlando barbers. Walk-ins welcome. Call (407) 470-4846.',
+          'Fade vs taper haircut — what’s the difference, which grows out better, and what to ask for. From Orlando barbers. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Fade or taper? It is the question behind half the photos clients show us — and the fear behind the other half is asking for the wrong one. The good news: the difference takes one sentence to explain, and choosing between them comes down to three things — how much contrast you want, how the grow-out treats you, and how often you want to sit back in the chair.',
         closing:
@@ -812,7 +812,7 @@ const localPosts: Post[] = [
         title: 'How Often Should a Man Wash His Hair? The Schedule by Hair Type and Scalp',
         seoTitle: 'How Often Should a Man Wash His Hair? A Barber’s Guide',
         metaDescription:
-          'How often to wash men’s hair — the schedule by hair type and scalp, from an Orlando barber: oily, wavy, thick, curly and coily. Walk-ins welcome. Call (407) 470-4846.',
+          'How often to wash men’s hair — the schedule by hair type, from Orlando barbers: oily, wavy, thick, curly and coily. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Ask ten men how often they wash their hair and you will hear everything from “every day, obviously” to “whenever it starts to itch.” Both can be right — because the honest answer depends on your hair type and your scalp, not on a rule somebody sold you. Here is the schedule we walk clients through in the chair.',
         closing:
@@ -866,7 +866,7 @@ const localPosts: Post[] = [
         title: '360 Waves: The Brush, Durag and Wolfing Routine, Explained by a Barber',
         seoTitle: '360 Waves Routine: Brush, Durag and Wolfing Explained',
         metaDescription:
-          'The 360 waves routine from an Orlando barber — brush sessions, durag compression, wash-and-style and wolfing, plus our Waves Styling & Maintenance service. Call (407) 470-4846.',
+          '360 waves routine from Orlando barbers — brush sessions, durag work, wash-and-style, wolfing, plus Waves Styling & Maintenance. Call (407) 470-4846.',
         intro:
           'Waves are the most misunderstood style we cut. Clients ask for them like a haircut; barbers know they are a training program that a haircut merely starts. The pattern is laid by your brush, held by your durag and deepened by your patience — here is the routine, the way we explain it in the chair.',
         closing:
@@ -920,7 +920,7 @@ const localPosts: Post[] = [
         title: 'Braids Aftercare: How to Keep Them Clean, Comfortable and In Longer',
         seoTitle: 'Braids Aftercare: Keep Them Clean and In Longer',
         metaDescription:
-          'Braids aftercare from our Orlando braiders — how long braids last, how to wash them, sleeping in a durag, and when they must come out. Braids at Southchase. Call (407) 470-4846.',
+          'Braids aftercare from Orlando braiders — how long they last, how to wash, sleeping in a durag, when they come out. Braids at Southchase. Call (407) 470-4846.',
         intro:
           'The install is only half the service. What you do at home decides whether your braids look fresh for the long end of their life or tired by week two. Our braider at New Barbershop 1 gives every client the same aftercare talk — here it is in writing. (Still deciding on the style itself? Start with our Braids in Orlando post; this one is about life after the chair.)',
         closing: 'Braids are a Southchase service — find the shop’s location and hours on our Contact page.',
@@ -972,7 +972,7 @@ const localPosts: Post[] = [
         title: 'Pomade, Clay, Wax, Gel or Paste? Pick Your Product by Hold and Shine',
         seoTitle: 'Best Hair Product for Men: Pomade, Clay, Wax, Gel or Paste?',
         metaDescription:
-          'The best hair product for men, decoded by hold and shine — pomade, clay, wax, gel and paste compared by Orlando barbers, plus how to apply each. Call (407) 470-4846.',
+          'The best hair product for men, decoded by hold and shine — pomade, clay, wax, gel and paste by Orlando barbers, and how to apply each. Call (407) 470-4846.',
         intro:
           'The shelf is confusing on purpose: five tubs that all promise “hold,” each doing something completely different. Most men own the wrong one, and then blame their hair. Forget brands — barbers pick product with two questions: how much hold, and how much shine? Answer those and the right category picks itself.',
         closing:
@@ -1026,7 +1026,7 @@ const localPosts: Post[] = [
         title: 'The Curly Hair Routine for Men: Wash Less, Condition Every Time, Touch Less',
         seoTitle: 'Curly Hair Routine for Men: Wash Less, Condition More',
         metaDescription:
-          'The curly hair routine for men — wash less, condition every wash, detangle wet, style on damp hair, touch less. From Orlando barbers who cut curls daily. Call (407) 470-4846.',
+          'Curly hair routine for men — wash less, condition every wash, detangle wet, style damp, touch less. Orlando barbers who cut curls daily. Call (407) 470-4846.',
         intro:
           'Curly hair is not difficult hair — it is hair playing by different rules, usually being managed by the straight-hair rulebook. Run the curly routine and the same head of hair that frizzed every afternoon turns cooperative. Three principles run the whole thing: wash less, condition every time, touch less.',
         closing:
@@ -1080,7 +1080,7 @@ const localPosts: Post[] = [
         title: 'Beard Care at Home: Wash It, Feed It, Grow It Out Right',
         seoTitle: 'Beard Care at Home: Wash, Condition and Grow It Out Right',
         metaDescription:
-          'Beard care at home — how to wash and condition a beard, get through the itch phase, handle patchy spots honestly, and use oils and balms right. Orlando barbers. Call (407) 470-4846.',
+          'Beard care at home — how to wash and condition, the itch phase, handle patchy spots honestly, use oils and balms right. Orlando barbers. Call (407) 470-4846.',
         intro:
           'A good beard is grown at home and finished in the chair. What you do at the sink between visits decides whether it looks kept or neglected — and beard hair plays by its own rules, because it is not head hair: it is coarser, drier, and growing out of the most washed-and-shaved skin on your body. Here is the home routine we teach.',
         closing:
@@ -1134,7 +1134,7 @@ const localPosts: Post[] = [
         title: 'Are Beards Attractive? What the Research Says — and Why Upkeep Decides It',
         seoTitle: 'Are Beards Attractive? What the Research Says',
         metaDescription:
-          'Are beards attractive? What research finds about maturity, masculinity and status — and why upkeep, shaping and clean lines decide it. Orlando barbers. Call (407) 470-4846.',
+          'Are beards attractive? What research finds on maturity, masculinity, status — why upkeep, shaping and lines decide it. Orlando barbers. Call (407) 470-4846.',
         intro:
           'It is the question half our beard clients are quietly asking when they sit down: are beards actually attractive, or is that just something bearded men tell each other? Researchers have genuinely studied this one — and their answer is more interesting than a yes or a no. What the studies keep finding is that a beard changes how a man is read. Whether that reading works for you depends on what you do with it.',
         closing:
@@ -1242,7 +1242,7 @@ const localPosts: Post[] = [
         title: 'The Line-Up, Explained: Edge-Up, Shape-Up, and Keeping Your Hairline Where It Grows',
         seoTitle: 'Line-Up Haircut: What It Is and How Long It Lasts',
         metaDescription:
-          'The line-up haircut explained — line-up, edge-up and shape-up are one service; how long it stays crisp, the razor finish, and protecting your natural hairline. Orlando. Call (407) 470-4846.',
+          'Line-up haircut explained — line-up, edge-up and shape-up are one service; how long it stays crisp, razor finish, protect your hairline. Call (407) 470-4846.',
         intro:
           'Order it in Orlando and it is a line-up; in New York it is an edge-up; in plenty of Southern shops it is a shape-up. Three names, one service — and the one most likely to be misunderstood, rushed, or done in a way that costs you hairline you never get back. Here is the full explainer, including the part nobody tells you.',
         closing:
@@ -1296,7 +1296,7 @@ const localPosts: Post[] = [
         title: 'Skin Fades on Textured Hair Are a Different Craft — Here’s What Your Barber Is Actually Doing',
         seoTitle: 'Skin Fade on Textured Hair: The Technique, Explained',
         metaDescription:
-          'A skin fade on textured hair is a different craft — shrinkage, dry cutting, guideline and lever work, shadow vs skin finish. Orlando barbers explain. Call (407) 470-4846.',
+          'A skin fade on textured hair is its own craft — shrinkage, dry cutting, guideline and lever work, shadow vs skin finish. Orlando barbers. Call (407) 470-4846.',
         intro:
           'A skin fade is a skin fade — until the hair is curly or coily, and then nearly every variable changes: how long the hair really is, how the blend behaves, how many passes it takes, where the guidelines go. This is not the style-choice question (our Fade vs Taper post owns that). This is execution: what your barber is actually doing differently on textured hair, and why it takes the time it takes.',
         closing:
@@ -1350,7 +1350,7 @@ const localPosts: Post[] = [
         title: 'New to Orlando — or Just Done Searching? How to Find a Barber Who Actually Cuts Your Hair',
         seoTitle: 'Finding an Orlando Textured Hair Barber: A Vetting Guide',
         metaDescription:
-          'Searching for an Orlando textured hair barber? How to vet a shop — portfolio on your texture, the right questions, the trial cut. Two shops on the Trail. Call (407) 470-4846.',
+          'Need an Orlando textured-hair barber? How to vet a shop — work on your texture, right questions, the trial cut. Two shops on the Trail. Call (407) 470-4846.',
         intro:
           'Every man with textured hair who moves to a new city knows this search, and knows it is not the same search everyone else runs. The question is not “who cuts hair well?” — it is “who can cut MY hair?” Grain, shrinkage and pattern work make textured hair a specialty, and a shop that is excellent on straight hair can still be the wrong chair. Here is how to vet one before you sit in it.',
         closing:
@@ -1404,7 +1404,7 @@ const localPosts: Post[] = [
         title: 'Freestyle Hair Designs: Wearable Art, Cut Fresh',
         seoTitle: 'Freestyle Hair Designs: How They Work and How Long They Last',
         metaDescription:
-          'Freestyle hair designs in Orlando — how barber art is drawn into a fade, how long a design stays sharp (about 1–2 weeks), redraws and kids’ designs. Call (407) 470-4846.',
+          'Freestyle hair designs in Orlando — how art is drawn into a fade, how long a design stays sharp (1–2 weeks), redraws and kids’ designs. Call (407) 470-4846.',
         intro:
           'A hair design is the one service in the shop that is genuinely art: no stencil, no template — lines and shapes drawn freehand with a trimmer and razor into the fade, different on every head. It is also the service with the most honest clock in barbering. Here is how designs work, how to commission one well, and how long the art actually lasts.',
         closing:
@@ -1458,7 +1458,7 @@ const localPosts: Post[] = [
         title: 'Beard Shaping for Bump-Prone Skin: What a Careful Barber Does Differently',
         seoTitle: 'Beard Shaping for Sensitive, Bump-Prone Skin',
         metaDescription:
-          'Beard shaping for bump-prone skin — hot-towel prep, with-the-grain work, clipper finishes on the neck and honest length, from Orlando barbers. Call (407) 470-4846.',
+          'Beard shaping for bump-prone skin — hot-towel prep, with-the-grain work, clipper finishes, honest length, from Orlando barbers. Call (407) 470-4846.',
         intro:
           'If your skin bumps up after shaving, you already know the dread: the closer the shave, the worse the week after. This post is the chair-side half of that problem — what a careful barber does differently when shaping and shaving bump-prone skin. (The home-care half — washing, oils, the daily routine — lives in our Beard Care at Home post; this one never leaves the chair.)',
         closing:
@@ -1512,7 +1512,7 @@ const localPosts: Post[] = [
         title: 'New Ride? New Cut — Finish the Upgrade',
         seoTitle: 'Fresh Cut After Buying a Car: Finish the Upgrade',
         metaDescription:
-          'Just bought a car on Orange Blossom Trail? Finish the upgrade with a fresh cut — fade, line-up and beard shape, minutes from the dealerships. Walk-ins, open 7 days. Call (407) 470-4846.',
+          'Bought a car on Orange Blossom Trail? Finish the upgrade with a fresh cut — fade, line-up, beard shape, minutes from the dealerships. Call (407) 470-4846.',
         intro:
           'There is a specific feeling that comes with signing the papers and getting handed the keys, and it has a look problem attached: you feel brand new, and the mirror in the visor says otherwise. This post is about the smallest, fastest part of new-car day — the fresh cut after buying a car, done on the same road where you bought it. (Already covered the waiting-around version? Our Orange Blossom Trail dealership post handles the service-wait and staff angles; this one is purely the buyer’s moment.)',
         closing:
@@ -1566,7 +1566,7 @@ const localPosts: Post[] = [
         title: 'Degradado, Fade and Taper: What Each Word Means',
         seoTitle: 'Degradado, Fade and Taper: A Plain-Language Glossary',
         metaDescription:
-          'Degradado, fade, taper, skin fade, recorte, delineada — the words Orlando barbers use, explained in plain English and Spanish. Walk-ins welcome. Call (407) 470-4846.',
+          'Degradado, fade, taper, skin fade, recorte, delineada — the words Orlando barbers use, in plain English and Spanish. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Walk into a barbershop in south Orlando and you will hear two languages mixed in the same sentence: "un degradado medio con la delineada marcada." If you grew up hearing one set of words and your barber uses another, it is easy to nod along and hope for the best. This glossary fixes that. Below is every word that matters for a fade or a taper — what it means, where it sits on your head, how long it stays sharp, and the exact phrase to say in the chair, in English or in Spanish. Same shop, same cut, no guessing.',
         closing:
@@ -1634,7 +1634,7 @@ const localPosts: Post[] = [
         title: 'Low Taper Fade vs. Mid Taper Fade: Which One Should You Ask For?',
         seoTitle: 'Low Taper Fade vs. Mid Taper Fade: The Difference',
         metaDescription:
-          'Low taper fade or mid taper fade? Where the blend sits, how long each stays sharp, and which one fits your hair and routine. Walk-ins welcome. Call (407) 470-4846.',
+          'Low taper fade or mid taper fade? Where the blend sits, how long each stays sharp, and which one fits your routine. Walk-ins welcome. Call (407) 470-4846.',
         intro:
           'Both cuts are tapers, both keep hair on the sides, and both are among the most-requested cuts in our chairs — so why do two names exist? Because where the taper stops changes everything you see in the mirror: how much of the side is cleaned up, how sharp the cut looks on day one, and how gracefully it grows out over the next three weeks. This is the honest comparison, from the barbers who cut both every day: the one difference that matters, how long each one stays sharp, who should pick which, and the exact words to say in the chair, in English or Spanish.',
         closing:
